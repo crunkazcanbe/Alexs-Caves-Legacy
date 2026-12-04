@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:hazmat_chestplate",
+  "count": 1
+ },
+ "pattern": [
+  "P P",
+  "PPP",
+  "PPP"
+ ],
+ "key": {
+  "P": {
+   "item": "alexscaves:polymer_plate"
+  }
+ }
+}

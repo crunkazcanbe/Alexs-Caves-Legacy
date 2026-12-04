@@ -1,0 +1,14 @@
+{
+ "variants": {
+  "axis=x": {
+   "model": "alexscaves:hollow_bone_horizontal",
+   "y": 90
+  },
+  "axis=y": {
+   "model": "alexscaves:hollow_bone"
+  },
+  "axis=z": {
+   "model": "alexscaves:hollow_bone_horizontal"
+  }
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:bone_nodule",
+  "count": 12
+ },
+ "pattern": [
+  " G ",
+  "GGG"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:bone_block"
+  }
+ }
+}

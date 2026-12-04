@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "result": {
+  "item": "alexscaves:moth_ball",
+  "count": 1
+ },
+ "ingredients": [
+  {
+   "item": "alexscaves:moth_dust"
+  },
+  {
+   "item": "alexscaves:guano"
+  },
+  {
+   "item": "minecraft:string"
+  },
+  {
+   "item": "minecraft:string"
+  }
+ ]
+}

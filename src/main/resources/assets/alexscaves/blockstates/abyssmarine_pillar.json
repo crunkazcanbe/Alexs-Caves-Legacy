@@ -1,0 +1,28 @@
+{
+ "variants": {
+  "active=false,axis=x": {
+   "model": "alexscaves:abyssmarine_pillar",
+   "x": 90,
+   "y": 90
+  },
+  "active=false,axis=y": {
+   "model": "alexscaves:abyssmarine_pillar"
+  },
+  "active=false,axis=z": {
+   "model": "alexscaves:abyssmarine_pillar",
+   "x": 90
+  },
+  "active=true,axis=x": {
+   "model": "alexscaves:abyssmarine_pillar_glow",
+   "x": 90,
+   "y": 90
+  },
+  "active=true,axis=y": {
+   "model": "alexscaves:abyssmarine_pillar_glow"
+  },
+  "active=true,axis=z": {
+   "model": "alexscaves:abyssmarine_pillar_glow",
+   "x": 90
+  }
+ }
+}

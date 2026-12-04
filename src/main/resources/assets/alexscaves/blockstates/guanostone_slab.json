@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "alexscaves:guanostone_slab"
+  },
+  "type=double": {
+   "model": "alexscaves:guanostone"
+  },
+  "type=top": {
+   "model": "alexscaves:guanostone_slab_top"
+  }
+ }
+}

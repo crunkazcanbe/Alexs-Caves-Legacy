@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "active=false": {
+   "model": "alexscaves:abyssmarine_bricks"
+  },
+  "active=true": {
+   "model": "alexscaves:abyssmarine_bricks_glow"
+  }
+ }
+}

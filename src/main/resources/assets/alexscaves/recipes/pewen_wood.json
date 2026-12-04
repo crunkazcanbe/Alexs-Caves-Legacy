@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:pewen_wood",
+  "count": 3
+ },
+ "pattern": [
+  "##",
+  "##"
+ ],
+ "key": {
+  "#": {
+   "item": "alexscaves:pewen_log"
+  }
+ }
+}

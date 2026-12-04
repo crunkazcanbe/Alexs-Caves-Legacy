@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "result": {
+  "item": "alexscaves:slam",
+  "count": 1
+ },
+ "ingredients": [
+  {
+   "item": "alexscaves:sulfur_dust"
+  },
+  {
+   "item": "alexscaves:sulfur_dust"
+  },
+  {
+   "item": "minecraft:porkchop"
+  },
+  {
+   "item": "minecraft:dye",
+   "data": 15
+  }
+ ]
+}

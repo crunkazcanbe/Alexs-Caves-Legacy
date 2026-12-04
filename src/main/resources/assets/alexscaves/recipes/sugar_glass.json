@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:sugar_glass",
+  "count": 1
+ },
+ "pattern": [
+  "SP",
+  "PS"
+ ],
+ "key": {
+  "P": {
+   "item": "alexscaves:peppermint_powder"
+  },
+  "S": {
+   "item": "minecraft:sugar"
+  }
+ }
+}

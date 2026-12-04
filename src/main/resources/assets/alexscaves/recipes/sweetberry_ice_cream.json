@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:sweetberry_ice_cream",
+  "count": 1
+ },
+ "pattern": [
+  "II",
+  "II"
+ ],
+ "key": {
+  "I": {
+   "item": "alexscaves:sweetberry_ice_cream_scoop"
+  }
+ }
+}

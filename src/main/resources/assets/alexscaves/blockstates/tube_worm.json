@@ -1,0 +1,46 @@
+{
+ "variants": {
+  "facing=east,type=straight": {
+   "model": "alexscaves:tube_worm"
+  },
+  "facing=north,type=straight": {
+   "model": "alexscaves:tube_worm"
+  },
+  "facing=south,type=straight": {
+   "model": "alexscaves:tube_worm"
+  },
+  "facing=west,type=straight": {
+   "model": "alexscaves:tube_worm"
+  },
+  "facing=east,type=turn": {
+   "model": "alexscaves:tube_worm_turn",
+   "y": 90
+  },
+  "facing=north,type=turn": {
+   "model": "alexscaves:tube_worm_turn"
+  },
+  "facing=south,type=turn": {
+   "model": "alexscaves:tube_worm_turn",
+   "y": 180
+  },
+  "facing=west,type=turn": {
+   "model": "alexscaves:tube_worm_turn",
+   "y": 270
+  },
+  "facing=east,type=elbow": {
+   "model": "alexscaves:tube_worm_elbow",
+   "y": 90
+  },
+  "facing=north,type=elbow": {
+   "model": "alexscaves:tube_worm_elbow"
+  },
+  "facing=south,type=elbow": {
+   "model": "alexscaves:tube_worm_elbow",
+   "y": 180
+  },
+  "facing=west,type=elbow": {
+   "model": "alexscaves:tube_worm_elbow",
+   "y": 270
+  }
+ }
+}

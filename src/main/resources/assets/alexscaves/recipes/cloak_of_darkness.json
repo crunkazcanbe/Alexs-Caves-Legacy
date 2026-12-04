@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:cloak_of_darkness",
+  "count": 1
+ },
+ "pattern": [
+  "D D",
+  "DOD",
+  "DDD"
+ ],
+ "key": {
+  "D": {
+   "item": "alexscaves:shadow_silk"
+  },
+  "O": {
+   "item": "alexscaves:occult_gem"
+  }
+ }
+}

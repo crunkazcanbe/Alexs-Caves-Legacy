@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:primordial_pants",
+  "count": 1
+ },
+ "pattern": [
+  "HHH",
+  "H H",
+  "B B"
+ ],
+ "key": {
+  "H": {
+   "item": "alexscaves:tough_hide"
+  },
+  "B": {
+   "item": "minecraft:bone_block"
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:primordial_helmet",
+  "count": 1
+ },
+ "pattern": [
+  "BHB",
+  "E E"
+ ],
+ "key": {
+  "H": {
+   "item": "alexscaves:tough_hide"
+  },
+  "B": {
+   "item": "minecraft:bone_block"
+  },
+  "E": {
+   "item": "alexscaves:heavy_bone"
+  }
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:hazmat_skull_block",
+  "count": 8
+ },
+ "pattern": [
+  "HHH",
+  "HSH",
+  "HHH"
+ ],
+ "key": {
+  "H": {
+   "item": "alexscaves:hazmat_block"
+  },
+  "S": {
+   "item": "minecraft:skull",
+   "data": 0
+  }
+ }
+}

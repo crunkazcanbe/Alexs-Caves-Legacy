@@ -1,0 +1,7 @@
+{
+ "parent": "block/block",
+ "ambientocclusion": false,
+ "textures": {
+  "particle": "alexscaves:block/nuclear_furnace_component"
+ }
+}

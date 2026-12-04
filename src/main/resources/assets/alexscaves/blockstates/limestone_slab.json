@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "alexscaves:limestone_slab"
+  },
+  "type=double": {
+   "model": "alexscaves:limestone"
+  },
+  "type=top": {
+   "model": "alexscaves:limestone_slab_top"
+  }
+ }
+}

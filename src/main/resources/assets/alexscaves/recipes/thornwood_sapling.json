@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:thornwood_sapling",
+  "count": 1
+ },
+ "pattern": [
+  "B",
+  "B",
+  "F"
+ ],
+ "key": {
+  "F": {
+   "item": "alexscaves:fertilizer"
+  },
+  "B": {
+   "item": "alexscaves:thornwood_branch"
+  }
+ }
+}

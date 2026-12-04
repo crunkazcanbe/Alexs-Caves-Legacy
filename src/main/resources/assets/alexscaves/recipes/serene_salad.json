@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "result": {
+  "item": "alexscaves:serene_salad",
+  "count": 1
+ },
+ "ingredients": [
+  {
+   "item": "alexscaves:fiddlehead"
+  },
+  {
+   "item": "alexscaves:tree_star"
+  },
+  {
+   "item": "alexscaves:pine_nuts"
+  },
+  {
+   "item": "minecraft:bowl"
+  }
+ ]
+}

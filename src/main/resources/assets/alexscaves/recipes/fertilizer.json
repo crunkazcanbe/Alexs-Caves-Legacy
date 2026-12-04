@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "result": {
+  "item": "alexscaves:fertilizer",
+  "count": 1
+ },
+ "ingredients": [
+  {
+   "item": "alexscaves:guano"
+  },
+  {
+   "item": "alexscaves:guano"
+  },
+  {
+   "item": "minecraft:dye",
+   "data": 15
+  }
+ ]
+}

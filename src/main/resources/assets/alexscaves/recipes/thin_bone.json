@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:thin_bone",
+  "count": 9
+ },
+ "pattern": [
+  "G",
+  "G",
+  "G"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:bone_block"
+  }
+ }
+}

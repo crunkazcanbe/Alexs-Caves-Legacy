@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:hazmat_leggings",
+  "count": 1
+ },
+ "pattern": [
+  "PPP",
+  "P P",
+  "P P"
+ ],
+ "key": {
+  "P": {
+   "item": "alexscaves:polymer_plate"
+  }
+ }
+}

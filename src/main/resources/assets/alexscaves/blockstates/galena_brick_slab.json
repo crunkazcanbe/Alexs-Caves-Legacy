@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "alexscaves:galena_brick_slab"
+  },
+  "type=double": {
+   "model": "alexscaves:galena_bricks"
+  },
+  "type=top": {
+   "model": "alexscaves:galena_brick_slab_top"
+  }
+ }
+}

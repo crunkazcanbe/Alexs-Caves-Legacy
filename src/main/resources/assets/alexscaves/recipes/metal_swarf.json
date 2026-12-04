@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "result": {
+  "item": "alexscaves:metal_swarf",
+  "count": 2
+ },
+ "ingredients": [
+  {
+   "item": "alexscaves:ferrouslime_ball"
+  },
+  {
+   "type": "forge:ore_dict",
+   "ore": "oreIron"
+  },
+  {
+   "type": "forge:ore_dict",
+   "ore": "gravel"
+  },
+  {
+   "type": "forge:ore_dict",
+   "ore": "gravel"
+  }
+ ]
+}

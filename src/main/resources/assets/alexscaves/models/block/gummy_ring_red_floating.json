@@ -1,0 +1,7 @@
+{
+ "parent": "alexscaves:block/gummy_ring_floating_template",
+ "textures": {
+  "top": "alexscaves:block/gummy_ring_red_top",
+  "side": "alexscaves:block/gummy_ring_red_side"
+ }
+}

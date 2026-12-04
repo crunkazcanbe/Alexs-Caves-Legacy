@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:primal_magma",
+  "count": 2
+ },
+ "pattern": [
+  "MF",
+  "FM"
+ ],
+ "key": {
+  "M": {
+   "item": "minecraft:magma"
+  },
+  "F": {
+   "item": "alexscaves:flood_basalt"
+  }
+ }
+}

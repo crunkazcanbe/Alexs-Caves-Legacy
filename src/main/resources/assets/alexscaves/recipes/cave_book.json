@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "result": {
+  "item": "alexscaves:cave_book",
+  "count": 1
+ },
+ "ingredients": [
+  {
+   "item": "minecraft:book"
+  },
+  {
+   "item": "alexscaves:cave_tablet"
+  },
+  {
+   "type": "forge:ore_dict",
+   "ore": "nuggetGold"
+  }
+ ]
+}

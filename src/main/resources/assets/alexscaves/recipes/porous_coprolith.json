@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:porous_coprolith",
+  "count": 8
+ },
+ "pattern": [
+  "AAA",
+  "A A",
+  "AAA"
+ ],
+ "key": {
+  "A": {
+   "item": "alexscaves:coprolith"
+  }
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "variants": {
+  "normal": [
+   {
+    "model": "alexscaves:cinder_block"
+   }
+  ]
+ }
+}

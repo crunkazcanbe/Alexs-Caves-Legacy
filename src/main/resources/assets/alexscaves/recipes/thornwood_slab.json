@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:thornwood_slab",
+  "count": 6
+ },
+ "pattern": [
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "alexscaves:thornwood_planks"
+  }
+ }
+}

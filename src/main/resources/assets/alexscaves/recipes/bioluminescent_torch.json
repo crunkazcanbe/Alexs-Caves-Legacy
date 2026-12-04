@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:bioluminescent_torch",
+  "count": 4
+ },
+ "pattern": [
+  "B",
+  "S"
+ ],
+ "key": {
+  "B": {
+   "item": "alexscaves:bioluminesscence"
+  },
+  "S": {
+   "type": "forge:ore_dict",
+   "ore": "stickWood"
+  }
+ }
+}

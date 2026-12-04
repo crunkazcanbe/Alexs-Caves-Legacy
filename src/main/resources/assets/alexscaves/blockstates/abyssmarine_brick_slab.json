@@ -1,0 +1,22 @@
+{
+ "variants": {
+  "active=false,type=bottom": {
+   "model": "alexscaves:abyssmarine_brick_slab"
+  },
+  "active=false,type=double": {
+   "model": "alexscaves:abyssmarine_bricks"
+  },
+  "active=false,type=top": {
+   "model": "alexscaves:abyssmarine_brick_slab_top"
+  },
+  "active=true,type=bottom": {
+   "model": "alexscaves:abyssmarine_brick_slab_glow"
+  },
+  "active=true,type=double": {
+   "model": "alexscaves:abyssmarine_bricks_glow"
+  },
+  "active=true,type=top": {
+   "model": "alexscaves:abyssmarine_brick_slab_top_glow"
+  }
+ }
+}

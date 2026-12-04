@@ -1,0 +1,9 @@
+[{
+  "modid": "alexscaves",
+  "name": "Alex's Caves Legacy",
+  "description": "Unofficial Forge 1.12.2 / Cleanroom port of Alex's Caves (AlexModGuy / Alexthe668, art by Noonyeyz), LGPL-3.0. Primordial Caves and Magnetic Caves. Made with AI (Claude Opus 5.5), directed by Josie. PREVIEW - please report port bugs to the port, not to Alex.",
+  "version": "${version}",
+  "mcversion": "1.12.2",
+  "authorList": ["crunkazcanbe (port)", "Alexthe668 (original)", "Noonyeyz (original art)"],
+  "credits": "Original credits: LudoCrypt, _Ninni, PrismaticPinky, RenRen, Gatetoh, arby698, PlummetStudios, HolidayRaptor. Citadel animation code by Alexthe666, gegy1000, iLexiconn (LGPL-3.0)."
+}]

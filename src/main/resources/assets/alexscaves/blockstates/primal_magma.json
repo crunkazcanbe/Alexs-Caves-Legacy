@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "active=false": {
+   "model": "alexscaves:primal_magma"
+  },
+  "active=true": {
+   "model": "alexscaves:primal_magma_active"
+  }
+ }
+}

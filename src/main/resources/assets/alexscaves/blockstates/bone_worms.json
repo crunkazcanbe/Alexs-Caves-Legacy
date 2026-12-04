@@ -1,0 +1,30 @@
+{
+ "variants": {
+  "facing=down": {
+   "model": "alexscaves:bone_worms",
+   "x": 180
+  },
+  "facing=east": {
+   "model": "alexscaves:bone_worms",
+   "x": 90,
+   "y": 90
+  },
+  "facing=north": {
+   "model": "alexscaves:bone_worms",
+   "x": 90
+  },
+  "facing=south": {
+   "model": "alexscaves:bone_worms",
+   "x": 90,
+   "y": 180
+  },
+  "facing=up": {
+   "model": "alexscaves:bone_worms"
+  },
+  "facing=west": {
+   "model": "alexscaves:bone_worms",
+   "x": 90,
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "variants": {
+  "down=false": {
+   "model": "alexscaves:galena_spire_3"
+  },
+  "down=true": {
+   "model": "alexscaves:galena_spire_3",
+   "x": 180
+  }
+ }
+}

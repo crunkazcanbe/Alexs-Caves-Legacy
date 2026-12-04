@@ -1,0 +1,28 @@
+{
+ "parent": "item/bow",
+ "textures": {
+  "layer0": "alexscaves:item/dreadbow"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "pulling": 1
+   },
+   "model": "alexscaves:item/dreadbow_pulling_0"
+  },
+  {
+   "predicate": {
+    "pulling": 1,
+    "pull": 0.5
+   },
+   "model": "alexscaves:item/dreadbow_pulling_1"
+  },
+  {
+   "predicate": {
+    "pulling": 1,
+    "pull": 0.9
+   },
+   "model": "alexscaves:item/dreadbow_pulling_2"
+  }
+ ]
+}

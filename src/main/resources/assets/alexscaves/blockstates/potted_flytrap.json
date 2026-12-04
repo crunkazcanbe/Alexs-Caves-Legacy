@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "normal": [
+   {
+    "model": "alexscaves:potted_flytrap_closed"
+   },
+   {
+    "model": "alexscaves:potted_flytrap_closed",
+    "y": 90
+   }
+  ]
+ }
+}

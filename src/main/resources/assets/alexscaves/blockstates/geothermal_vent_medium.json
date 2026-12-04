@@ -1,0 +1,9 @@
+{
+ "variants": {
+  "normal": [
+   {
+    "model": "alexscaves:geothermal_vent_medium"
+   }
+  ]
+ }
+}

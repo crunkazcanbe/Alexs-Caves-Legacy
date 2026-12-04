@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "result": {
+  "item": "alexscaves:thornwood_button",
+  "count": 1
+ },
+ "ingredients": [
+  {
+   "item": "alexscaves:thornwood_planks"
+  }
+ ]
+}

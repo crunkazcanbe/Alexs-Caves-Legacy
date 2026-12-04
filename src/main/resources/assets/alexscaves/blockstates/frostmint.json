@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "alexscaves:frostmint_slab"
+  },
+  "type=double": {
+   "model": "alexscaves:frostmint"
+  },
+  "type=top": {
+   "model": "alexscaves:frostmint_slab_top"
+  }
+ }
+}

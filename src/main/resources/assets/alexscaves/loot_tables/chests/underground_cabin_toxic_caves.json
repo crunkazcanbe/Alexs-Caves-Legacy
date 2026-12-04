@@ -1,0 +1,42 @@
+{
+ "pools": [
+  {
+   "entries": [
+    {
+     "type": "item",
+     "name": "alexscaves:cave_book"
+    }
+   ],
+   "rolls": {
+    "min": 0,
+    "max": 1
+   },
+   "name": "pool0"
+  },
+  {
+   "name": "underground_cabin_toxic_caves",
+   "rolls": {
+    "min": 12,
+    "max": 22
+   },
+   "entries": [
+    {
+     "type": "loot_table",
+     "weight": 15,
+     "name": "alexscaves:chests/underground_cabin"
+    },
+    {
+     "type": "item",
+     "name": "alexscaves:cave_tablet",
+     "weight": 10,
+     "functions": [
+      {
+       "function": "set_nbt",
+       "tag": "{CaveBiome:\"alexscaves:toxic_caves\"}"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

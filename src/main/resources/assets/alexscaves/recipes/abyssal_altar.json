@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:abyssal_altar",
+  "count": 1
+ },
+ "pattern": [
+  " P ",
+  "AAA",
+  " A "
+ ],
+ "key": {
+  "A": {
+   "item": "alexscaves:abyssmarine"
+  },
+  "P": {
+   "item": "alexscaves:pearl"
+  }
+ }
+}

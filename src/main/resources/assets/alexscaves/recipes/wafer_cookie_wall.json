@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:wafer_cookie_wall",
+  "count": 6
+ },
+ "pattern": [
+  "GGG",
+  "GGG"
+ ],
+ "key": {
+  "G": {
+   "item": "alexscaves:wafer_cookie_block"
+  }
+ }
+}

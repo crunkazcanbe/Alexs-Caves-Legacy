@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "alexscaves:frosted_gingerbread_slab"
+  },
+  "type=double": {
+   "model": "alexscaves:frosted_gingerbread_block"
+  },
+  "type=top": {
+   "model": "alexscaves:frosted_gingerbread_slab_top"
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:thornwood_fence_gate",
+  "count": 1
+ },
+ "pattern": [
+  "#W#",
+  "#W#"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:stick"
+  },
+  "W": {
+   "item": "alexscaves:thornwood_planks"
+  }
+ }
+}

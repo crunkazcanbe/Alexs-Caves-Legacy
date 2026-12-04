@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "result": {
+  "item": "alexscaves:uranium_shard",
+  "count": 9
+ },
+ "ingredients": [
+  {
+   "item": "alexscaves:uranium"
+  }
+ ]
+}

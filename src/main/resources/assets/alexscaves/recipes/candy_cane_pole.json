@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:candy_cane_pole",
+  "count": 1
+ },
+ "pattern": [
+  "C",
+  "C",
+  "C"
+ ],
+ "key": {
+  "C": {
+   "item": "alexscaves:candy_cane"
+  }
+ }
+}

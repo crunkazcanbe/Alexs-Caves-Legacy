@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "alexscaves:gingerbread_slab"
+  },
+  "type=double": {
+   "model": "alexscaves:gingerbread_block"
+  },
+  "type=top": {
+   "model": "alexscaves:gingerbread_slab_top"
+  }
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:limestone_spear",
+  "count": 4
+ },
+ "pattern": [
+  " L ",
+  "LSL",
+  " S "
+ ],
+ "key": {
+  "L": {
+   "item": "alexscaves:limestone"
+  },
+  "S": {
+   "type": "forge:ore_dict",
+   "ore": "stickWood"
+  }
+ }
+}

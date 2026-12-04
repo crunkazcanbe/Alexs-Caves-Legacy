@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:azure_neodymium_pillar",
+  "count": 2
+ },
+ "pattern": [
+  "NN",
+  "NN",
+  "NN"
+ ],
+ "key": {
+  "N": {
+   "item": "alexscaves:raw_azure_neodymium"
+  }
+ }
+}

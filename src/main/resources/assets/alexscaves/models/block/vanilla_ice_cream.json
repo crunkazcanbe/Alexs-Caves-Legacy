@@ -1,0 +1,7 @@
+{
+ "parent": "block/cube_all",
+ "ambientocclusion": false,
+ "textures": {
+  "all": "alexscaves:block/vanilla_ice_cream"
+ }
+}

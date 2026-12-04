@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "result": {
+  "item": "alexscaves:dinosaur_nugget",
+  "count": 12
+ },
+ "ingredients": [
+  {
+   "item": "alexscaves:cooked_dinosaur_chop"
+  }
+ ]
+}

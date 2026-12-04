@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:depth_glass",
+  "count": 8
+ },
+ "pattern": [
+  "ISI",
+  "SSS",
+  "ISI"
+ ],
+ "key": {
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "ingotIron"
+  },
+  "S": {
+   "item": "alexscaves:sea_glass_shards"
+  }
+ }
+}

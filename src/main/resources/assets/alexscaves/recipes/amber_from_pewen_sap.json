@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:amber",
+  "count": 1
+ },
+ "pattern": [
+  "NNN",
+  "NNN",
+  "NNN"
+ ],
+ "key": {
+  "N": {
+   "item": "alexscaves:pewen_sap"
+  }
+ }
+}

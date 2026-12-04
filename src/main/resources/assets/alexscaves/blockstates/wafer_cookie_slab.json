@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "alexscaves:wafer_cookie_slab"
+  },
+  "type=double": {
+   "model": "alexscaves:wafer_cookie_block"
+  },
+  "type=top": {
+   "model": "alexscaves:wafer_cookie_slab_top"
+  }
+ }
+}

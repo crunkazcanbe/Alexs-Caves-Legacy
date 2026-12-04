@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "top=false": {
+   "model": "alexscaves:ping_pong_sponge"
+  },
+  "top=true": {
+   "model": "alexscaves:ping_pong_sponge_top"
+  }
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "axis=x,offset=0": {
+   "model": "alexscaves:thin_bone_lower",
+   "y": 90
+  },
+  "axis=y,offset=0": {
+   "model": "alexscaves:thin_bone_vertical"
+  },
+  "axis=z,offset=0": {
+   "model": "alexscaves:thin_bone_lower"
+  },
+  "axis=x,offset=1": {
+   "model": "alexscaves:thin_bone",
+   "y": 90
+  },
+  "axis=y,offset=1": {
+   "model": "alexscaves:thin_bone_vertical"
+  },
+  "axis=z,offset=1": {
+   "model": "alexscaves:thin_bone"
+  },
+  "axis=x,offset=2": {
+   "model": "alexscaves:thin_bone_upper",
+   "y": 90
+  },
+  "axis=y,offset=2": {
+   "model": "alexscaves:thin_bone_vertical"
+  },
+  "axis=z,offset=2": {
+   "model": "alexscaves:thin_bone_upper"
+  }
+ }
+}

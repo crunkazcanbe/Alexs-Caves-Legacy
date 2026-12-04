@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:thornwood_fence",
+  "count": 3
+ },
+ "pattern": [
+  "W#W",
+  "W#W"
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:stick"
+  },
+  "W": {
+   "item": "alexscaves:thornwood_planks"
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "normal": [
+   {
+    "model": "alexscaves:potted_curly_fern"
+   },
+   {
+    "model": "alexscaves:potted_curly_fern",
+    "y": 90
+   }
+  ]
+ }
+}

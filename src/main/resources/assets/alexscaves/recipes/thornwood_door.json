@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:thornwood_door",
+  "count": 3
+ },
+ "pattern": [
+  "##",
+  "##",
+  "##"
+ ],
+ "key": {
+  "#": {
+   "item": "alexscaves:thornwood_planks"
+  }
+ }
+}

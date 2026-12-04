@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:large_peppermint",
+  "count": 1
+ },
+ "pattern": [
+  "PPP",
+  "PPP",
+  "PPP"
+ ],
+ "key": {
+  "P": {
+   "item": "alexscaves:peppermint_powder"
+  }
+ }
+}

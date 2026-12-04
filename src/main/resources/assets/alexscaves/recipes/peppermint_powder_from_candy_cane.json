@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "result": {
+  "item": "alexscaves:peppermint_powder",
+  "count": 2
+ },
+ "ingredients": [
+  {
+   "item": "alexscaves:candy_cane"
+  }
+ ]
+}

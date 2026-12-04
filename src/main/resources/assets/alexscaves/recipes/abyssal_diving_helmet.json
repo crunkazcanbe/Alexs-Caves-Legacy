@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "III",
+  "IGI"
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "G": {
+   "item": "alexscaves:depth_glass"
+  }
+ },
+ "result": {
+  "item": "alexscaves:diving_helmet",
+  "count": 1
+ }
+}

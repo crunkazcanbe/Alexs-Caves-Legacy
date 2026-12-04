@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "hatch=0": [
+   {
+    "model": "alexscaves:atlatitan_egg"
+   }
+  ],
+  "hatch=1": [
+   {
+    "model": "alexscaves:atlatitan_egg_cracked"
+   }
+  ],
+  "hatch=2": [
+   {
+    "model": "alexscaves:atlatitan_egg_very_cracked"
+   }
+  ]
+ }
+}

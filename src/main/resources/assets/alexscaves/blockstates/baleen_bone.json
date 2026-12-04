@@ -1,0 +1,11 @@
+{
+ "variants": {
+  "x=false": {
+   "model": "alexscaves:baleen_bone"
+  },
+  "x=true": {
+   "model": "alexscaves:baleen_bone",
+   "y": 90
+  }
+ }
+}

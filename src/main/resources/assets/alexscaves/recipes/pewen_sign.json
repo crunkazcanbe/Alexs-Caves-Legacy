@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:pewen_sign",
+  "count": 3
+ },
+ "pattern": [
+  "###",
+  "###",
+  " X "
+ ],
+ "key": {
+  "#": {
+   "item": "alexscaves:pewen_planks"
+  },
+  "X": {
+   "item": "minecraft:stick"
+  }
+ }
+}

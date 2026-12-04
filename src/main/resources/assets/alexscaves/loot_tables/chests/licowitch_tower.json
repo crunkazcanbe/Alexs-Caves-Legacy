@@ -1,0 +1,203 @@
+{
+ "pools": [
+  {
+   "name": "licowitch_tower",
+   "rolls": {
+    "min": 3,
+    "max": 8
+   },
+   "entries": [
+    {
+     "type": "item",
+     "name": "alexscaves:candy_cane",
+     "weight": 30,
+     "functions": [
+      {
+       "function": "set_count",
+       "count": {
+        "min": 1,
+        "max": 3
+       }
+      }
+     ],
+     "entryName": "alexscaves:candy_cane0"
+    },
+    {
+     "type": "item",
+     "name": "alexscaves:peppermint_powder",
+     "weight": 10,
+     "functions": [
+      {
+       "function": "set_count",
+       "count": {
+        "min": 1,
+        "max": 3
+       }
+      }
+     ],
+     "entryName": "alexscaves:peppermint_powder1"
+    },
+    {
+     "type": "item",
+     "name": "alexscaves:gumball_pile",
+     "weight": 10,
+     "functions": [
+      {
+       "function": "set_count",
+       "count": {
+        "min": 1,
+        "max": 3
+       }
+      }
+     ],
+     "entryName": "alexscaves:gumball_pile2"
+    },
+    {
+     "type": "item",
+     "name": "alexscaves:purple_soda_bottle",
+     "weight": 6,
+     "entryName": "alexscaves:purple_soda_bottle3",
+     "functions": []
+    },
+    {
+     "type": "item",
+     "name": "alexscaves:caramel_apple",
+     "weight": 6,
+     "entryName": "alexscaves:caramel_apple4",
+     "functions": []
+    },
+    {
+     "type": "item",
+     "name": "alexscaves:sundrop",
+     "weight": 6,
+     "entryName": "alexscaves:sundrop5",
+     "functions": []
+    },
+    {
+     "type": "item",
+     "name": "alexscaves:frostmint_spear",
+     "weight": 5,
+     "functions": [
+      {
+       "function": "set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      }
+     ],
+     "entryName": "alexscaves:frostmint_spear6"
+    },
+    {
+     "type": "item",
+     "name": "alexscaves:radiant_essence",
+     "weight": 3,
+     "entryName": "alexscaves:radiant_essence7",
+     "functions": []
+    },
+    {
+     "type": "item",
+     "name": "minecraft:name_tag",
+     "weight": 2,
+     "entryName": "minecraft:name_tag8",
+     "functions": []
+    },
+    {
+     "type": "item",
+     "name": "minecraft:cookie",
+     "weight": 14,
+     "entryName": "minecraft:cookie9",
+     "functions": []
+    },
+    {
+     "type": "item",
+     "name": "alexscaves:vanilla_ice_cream_scoop",
+     "weight": 8,
+     "functions": [
+      {
+       "function": "set_count",
+       "count": {
+        "min": 1,
+        "max": 3
+       }
+      }
+     ],
+     "entryName": "alexscaves:vanilla_ice_cream_scoop10"
+    },
+    {
+     "type": "item",
+     "name": "alexscaves:chocolate_ice_cream_scoop",
+     "weight": 8,
+     "functions": [
+      {
+       "function": "set_count",
+       "count": {
+        "min": 1,
+        "max": 3
+       }
+      }
+     ],
+     "entryName": "alexscaves:chocolate_ice_cream_scoop11"
+    },
+    {
+     "type": "item",
+     "name": "alexscaves:sweetberry_ice_cream_scoop",
+     "weight": 8,
+     "functions": [
+      {
+       "function": "set_count",
+       "count": {
+        "min": 1,
+        "max": 3
+       }
+      }
+     ],
+     "entryName": "alexscaves:sweetberry_ice_cream_scoop12"
+    },
+    {
+     "type": "item",
+     "name": "alexscaves:hot_chocolate_bottle",
+     "weight": 10,
+     "functions": [
+      {
+       "function": "set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      }
+     ],
+     "entryName": "alexscaves:hot_chocolate_bottle13"
+    },
+    {
+     "type": "item",
+     "name": "alexscaves:purple_soda_bottle_rocket",
+     "weight": 5,
+     "functions": [
+      {
+       "function": "set_count",
+       "count": {
+        "min": 1,
+        "max": 3
+       }
+      }
+     ],
+     "entryName": "alexscaves:purple_soda_bottle_rocket14"
+    },
+    {
+     "type": "item",
+     "functions": [
+      {
+       "function": "enchant_with_levels",
+       "levels": 14.0,
+       "treasure": true
+      }
+     ],
+     "name": "minecraft:book",
+     "weight": 2,
+     "entryName": "minecraft:book15"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+{
+ "parent": "block/wall_inventory",
+ "textures": {
+  "wall": "alexscaves:block/smooth_limestone"
+ }
+}

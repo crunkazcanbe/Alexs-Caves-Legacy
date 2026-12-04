@@ -1,0 +1,6 @@
+{
+ "parent": "block/fence_gate_closed",
+ "textures": {
+  "texture": "alexscaves:block/pewen/pewen_planks"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:galena_pillar",
+  "count": 2
+ },
+ "pattern": [
+  "G",
+  "G"
+ ],
+ "key": {
+  "G": {
+   "item": "alexscaves:galena"
+  }
+ }
+}

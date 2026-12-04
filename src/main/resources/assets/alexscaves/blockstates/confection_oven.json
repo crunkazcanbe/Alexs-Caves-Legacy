@@ -1,0 +1,73 @@
+{
+ "variants": {
+  "cookstate=0,facing=down": {
+   "model": "alexscaves:confection_oven",
+   "x": 90
+  },
+  "cookstate=0,facing=east": {
+   "model": "alexscaves:confection_oven",
+   "y": 90
+  },
+  "cookstate=0,facing=north": {
+   "model": "alexscaves:confection_oven"
+  },
+  "cookstate=0,facing=south": {
+   "model": "alexscaves:confection_oven",
+   "y": 180
+  },
+  "cookstate=0,facing=up": {
+   "model": "alexscaves:confection_oven",
+   "x": 270
+  },
+  "cookstate=0,facing=west": {
+   "model": "alexscaves:confection_oven",
+   "y": 270
+  },
+  "cookstate=1,facing=down": {
+   "model": "alexscaves:confection_oven_spawning",
+   "x": 90
+  },
+  "cookstate=1,facing=east": {
+   "model": "alexscaves:confection_oven_spawning",
+   "y": 90
+  },
+  "cookstate=1,facing=north": {
+   "model": "alexscaves:confection_oven_spawning"
+  },
+  "cookstate=1,facing=south": {
+   "model": "alexscaves:confection_oven_spawning",
+   "y": 180
+  },
+  "cookstate=1,facing=up": {
+   "model": "alexscaves:confection_oven_spawning",
+   "x": 270
+  },
+  "cookstate=1,facing=west": {
+   "model": "alexscaves:confection_oven_spawning",
+   "y": 270
+  },
+  "cookstate=2,facing=down": {
+   "model": "alexscaves:confection_oven_cooling",
+   "x": 90
+  },
+  "cookstate=2,facing=east": {
+   "model": "alexscaves:confection_oven_cooling",
+   "y": 90
+  },
+  "cookstate=2,facing=north": {
+   "model": "alexscaves:confection_oven_cooling"
+  },
+  "cookstate=2,facing=south": {
+   "model": "alexscaves:confection_oven_cooling",
+   "y": 180
+  },
+  "cookstate=2,facing=up": {
+   "model": "alexscaves:confection_oven_cooling",
+   "x": 270
+  },
+  "cookstate=2,facing=west": {
+   "model": "alexscaves:confection_oven_cooling",
+   "y": 270
+  }
+ }
+}

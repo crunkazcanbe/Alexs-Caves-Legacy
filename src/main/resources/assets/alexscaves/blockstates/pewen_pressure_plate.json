@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "powered=false": {
+   "model": "alexscaves:pewen_pressure_plate_up"
+  },
+  "powered=true": {
+   "model": "alexscaves:pewen_pressure_plate_down"
+  }
+ }
+}

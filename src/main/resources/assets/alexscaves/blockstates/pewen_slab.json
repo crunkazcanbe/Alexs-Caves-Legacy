@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "alexscaves:pewen_slab"
+  },
+  "type=double": {
+   "model": "alexscaves:pewen_planks"
+  },
+  "type=top": {
+   "model": "alexscaves:pewen_slab_top"
+  }
+ }
+}

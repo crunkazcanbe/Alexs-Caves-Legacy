@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:scarlet_magnet",
+  "count": 1
+ },
+ "pattern": [
+  "I I",
+  "N N",
+  "NNN"
+ ],
+ "key": {
+  "N": {
+   "item": "alexscaves:scarlet_neodymium_ingot"
+  },
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "ingotIron"
+  }
+ }
+}

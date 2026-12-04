@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "result": {
+  "item": "alexscaves:pewen_planks",
+  "count": 4
+ },
+ "ingredients": [
+  {
+   "item": "alexscaves:pewen_log"
+  }
+ ]
+}

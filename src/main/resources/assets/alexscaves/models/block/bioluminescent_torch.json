@@ -1,0 +1,6 @@
+{
+ "parent": "block/torch",
+ "textures": {
+  "torch": "alexscaves:block/bioluminescent_torch"
+ }
+}

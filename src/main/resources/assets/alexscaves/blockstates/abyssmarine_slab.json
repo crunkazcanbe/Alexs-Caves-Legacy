@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "alexscaves:abyssmarine_slab"
+  },
+  "type=double": {
+   "model": "alexscaves:abyssmarine"
+  },
+  "type=top": {
+   "model": "alexscaves:abyssmarine_slab_top"
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:burrowing_arrow",
+  "count": 4
+ },
+ "pattern": [
+  "T",
+  "S",
+  "D"
+ ],
+ "key": {
+  "T": {
+   "item": "alexscaves:corrodent_teeth"
+  },
+  "S": {
+   "type": "forge:ore_dict",
+   "ore": "stickWood"
+  },
+  "D": {
+   "item": "alexscaves:dark_tatters"
+  }
+ }
+}

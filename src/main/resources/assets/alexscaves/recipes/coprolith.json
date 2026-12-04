@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:coprolith",
+  "count": 4
+ },
+ "pattern": [
+  "PDP",
+  "DPD",
+  "PDP"
+ ],
+ "key": {
+  "P": {
+   "item": "alexscaves:guanostone"
+  },
+  "D": {
+   "item": "alexscaves:guano_block"
+  }
+ }
+}

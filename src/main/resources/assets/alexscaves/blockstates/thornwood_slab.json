@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "alexscaves:thornwood_slab"
+  },
+  "type=double": {
+   "model": "alexscaves:thornwood_planks"
+  },
+  "type=top": {
+   "model": "alexscaves:thornwood_slab_top"
+  }
+ }
+}

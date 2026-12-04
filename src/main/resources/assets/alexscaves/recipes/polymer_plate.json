@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "result": {
+  "item": "alexscaves:polymer_plate",
+  "count": 4
+ },
+ "ingredients": [
+  {
+   "item": "alexscaves:toxic_paste"
+  },
+  {
+   "item": "alexscaves:radon_bottle"
+  },
+  {
+   "item": "alexscaves:sulfur_dust"
+  },
+  {
+   "type": "forge:ore_dict",
+   "ore": "ingotIron"
+  }
+ ]
+}

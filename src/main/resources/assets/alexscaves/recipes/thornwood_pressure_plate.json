@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:thornwood_pressure_plate",
+  "count": 1
+ },
+ "pattern": [
+  "##"
+ ],
+ "key": {
+  "#": {
+   "item": "alexscaves:thornwood_planks"
+  }
+ }
+}

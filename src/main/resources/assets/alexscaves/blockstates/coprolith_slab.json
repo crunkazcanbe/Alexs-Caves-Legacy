@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "alexscaves:coprolith_slab"
+  },
+  "type=double": {
+   "model": "alexscaves:coprolith"
+  },
+  "type=top": {
+   "model": "alexscaves:coprolith_slab_top"
+  }
+ }
+}

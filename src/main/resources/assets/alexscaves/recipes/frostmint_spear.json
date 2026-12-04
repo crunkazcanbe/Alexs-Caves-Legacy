@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:frostmint_spear",
+  "count": 4
+ },
+ "pattern": [
+  " F ",
+  "FCF",
+  " C "
+ ],
+ "key": {
+  "F": {
+   "item": "alexscaves:frostmint"
+  },
+  "C": {
+   "item": "alexscaves:candy_cane"
+  }
+ }
+}

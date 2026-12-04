@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "result": {
+  "item": "alexscaves:hot_chocolate_bottle",
+  "count": 1
+ },
+ "ingredients": [
+  {
+   "item": "alexscaves:block_of_chocolate"
+  },
+  {
+   "item": "alexscaves:block_of_chocolate"
+  },
+  {
+   "item": "minecraft:sugar"
+  },
+  {
+   "item": "minecraft:glass_bottle"
+  }
+ ]
+}
