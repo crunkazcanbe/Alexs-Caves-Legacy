@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "result": {
+  "item": "minecraft:dye",
+  "data": 15,
+  "count": 1
+ },
+ "ingredients": [
+  [
+   {
+    "item": "alexscaves:thin_bone"
+   },
+   {
+    "item": "alexscaves:bone_nodule"
+   },
+   {
+    "item": "alexscaves:bone_ribs"
+   },
+   {
+    "item": "alexscaves:bone_ribs"
+   }
+  ]
+ ]
+}

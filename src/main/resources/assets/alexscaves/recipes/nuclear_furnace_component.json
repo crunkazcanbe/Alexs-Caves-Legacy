@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:nuclear_furnace_component",
+  "count": 2
+ },
+ "pattern": [
+  "UCU",
+  "CFC",
+  "UCU"
+ ],
+ "key": {
+  "C": {
+   "item": "alexscaves:charred_remnant"
+  },
+  "U": [
+   {
+    "item": "alexscaves:uranium"
+   }
+  ],
+  "F": {
+   "item": "minecraft:furnace"
+  }
+ }
+}

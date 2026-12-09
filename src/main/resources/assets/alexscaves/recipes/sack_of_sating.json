@@ -1,0 +1,36 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "LTL",
+  "G G",
+  "GGG"
+ ],
+ "key": {
+  "L": {
+   "item": "alexscaves:licoroot_vine"
+  },
+  "T": {
+   "item": "alexscaves:sweet_tooth"
+  },
+  "G": [
+   {
+    "item": "alexscaves:gelatin_red"
+   },
+   {
+    "item": "alexscaves:gelatin_green"
+   },
+   {
+    "item": "alexscaves:gelatin_blue"
+   },
+   {
+    "item": "alexscaves:gelatin_yellow"
+   },
+   {
+    "item": "alexscaves:gelatin_pink"
+   }
+  ]
+ },
+ "result": {
+  "item": "alexscaves:sack_of_sating"
+ }
+}

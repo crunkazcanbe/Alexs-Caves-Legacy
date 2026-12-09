@@ -405,4 +405,13 @@ public class GrottoceratopsModel extends AdvancedEntityModel<GrottoceratopsEntit
 
 
 
+
+    /** Dinosaur spirit: only the horned head orbits the player. */
+    public void renderSpirit(float scale) {
+        resetToDefaultPose();
+        GlStateManager.pushMatrix();
+        GlStateManager.translate(0, 1.3F, 1);
+        head.render(scale);
+        GlStateManager.popMatrix();
+    }
 }

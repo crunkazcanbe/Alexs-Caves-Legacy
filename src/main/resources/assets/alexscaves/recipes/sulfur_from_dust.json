@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:sulfur",
+  "count": 1
+ },
+ "pattern": [
+  "SSS",
+  "SSS",
+  "SSS"
+ ],
+ "key": {
+  "S": [
+   {
+    "item": "alexscaves:sulfur_dust"
+   }
+  ]
+ }
+}

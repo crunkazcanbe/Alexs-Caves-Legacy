@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:rock_candy_light_gray",
+  "count": 4
+ },
+ "pattern": [
+  "SPS",
+  "PDP",
+  "SPS"
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:sugar"
+  },
+  "P": {
+   "item": "alexscaves:peppermint_powder"
+  },
+  "D": {
+   "type": "forge:ore_dict",
+   "ore": "dyeLightGray"
+  }
+ }
+}

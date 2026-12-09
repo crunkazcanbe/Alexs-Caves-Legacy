@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:magnetic_levitation_rail",
+  "count": 6
+ },
+ "pattern": [
+  "INI",
+  "ISI",
+  "INI"
+ ],
+ "key": {
+  "N": {
+   "item": "alexscaves:azure_neodymium_ingot"
+  },
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "ingotIron"
+  },
+  "S": {
+   "type": "forge:ore_dict",
+   "ore": "stickWood"
+  }
+ }
+}

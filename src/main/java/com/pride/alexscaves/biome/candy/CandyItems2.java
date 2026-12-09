@@ -24,6 +24,7 @@ public final class CandyItems2 {
     static void load() {
         SUGAR_STAFF = ACItems.reg("sugar_staff", new Item() {
             { setMaxStackSize(1); setMaxDamage(100); setFull3D(); }
+            @Override public int getItemEnchantability() { return 1; }
             @Override public ActionResult<ItemStack> onItemRightClick(World w, EntityPlayer p, EnumHand hand) {
                 ItemStack s = p.getHeldItem(hand);
                 if (!w.isRemote) {
@@ -33,18 +34,29 @@ public final class CandyItems2 {
                         BlockPos g = new BlockPos(p);
                         while (g.getY() > 1 && w.isAirBlock(g.down())) g = g.down();
                         h.setPosition(p.posX, g.getY(), p.posZ);
+                        h.setHex(100 + 60 * com.pride.alexscaves.enchant.ACEnchants.level(s, "spell_lasting"), 1F + 0.25F * com.pride.alexscaves.enchant.ACEnchants.level(s, "humungous_hex"));
                         w.spawnEntity(h);
                         w.playSound(null, p.posX, p.posY, p.posZ, ACSounds.get("sugar_staff_cast_hex"), SoundCategory.PLAYERS, 1F, 1F);
                         p.getCooldownTracker().setCooldown(this, 100);
                     } else {
-                        for (int i = 0; i < 3; i++) {
-                            CandyProjectile m = new CandyProjectile(w, p, CandyProjectile.PEPPERMINT);
-                            m.orbitAngle = i * 120F; m.life = 80;
+                        // Multiple Mint: +1 peppermint/level; Peppermint Punting: they roll forward instead; Seekcandy: they seek the mob you look at
+                        int n = 3 + com.pride.alexscaves.enchant.ACEnchants.level(s, "multiple_mint");
+                        boolean punt = com.pride.alexscaves.enchant.ACEnchants.has(s, "peppermint_punting");
+                        net.minecraft.entity.Entity seek = com.pride.alexscaves.enchant.ACEnchants.has(s, "seekcandy") ? lookedAtMob(p, 32) : null;
+                        int cooldown = seek != null ? 50 : punt ? 20 : 80;
+                        for (int i = 0; i < n; i++) {
+                            CandyProjectile m = CandyProjectile.create(w, p, CandyProjectile.PEPPERMINT);
+                            m.orbitAngle = i * 360F / n; m.life = 80; m.seek = seek;
                             m.setPosition(p.posX, p.posY + p.height * 0.45, p.posZ);
+                            if (punt && seek == null) {
+                                m.straight = true;
+                                float yaw = p.rotationYawHead + (i - 1) * 15F;
+                                m.motionX = -Math.sin(Math.toRadians(yaw)) * 0.7; m.motionZ = Math.cos(Math.toRadians(yaw)) * 0.7;
+                            }
                             w.spawnEntity(m);
                         }
                         w.playSound(null, p.posX, p.posY, p.posZ, ACSounds.get("sugar_staff_cast_peppermint"), SoundCategory.PLAYERS, 1F, 1F);
-                        p.getCooldownTracker().setCooldown(this, 40);
+                        p.getCooldownTracker().setCooldown(this, cooldown);
                     }
                     s.damageItem(1, p);
                 }
@@ -70,7 +82,7 @@ public final class CandyItems2 {
             @Override public ActionResult<ItemStack> onItemRightClick(World w, EntityPlayer p, EnumHand hand) {
                 ItemStack s = p.getHeldItem(hand);
                 if (!w.isRemote) {
-                    CandyProjectile c = new CandyProjectile(w, p, kind);
+                    CandyProjectile c = CandyProjectile.create(w, p, kind);
                     c.shoot(p, p.rotationPitch, p.rotationYaw, 0F, kind == CandyProjectile.SODA_ROCKET ? 1.2F : 1.0F, 1F);
                     w.spawnEntity(c);
                 }
@@ -92,7 +104,7 @@ public final class CandyItems2 {
             if (f < 0.1F || !(e instanceof EntityPlayer)) return;
             EntityPlayer p = (EntityPlayer) e;
             if (!w.isRemote) {
-                CandyProjectile c = new CandyProjectile(w, p, CandyProjectile.FROSTMINT_SPEAR);
+                CandyProjectile c = CandyProjectile.create(w, p, CandyProjectile.FROSTMINT_SPEAR);
                 c.shoot(p, p.rotationPitch, p.rotationYaw, 0F, f * 2.5F, 1F);
                 w.spawnEntity(c);
                 w.playSound(null, p.posX, p.posY, p.posZ, ACSounds.get("frostmint_spear_throw"), SoundCategory.PLAYERS, 1F, 1F);
@@ -103,17 +115,37 @@ public final class CandyItems2 {
     }
 
     /** Shot Gum: a gumball shotgun, 8 shots per gumball pile reload (ShotGumItem). */
+    /** Closest mob along the look vector (upstream SeaStaffItem.getClosestLookingAtEntityFor, simplified). */
+    static net.minecraft.entity.Entity lookedAtMob(EntityPlayer p, double dist) {
+        net.minecraft.util.math.Vec3d eye = p.getPositionEyes(1F), end = eye.add(p.getLookVec().scale(dist));
+        net.minecraft.util.math.RayTraceResult b = p.world.rayTraceBlocks(eye, end, false, true, false);
+        if (b != null) end = b.hitVec;
+        net.minecraft.entity.Entity best = null; double bd = Double.MAX_VALUE;
+        for (net.minecraft.entity.EntityLiving e : p.world.getEntitiesWithinAABB(net.minecraft.entity.EntityLiving.class, new net.minecraft.util.math.AxisAlignedBB(eye, end).grow(2))) {
+            net.minecraft.util.math.RayTraceResult r = e.getEntityBoundingBox().grow(1.5).calculateIntercept(eye, end);
+            if (r != null && eye.distanceTo(r.hitVec) < bd && p.canEntityBeSeen(e)) { bd = eye.distanceTo(r.hitVec); best = e; }
+        }
+        return best;
+    }
+
     static class ShotGum extends Item {
         ShotGum() { setMaxStackSize(1); setFull3D(); }
+        @Override public int getItemEnchantability() { return 1; }
         static int ammo(ItemStack s) { return s.hasTagCompound() ? s.getTagCompound().getInteger("Gumballs") : 0; }
         @Override public ActionResult<ItemStack> onItemRightClick(World w, EntityPlayer p, EnumHand hand) {
             ItemStack s = p.getHeldItem(hand);
             if (!s.hasTagCompound()) s.setTagCompound(new net.minecraft.nbt.NBTTagCompound());
             if (ammo(s) > 0) {
-                if (!w.isRemote) for (int i = 0; i < 4; i++) {
-                    CandyProjectile g = new CandyProjectile(w, p, CandyProjectile.GUMBALL);
-                    g.damage = 3F; g.bounces = 2;
-                    g.shoot(p, p.rotationPitch, p.rotationYaw, 0F, 1.6F, 10F);
+                // Explosive Flavor: one slow exploding gumball; Bouncy Ball: +2 bounces/level; Targeted Ricochet: bounces home in;
+                // Triple Split: splits into 3 on hit
+                boolean explosive = com.pride.alexscaves.enchant.ACEnchants.has(s, "explosive_flavor");
+                if (!w.isRemote) for (int i = 0; i < (explosive ? 1 : 4); i++) {
+                    CandyProjectile g = CandyProjectile.create(w, p, CandyProjectile.GUMBALL);
+                    g.damage = 3F; g.bounces = 2 + com.pride.alexscaves.enchant.ACEnchants.level(s, "bouncy_ball") * 2;
+                    g.explosive = explosive;
+                    g.ricochet = com.pride.alexscaves.enchant.ACEnchants.has(s, "targeted_ricochet");
+                    g.split = com.pride.alexscaves.enchant.ACEnchants.has(s, "triple_split");
+                    g.shoot(p, p.rotationPitch, p.rotationYaw, 0F, explosive ? 0.5F : 1.6F, explosive ? 5F : 10F);
                     w.spawnEntity(g);
                 }
                 s.getTagCompound().setInteger("Gumballs", ammo(s) - 1);

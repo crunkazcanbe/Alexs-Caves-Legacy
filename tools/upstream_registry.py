@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Extract upstream Alex's Caves registries + creative tab order from ~/mc-mods/refs/AlexsCaves -> JSON."""
+import re, json, os, sys
+R = os.path.expanduser('~/mc-mods/refs/AlexsCaves/src/main/java/com/github/alexmodguy/alexscaves')
+def rd(p): return open(os.path.join(R, p)).read()
+def consts(src):  # CONST -> id
+    return dict(re.findall(r'RegistryObject<[^>]*(?:<[^>]*>)?[^>]*>\s+(\w+)\s*=\s*\w+\(\s*"([a-z0-9_]+)"', src)) | \
+           dict(re.findall(r'(\w+)\s*=\s*\w+\.register\(\s*"([a-z0-9_]+)"', src))
+blk = rd('server/block/ACBlockRegistry.java'); itm = rd('server/item/ACItemRegistry.java')
+bc, ic = consts(blk), consts(itm)
+out = {}
+out['blocks'] = re.findall(r'(?:registerBlockAndItem|DEF_REG\.register|register\w*)\(\s*"([a-z0-9_]+)"', blk)
+out['block_no_item'] = [m for m in re.findall(r'DEF_REG\.register\(\s*"([a-z0-9_]+)"', blk)]
+eggs = re.findall(r'spawnEgg\("([a-z_]+)",\s*\w+\.\w+,\s*\w+,\s*\w+,\s*ACBiomeRegistry\.(\w+)\)', itm)
+out['items'] = re.findall(r'DEF_REG\.register\(\s*"([a-z0-9_]+)"', itm) + ['spawn_egg_' + e for e, _ in eggs]
+out['entities'] = re.findall(r'"([a-z0-9_]+)"', ''.join(re.findall(r'registerEntity\((?:[^;])*?;', rd('server/entity/ACEntityRegistry.java')))) or []
+ent = rd('server/entity/ACEntityRegistry.java'); out['entities'] = re.findall(r'\.build\("([a-z0-9_]+)"\)|registerEntity\([^"]*"([a-z0-9_]+)"', ent)
+out['entities'] = sorted({a or b for a, b in out['entities']})
+out['particles'] = re.findall(r'register\(\s*"([a-z0-9_]+)"', rd('client/particle/ACParticleRegistry.java'))
+out['sounds'] = re.findall(r'createSoundEvent\(\s*"([a-z0-9_]+)"', rd('server/misc/ACSoundRegistry.java'))
+out['enchantments'] = re.findall(r'register\(\s*"([a-z0-9_]+)"', rd('server/enchantment/ACEnchantmentRegistry.java'))
+eff = rd('server/potion/ACEffectRegistry.java')
+out['effects'] = re.findall(r'MobEffect>\s+\w+\s*=\s*DEF_REG\.register\(\s*"([a-z0-9_]+)"', eff)
+out['potions'] = re.findall(r'Potion>\s+\w+\s*=\s*\w+\.register\(\s*"([a-z0-9_]+)"', eff)
+out['biomes'] = re.findall(r'"(magnetic_caves|primordial_caves|toxic_caves|abyssal_chasm|forlorn_hollows|candy_cavity)"', rd('server/level/biome/ACBiomeRegistry.java'))
+out['structures'] = re.findall(r'register\(\s*"([a-z0-9_]+)"', rd('server/level/structure/ACStructureRegistry.java'))
+out['features'] = re.findall(r'register\(\s*"([a-z0-9_]+)"', rd('server/level/feature/ACFeatureRegistry.java'))
+out['fluids'] = re.findall(r'register\(\s*"([a-z0-9_]+)"', rd('server/block/fluid/ACFluidRegistry.java'))
+# enchant categories
+ench = rd('server/enchantment/ACEnchantmentRegistry.java')
+cat = {}
+for name, body in re.findall(r'register\(\s*"([a-z0-9_]+)",\s*\(\)\s*->\s*new\s+\w+\(([^;]*)\);', ench):
+    m = re.search(r'ACEnchantmentRegistry\.(\w+)|\b(GALENA_GAUNTLET|RESISTOR_SHIELD|PRIMITIVE_CLUB|EXTINCTION_SPEAR|RAYGUN|ORTHOLANCE|MAGIC_CONCH|SEA_STAFF|TOTEM_OF_POSSESSION|DESOLATE_DAGGER|DREADBOW|SHOT_GUM|SUGAR_STAFF)\b', body)
+    cat.setdefault((m.group(1) or m.group(2)) if m else '?', []).append(name)
+out['enchant_categories'] = cat
+pots = dict(re.findall(r'Potion>\s+(\w+)\s*=\s*\w+\.register\(\s*"([a-z0-9_]+)"', eff))
+tabsrc = rd('server/misc/ACCreativeTabRegistry.java')
+tabs = {}
+for tab, body in re.findall(r'CreativeModeTab>\s+\w+\s*=\s*DEF_REG\.register\("(\w+)"(.*?)\.build\(\)\);', tabsrc, re.S):
+    L = []
+    for line in body.splitlines():
+        line = line.strip()
+        m = re.search(r'add\(output,\s*AC(Block|Item)Registry\.(\w+)\.get', line)
+        if m: L.append((bc if m.group(1) == 'Block' else ic).get(m.group(2), '?' + m.group(2))); continue
+        m = re.search(r'CaveInfoItem\.create\(ACItemRegistry\.(\w+)', line)
+        if m: L.append(ic[m.group(1)] + '{biome=' + tab + '}'); continue
+        if 'CaveMapItem.createMap' in line: L.append('cave_map{biome=' + tab + '}'); continue
+        if 'getSpawnEggsForTab' in line:
+            b = re.search(r'ACBiomeRegistry\.(\w+)', line).group(1)
+            L += ['spawn_egg_' + e for e, t in eggs if t == b]; continue
+        m = re.search(r'create(Splash|Lingering)?Potion\(ACEffectRegistry\.(\w+)', line)
+        if m: L.append(('minecraft:' + {None: 'potion', 'Splash': 'splash_potion', 'Lingering': 'lingering_potion'}[m.group(1)]) + '{' + pots[m.group(2)] + '}'); continue
+        m = re.search(r'addAllEnchantsToCreativeTab\(output,\s*ACEnchantmentRegistry\.(\w+)', line)
+        if m: L += ['minecraft:enchanted_book{' + e + '}' for e in cat.get(m.group(1), [])]; continue
+        if 'output.accept' in line or 'add(output' in line: L.append('??' + line)
+    tabs[tab] = L
+out['tabs'] = tabs
+json.dump(out, open(sys.argv[1], 'w'), indent=1)
+for k, v in out.items(): print(k, len(v) if not isinstance(v, dict) else {a: len(b) for a, b in v.items()})
+
+# creative tab layout resource for ACTabs (one line per entry, upstream order, duplicates dropped)
+if len(sys.argv) > 2:
+    with open(sys.argv[2], 'w') as f:
+        f.write('# generated by tools/upstream_registry.py from upstream ACCreativeTabRegistry - do not edit by hand\n')
+        for tab, L in tabs.items():
+            seen = set()
+            for e in L:
+                if e in seen: continue
+                seen.add(e)
+                if e.startswith('??'): e = 'jellybeans'
+                f.write(tab + ' ' + e + '\n')

@@ -163,10 +163,11 @@ public class ToxicClientEvents {
             ToxicRenderers.orientZ(ray);
             ToxicRenderers.beginGlow(true, false);
             GlStateManager.disableCull();
-            mc.getTextureManager().bindTexture(ToxicRenderers.tex("raygun/raygun_ray"));
+            boolean gamma = com.pride.alexscaves.enchant.ACEnchants.has(use, "gamma_ray");
+            mc.getTextureManager().bindTexture(ToxicRenderers.tex(gamma ? "raygun/raygun_blue_ray" : "raygun/raygun_ray"));
             ToxicRenderers.tube(6, 0.09F * grow, (float) ray.lengthVector(), age * -0.3F, (float) ray.lengthVector() * 0.5F, 1F, 1F);
             GlStateManager.disableTexture2D(); org.lwjgl.opengl.GL11.glDisable(org.lwjgl.opengl.GL11.GL_TEXTURE_2D);
-            GlStateManager.color(0.3F, 1F, 0.1F, 1F);
+            if (gamma) GlStateManager.color(0.1F, 0.5F, 1F, 1F); else GlStateManager.color(0.3F, 1F, 0.1F, 1F);
             ToxicRenderers.tube(6, 0.3F * grow, (float) ray.lengthVector(), 0, 0, 0.18F, 0.12F);
             GlStateManager.enableTexture2D(); org.lwjgl.opengl.GL11.glEnable(org.lwjgl.opengl.GL11.GL_TEXTURE_2D);
             GlStateManager.enableCull();
@@ -212,7 +213,7 @@ public class ToxicClientEvents {
         if (dark > 0) { e.setRed(e.getRed() * (1 - dark * 0.6F) + 0.25F * dark); e.setGreen(e.getGreen() * (1 - dark * 0.7F) + 0.12F * dark); e.setBlue(e.getBlue() * (1 - dark * 0.8F) + 0.05F * dark); }
     }
 
-    @SubscribeEvent(priority = EventPriority.LOWEST)
+    @SubscribeEvent(priority = EventPriority.LOW) // before ACEffectsClient's LOWEST deepsight scaling
     public void fog(EntityViewRenderEvent.FogDensity e) {
         if (inAcid(Minecraft.getMinecraft(), (float) e.getRenderPartialTicks())) {
             GlStateManager.setFog(GlStateManager.FogMode.EXP);
@@ -299,11 +300,12 @@ public class ToxicClientEvents {
             GlStateManager.rotate(180, 0, 1, 0);
             GlStateManager.scale(0.9F, 0.9F, 0.9F);
             model.setupAnim(null, use, age, 0, 0, 0);
-            mc.getTextureManager().bindTexture(ToxicRenderers.tex("raygun/raygun"));
+            boolean gamma = com.pride.alexscaves.enchant.ACEnchants.has(stack, "gamma_ray");
+            mc.getTextureManager().bindTexture(ToxicRenderers.tex(gamma ? "raygun/raygun_blue" : "raygun/raygun"));
             GlStateManager.disableCull();
             model.renderParts(0.0625F);
             if (pulse > 0) {
-                mc.getTextureManager().bindTexture(ToxicRenderers.tex("raygun/raygun_active"));
+                mc.getTextureManager().bindTexture(ToxicRenderers.tex(gamma ? "raygun/raygun_blue_active" : "raygun/raygun_active"));
                 GlStateManager.enableBlend();
                 GlStateManager.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE);
                 GlStateManager.depthMask(false);

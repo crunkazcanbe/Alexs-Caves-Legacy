@@ -9,7 +9,7 @@ models, textures, animations, sounds and music**.
 
 ![Primordial Caves dinosaurs](docs/images/primordial_lineup.png)
 
-## Features (v0.2.0 — all six biomes)
+## Features (v0.4.0 — all six biomes, tech, all 51 enchantments)
 - **Primordial Caves** — sunlit lost-world caverns with pewen trees, ambersol, volcanos and cave paintings.
   Trilocaris, Grottoceratops, Vallumraptor (ambushes, opens doors), Subterranodon (tame + fly), Tremorsaurus
   (tame + ride, R roars), Relicheirus, Atlatitan (ridable) and the **Luxtructosaurus** boss (Ominous Catalyst on a

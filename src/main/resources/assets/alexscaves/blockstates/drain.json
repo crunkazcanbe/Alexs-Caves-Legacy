@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "open=false": {
+   "model": "alexscaves:drain_closed"
+  },
+  "open=true": {
+   "model": "alexscaves:drain_open"
+  }
+ }
+}

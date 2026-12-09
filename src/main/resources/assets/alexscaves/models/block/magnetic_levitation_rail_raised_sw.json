@@ -1,0 +1,7 @@
+{
+ "parent": "block/rail_raised_sw",
+ "ambientocclusion": false,
+ "textures": {
+  "rail": "alexscaves:block/magnetic_levitation_rail"
+ }
+}

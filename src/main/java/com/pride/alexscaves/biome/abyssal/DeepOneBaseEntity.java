@@ -45,6 +45,9 @@ public abstract class DeepOneBaseEntity extends SwimmingMob implements IMob, IAn
     @Nullable private BlockPos lastAltar;
     private int barterCooldown = 100, disappearCooldown;
     protected ItemStack tradeReward = ItemStack.EMPTY;
+    /** Magic conch: who called this deep one and how long it stays (DeepOneBaseEntity.setSummonedBy). */
+    @Nullable private java.util.UUID summoner;
+    private int summonTime;
 
     public DeepOneBaseEntity(World w) {
         super(w);
@@ -57,7 +60,44 @@ public abstract class DeepOneBaseEntity extends SwimmingMob implements IMob, IAn
     @Override public PathNavigate getNavigator() { return isInWater() ? waterNav : landNav; }
     @Override protected boolean breathesWater() { return false; }
     @Override protected boolean flopsOnLand() { return false; }
-    @Override protected boolean canDespawn() { return world.getDifficulty() != EnumDifficulty.PEACEFUL && !hasCustomName(); }
+    @Override protected boolean canDespawn() { return summoner == null && world.getDifficulty() != EnumDifficulty.PEACEFUL && !hasCustomName(); }
+
+    public void setSummonedBy(EntityLivingBase by, int time) {
+        summoner = by.getUniqueID();
+        summonTime = time;
+        playSound(ACSounds.get("magic_conch_summon"), 1F, 1F);
+        copyTarget(by);
+    }
+    public boolean isSummoned() { return summoner != null; }
+
+    @Nullable private EntityLivingBase summonerEntity() {
+        if (summoner == null) return null;
+        EntityPlayer p = world.getPlayerEntityByUUID(summoner);
+        if (p != null) return p;
+        for (EntityLivingBase e : world.getEntitiesWithinAABB(EntityLivingBase.class, getEntityBoundingBox().grow(64))) if (summoner.equals(e.getUniqueID())) return e;
+        return null;
+    }
+
+    /** Fight what the summoner fights (its attacker, or what it last hit). */
+    private void copyTarget(EntityLivingBase by) {
+        EntityLivingBase t = by.getRevengeTarget() != null ? by.getRevengeTarget() : by.getLastAttackedEntity();
+        if (t != null && t != this && !(t instanceof DeepOneBaseEntity) && t.isEntityAlive()) setAttackTarget(t);
+    }
+
+    private void summonTick() {
+        if (summoner == null) return;
+        if (--summonTime <= 0) {
+            playSound(ACSounds.get("magic_conch_summon"), 1F, 1F);
+            ((net.minecraft.world.WorldServer) world).spawnParticle(net.minecraft.util.EnumParticleTypes.WATER_SPLASH, posX, posY + height * 0.5, posZ, 40, width * 0.5, height * 0.5, width * 0.5, 0.1);
+            setDead();
+            return;
+        }
+        EntityLivingBase by = summonerEntity();
+        if (by == null) return;
+        if (getAttackTarget() == by) setAttackTarget(null);
+        if (getAttackTarget() == null || !getAttackTarget().isEntityAlive()) copyTarget(by);
+        if (getAttackTarget() == null && ticksExisted % 20 == 0 && getDistance(by) > 10) getNavigator().tryMoveToEntityLiving(by, 1.2);
+    }
     @Override public boolean getCanSpawnHere() { return world.getDifficulty() != EnumDifficulty.PEACEFUL && super.getCanSpawnHere(); }
 
     @Override
@@ -78,7 +118,7 @@ public abstract class DeepOneBaseEntity extends SwimmingMob implements IMob, IAn
         targetTasks.addTask(1, new EntityAIHurtByTarget(this, true));
         targetTasks.addTask(2, new EntityAIBase() { // DeepOneTargetHostilePlayersGoal
             public boolean shouldExecute() {
-                if (getAttackTarget() != null || rand.nextInt(10) != 0) return false;
+                if (summoner != null || getAttackTarget() != null || rand.nextInt(10) != 0) return false;
                 for (EntityPlayer p : world.getEntitiesWithinAABB(EntityPlayer.class, getEntityBoundingBox().grow(32))) {
                     if (!p.capabilities.isCreativeMode && !p.isSpectator() && reaction(p) == Reaction.AGGRESSIVE) { setAttackTarget(p); return false; }
                 }
@@ -145,6 +185,7 @@ public abstract class DeepOneBaseEntity extends SwimmingMob implements IMob, IAn
         if (!world.isRemote) {
             if (world.getDifficulty() == EnumDifficulty.PEACEFUL) setDead();
             if (disappearCooldown > 0) disappearCooldown--;
+            summonTick();
             if (animation == getTradingAnimation() && animationTick == animation.getDuration() - 2) finishTrade();
         }
     }
@@ -270,12 +311,14 @@ public abstract class DeepOneBaseEntity extends SwimmingMob implements IMob, IAn
     public void writeEntityToNBT(NBTTagCompound t) {
         super.writeEntityToNBT(t);
         if (lastAltar != null) t.setTag("Altar", NBTUtil.createPosTag(lastAltar));
+        if (summoner != null) { t.setUniqueId("SummonerUUID", summoner); t.setInteger("SummonTime", summonTime); }
     }
 
     @Override
     public void readEntityFromNBT(NBTTagCompound t) {
         super.readEntityFromNBT(t);
         if (t.hasKey("Altar")) lastAltar = NBTUtil.getPosFromTag(t.getCompoundTag("Altar"));
+        if (t.hasUniqueId("SummonerUUID")) { summoner = t.getUniqueId("SummonerUUID"); summonTime = t.getInteger("SummonTime"); }
     }
 
     static ItemStack pick(java.util.Random r, Object[][] table) {

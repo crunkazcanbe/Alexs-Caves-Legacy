@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:radrock_wall",
+  "count": 6
+ },
+ "pattern": [
+  "GGG",
+  "GGG"
+ ],
+ "key": {
+  "G": {
+   "item": "alexscaves:radrock"
+  }
+ }
+}

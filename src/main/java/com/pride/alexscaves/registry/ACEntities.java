@@ -40,7 +40,10 @@ public final class ACEntities {
         plain(e, "falling_tree", FallingTreeEntity.class, 128, 1);
         plain(e, "tephra", TephraEntity.class, 160, 1);
         plain(e, "pewen_boat", PewenBoatEntity.class, 80, 3);
+        plain(e, "thornwood_boat", com.pride.alexscaves.entity.ThornwoodBoatEntity.class, 80, 3);
         plain(e, "seeking_arrow", SeekingArrowEntity.class, 64, 20);
+        plain(e, "extinction_spear", com.pride.alexscaves.entity.ExtinctionSpearEntity.class, 64, 20);
+        plain(e, "dinosaur_spirit", com.pride.alexscaves.entity.DinosaurSpiritEntity.class, 64, 2);
         com.pride.alexscaves.biome.BiomeModules.entities(e);
     }
 

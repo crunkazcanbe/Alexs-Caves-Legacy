@@ -50,6 +50,7 @@ public final class ForlornHollows {
         ACEntities.plain(e, "burrowing_arrow", ForlornProjectiles.BurrowingArrow.class, 64, 20);
         ACEntities.plain(e, "dark_cloud", ForlornProjectiles.DarkCloud.class, 128, 20);
         ACEntities.plain(e, "beholder_eye", ForlornProjectiles.BeholderEye.class, 128, 1);
+        ACEntities.plain(e, "falling_guano", com.pride.alexscaves.misc.ACFallingBlock.Guano.class, 160, 20);
     }
 
     public static void init() {

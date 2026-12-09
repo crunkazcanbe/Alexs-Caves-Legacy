@@ -87,7 +87,7 @@ public final class ForlornBlockTypes {
                 w.setBlockState(pos.down(), below.withProperty(LAYERS, Math.min(8, total)));
                 if (total > 8) w.setBlockState(pos, s.withProperty(LAYERS, total - 8)); else w.setBlockToAir(pos);
             } else if (BlockFalling.canFallThrough(below) && w.isAreaLoaded(pos.add(-32, -32, -32), pos.add(32, 32, 32))) {
-                w.spawnEntity(new EntityFallingBlock(w, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, s));
+                w.spawnEntity(new com.pride.alexscaves.misc.ACFallingBlock.Guano(w, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, s));
             }
         }
         @Override public void onEntityCollidedWithBlock(World w, BlockPos p, IBlockState s, Entity e) { if (forlornEntity(e)) { e.motionX *= 0.9; e.motionZ *= 0.9; } }

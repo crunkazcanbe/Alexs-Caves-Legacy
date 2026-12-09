@@ -32,7 +32,7 @@ import javax.annotation.Nullable;
 /**
  * Submarine (SubmarineEntity): a one-seat copper sub. W/S throttle, A/D turn, Space rise, Ctrl dive,
  * R toggles the floodlights. The floodlights really light the water ahead (self-reverting light-water blocks)
- * and draw the Hullbreaker's attention. Hull takes damage in 5 stages (repair with iron ingots); sneak-punch
+ * and draw the Hullbreaker's attention. Hull takes damage in 5 stages (repair with copper ingots); sneak-punch
  * an empty sub to pick it back up. Keeps the rider's air topped up.
  */
 public class SubmarineEntity extends Entity implements ACNetwork.IRiderKeyListener, IAnimatedEntity {
@@ -71,6 +71,7 @@ public class SubmarineEntity extends Entity implements ACNetwork.IRiderKeyListen
     public int getDamageLevel() { return dataManager.get(DAMAGE); }
     public void setDamageLevel(int i) { dataManager.set(DAMAGE, i); }
     public int getOxidizationLevel() { return dataManager.get(OXIDIZATION); }
+    public void setOxidizationLevel(int i) { dataManager.set(OXIDIZATION, i); }
     public void alert() { if (getDamageLevel() <= 3) dataManager.set(ALERT, 100); }
 
     // model hooks
@@ -229,7 +230,7 @@ public class SubmarineEntity extends Entity implements ACNetwork.IRiderKeyListen
     public boolean processInitialInteract(EntityPlayer p, EnumHand hand) {
         if (p.isSneaking()) return false;
         ItemStack s = p.getHeldItem(hand);
-        if (s.getItem() == Items.IRON_INGOT && getDamageLevel() > 0) {
+        if (com.pride.alexscaves.copper.ACCopper.isOre(s, "ingotCopper") && getDamageLevel() > 0) {
             if (!p.capabilities.isCreativeMode) s.shrink(1);
             playSound(ACSounds.get("submarine_repair"), 1F, 1F);
             setDamageLevel(getDamageLevel() - 1);
@@ -260,7 +261,7 @@ public class SubmarineEntity extends Entity implements ACNetwork.IRiderKeyListen
             damageSustained = 0;
             world.setEntityState(this, (byte) 47);
             if (getDamageLevel() >= 4) {
-                for (int i = 0; i < 2 + rand.nextInt(3); i++) dropItem(Items.IRON_INGOT, 1);
+                for (int i = 0; i < 2 + rand.nextInt(3); i++) entityDropItem(com.pride.alexscaves.copper.ACCopper.ingot(1), 0F);
                 playSound(ACSounds.get("submarine_destroy"), 2F, 1F);
                 setDead();
                 return true;

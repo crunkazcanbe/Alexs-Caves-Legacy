@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:conversion_crucible",
+  "count": 1
+ },
+ "pattern": [
+  "GCG",
+  "GEG",
+  "GGG"
+ ],
+ "key": {
+  "E": {
+   "item": "alexscaves:radiant_essence"
+  },
+  "C": {
+   "item": "minecraft:cauldron"
+  },
+  "G": {
+   "type": "forge:ore_dict",
+   "ore": "blockGold"
+  }
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:gobthumper",
+  "count": 2
+ },
+ "pattern": [
+  "GGG",
+  "PPP",
+  " L "
+ ],
+ "key": {
+  "G": [
+   {
+    "item": "alexscaves:gelatin_red"
+   },
+   {
+    "item": "alexscaves:gelatin_green"
+   },
+   {
+    "item": "alexscaves:gelatin_yellow"
+   },
+   {
+    "item": "alexscaves:gelatin_blue"
+   },
+   {
+    "item": "alexscaves:gelatin_pink"
+   }
+  ],
+  "P": {
+   "item": "alexscaves:gumball_pile"
+  },
+  "L": {
+   "item": "alexscaves:sharpened_candy_cane"
+  }
+ }
+}

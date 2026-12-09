@@ -1,0 +1,37 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:sundae",
+  "count": 1
+ },
+ "pattern": [
+  "ABC",
+  "DEF",
+  " G "
+ ],
+ "key": {
+  "A": {
+   "item": "alexscaves:candy_cane"
+  },
+  "B": {
+   "item": "alexscaves:caramel"
+  },
+  "C": [
+   {
+    "item": "alexscaves:giant_sweetberry"
+   }
+  ],
+  "D": {
+   "item": "alexscaves:vanilla_ice_cream_scoop"
+  },
+  "E": {
+   "item": "alexscaves:chocolate_ice_cream_scoop"
+  },
+  "F": {
+   "item": "alexscaves:sweetberry_ice_cream_scoop"
+  },
+  "G": {
+   "item": "minecraft:bowl"
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "alexscaves:exposed_cut_copper_slab"
+  },
+  "type=double": {
+   "model": "alexscaves:exposed_cut_copper"
+  },
+  "type=top": {
+   "model": "alexscaves:exposed_cut_copper_slab_top"
+  }
+ }
+}

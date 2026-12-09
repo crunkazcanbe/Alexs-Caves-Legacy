@@ -52,14 +52,29 @@ public final class CandyItems {
     public static final Item CARAMEL_APPLE = ACItems.reg("caramel_apple", new CandyFood.Plain(6, 0.2F, 0.05F));
     public static final Item GINGERBREAD_CRUMBS = ACItems.reg("gingerbread_crumbs", new CandyFood.Plain(1, 0.1F, 0.01F));
     public static final Item JELLY_BEAN = ACItems.reg("jelly_bean", new CandyFood.Plain(1, 0.05F, 0) {
+        { setMaxStackSize(16); }
+        // upstream JellyBeanItem extends PotionItem: eating gives the full potion effect
         @Override public ItemStack onItemUseFinish(ItemStack s, World w, net.minecraft.entity.EntityLivingBase e) {
-            if (!w.isRemote && s.hasTagCompound()) {
-                net.minecraft.potion.PotionType t = net.minecraft.potion.PotionType.getPotionTypeForName(s.getTagCompound().getString("Potion"));
-                for (PotionEffect pe : t.getEffects()) e.addPotionEffect(new PotionEffect(pe.getPotion(), Math.max(1, pe.getDuration() / 4), pe.getAmplifier()));
+            if (!w.isRemote) for (PotionEffect pe : net.minecraft.potion.PotionUtils.getEffectsFromStack(s)) {
+                if (pe.getPotion().isInstant()) pe.getPotion().affectEntity(e, e, e, pe.getAmplifier(), 1D);
+                else e.addPotionEffect(new PotionEffect(pe));
             }
             return super.onItemUseFinish(s, w, e);
         }
-        @Override public boolean hasEffect(ItemStack s) { return s.hasTagCompound(); }
+        @Override public int getMaxItemUseDuration(ItemStack s) { return 16; }
+        @Override public boolean hasEffect(ItemStack s) { return false; }
+        /** One bean per potion with lasting effects (upstream creative tab: every non-instant potion with effects). */
+        @Override public void getSubItems(net.minecraft.creativetab.CreativeTabs tab, net.minecraft.util.NonNullList<ItemStack> items) {
+            if (!isInCreativeTab(tab)) return;
+            for (net.minecraft.potion.PotionType t : net.minecraft.potion.PotionType.REGISTRY) {
+                if (t.getEffects().isEmpty() || t.hasInstantEffect()) continue;
+                items.add(net.minecraft.potion.PotionUtils.addPotionToItemStack(new ItemStack(this), t));
+            }
+        }
+        @net.minecraftforge.fml.relauncher.SideOnly(net.minecraftforge.fml.relauncher.Side.CLIENT)
+        @Override public void addInformation(ItemStack s, World w, java.util.List<String> tip, net.minecraft.client.util.ITooltipFlag f) {
+            net.minecraft.potion.PotionUtils.addPotionTooltip(s, tip, 1F);
+        }
     });
     public static final Item SWEET_TOOTH = ACItems.reg("sweet_tooth", new Item());
     public static final Item RADIANT_ESSENCE = ACItems.reg("radiant_essence", new Item());

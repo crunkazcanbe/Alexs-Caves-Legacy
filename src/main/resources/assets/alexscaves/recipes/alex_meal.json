@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "result": {
+  "item": "alexscaves:alex_meal",
+  "count": 1
+ },
+ "ingredients": [
+  {
+   "item": "alexscaves:gingerbread_crumbs"
+  },
+  {
+   "item": "alexscaves:gingerbread_crumbs"
+  },
+  {
+   "item": "minecraft:baked_potato"
+  },
+  {
+   "item": "minecraft:carrot"
+  },
+  {
+   "item": "minecraft:sugar"
+  },
+  {
+   "item": "minecraft:cooked_beef"
+  },
+  {
+   "item": "minecraft:bowl"
+  }
+ ]
+}

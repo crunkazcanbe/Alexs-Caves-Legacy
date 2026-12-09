@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "result": {
+  "item": "minecraft:dye",
+  "data": 15,
+  "count": 3
+ },
+ "ingredients": [
+  [
+   {
+    "item": "alexscaves:smooth_bone_wall"
+   },
+   {
+    "item": "alexscaves:smooth_bone_slab"
+   },
+   {
+    "item": "alexscaves:smooth_bone_stairs"
+   }
+  ]
+ ]
+}

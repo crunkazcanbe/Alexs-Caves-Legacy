@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:thornwood_hanging_sign",
+  "count": 3
+ },
+ "pattern": [
+  "C C",
+  "###",
+  "###"
+ ],
+ "key": {
+  "C": {
+   "item": "minecraft:iron_nugget"
+  },
+  "#": {
+   "item": "alexscaves:stripped_thornwood_log"
+  }
+ }
+}

@@ -1,0 +1,144 @@
+{
+ "variants": {
+  "bites=0,facing=down": [
+   {
+    "model": "alexscaves:dinosaur_chop",
+    "x": 90
+   }
+  ],
+  "bites=0,facing=east": [
+   {
+    "model": "alexscaves:dinosaur_chop",
+    "y": 90
+   }
+  ],
+  "bites=0,facing=north": [
+   {
+    "model": "alexscaves:dinosaur_chop"
+   }
+  ],
+  "bites=0,facing=south": [
+   {
+    "model": "alexscaves:dinosaur_chop",
+    "y": 180
+   }
+  ],
+  "bites=0,facing=up": [
+   {
+    "model": "alexscaves:dinosaur_chop",
+    "x": 270
+   }
+  ],
+  "bites=0,facing=west": [
+   {
+    "model": "alexscaves:dinosaur_chop",
+    "y": 270
+   }
+  ],
+  "bites=1,facing=down": [
+   {
+    "model": "alexscaves:dinosaur_chop_1",
+    "x": 90
+   }
+  ],
+  "bites=1,facing=east": [
+   {
+    "model": "alexscaves:dinosaur_chop_1",
+    "y": 90
+   }
+  ],
+  "bites=1,facing=north": [
+   {
+    "model": "alexscaves:dinosaur_chop_1"
+   }
+  ],
+  "bites=1,facing=south": [
+   {
+    "model": "alexscaves:dinosaur_chop_1",
+    "y": 180
+   }
+  ],
+  "bites=1,facing=up": [
+   {
+    "model": "alexscaves:dinosaur_chop_1",
+    "x": 270
+   }
+  ],
+  "bites=1,facing=west": [
+   {
+    "model": "alexscaves:dinosaur_chop_1",
+    "y": 270
+   }
+  ],
+  "bites=2,facing=down": [
+   {
+    "model": "alexscaves:dinosaur_chop_2",
+    "x": 90
+   }
+  ],
+  "bites=2,facing=east": [
+   {
+    "model": "alexscaves:dinosaur_chop_2",
+    "y": 90
+   }
+  ],
+  "bites=2,facing=north": [
+   {
+    "model": "alexscaves:dinosaur_chop_2"
+   }
+  ],
+  "bites=2,facing=south": [
+   {
+    "model": "alexscaves:dinosaur_chop_2",
+    "y": 180
+   }
+  ],
+  "bites=2,facing=up": [
+   {
+    "model": "alexscaves:dinosaur_chop_2",
+    "x": 270
+   }
+  ],
+  "bites=2,facing=west": [
+   {
+    "model": "alexscaves:dinosaur_chop_2",
+    "y": 270
+   }
+  ],
+  "bites=3,facing=down": [
+   {
+    "model": "alexscaves:dinosaur_chop_3",
+    "x": 90
+   }
+  ],
+  "bites=3,facing=east": [
+   {
+    "model": "alexscaves:dinosaur_chop_3",
+    "y": 90
+   }
+  ],
+  "bites=3,facing=north": [
+   {
+    "model": "alexscaves:dinosaur_chop_3"
+   }
+  ],
+  "bites=3,facing=south": [
+   {
+    "model": "alexscaves:dinosaur_chop_3",
+    "y": 180
+   }
+  ],
+  "bites=3,facing=up": [
+   {
+    "model": "alexscaves:dinosaur_chop_3",
+    "x": 270
+   }
+  ],
+  "bites=3,facing=west": [
+   {
+    "model": "alexscaves:dinosaur_chop_3",
+    "y": 270
+   }
+  ]
+ }
+}

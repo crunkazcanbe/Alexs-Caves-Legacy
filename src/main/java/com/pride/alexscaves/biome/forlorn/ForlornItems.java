@@ -36,6 +36,9 @@ public final class ForlornItems {
     public static final Item DARKENED_APPLE = ACItems.reg("darkened_apple", new ForlornItemTypes.DarkenedApple());
     public static final Item DREADBOW = ACItems.reg("dreadbow", new ForlornItemTypes.Dreadbow());
     public static final Item THORNWOOD_DOOR = ACItems.reg("thornwood_door", new ItemDoor(ForlornBlocks.THORNWOOD_DOOR));
+    public static final Item THORNWOOD_SIGN = ACItems.reg("thornwood_sign", new com.pride.alexscaves.item.ACBuildingItems.Sign(ForlornBlocks.THORNWOOD_SIGN, ForlornBlocks.THORNWOOD_WALL_SIGN));
+    public static final Item THORNWOOD_BOAT = ACItems.reg("thornwood_boat", new com.pride.alexscaves.item.ACBuildingItems.Boat(true));
+    static { ForlornBlocks.THORNWOOD_SIGN.item = () -> THORNWOOD_SIGN; ForlornBlocks.THORNWOOD_WALL_SIGN.item = () -> THORNWOOD_SIGN; }
 
     static void load() {}
 }

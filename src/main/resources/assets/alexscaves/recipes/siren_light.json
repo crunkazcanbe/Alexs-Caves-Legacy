@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:siren_light",
+  "count": 1
+ },
+ "pattern": [
+  "GGG",
+  "GRG",
+  "IEI"
+ ],
+ "key": {
+  "E": {
+   "item": "minecraft:redstone"
+  },
+  "R": {
+   "item": "alexscaves:radon_bottle"
+  },
+  "G": {
+   "type": "forge:ore_dict",
+   "ore": "blockGlassColorless"
+  },
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "ingotIron"
+  }
+ }
+}

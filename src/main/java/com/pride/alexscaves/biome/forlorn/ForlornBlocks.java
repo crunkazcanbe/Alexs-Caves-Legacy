@@ -51,6 +51,8 @@ public final class ForlornBlocks {
     public static final Block THORNWOOD_BUTTON = ACBlocks.reg("thornwood_button", new ForlornBlockTypes.Button());
     public static final Block THORNWOOD_FENCE_GATE = ACBlocks.reg("thornwood_fence_gate", new ForlornBlockTypes.Gate());
     public static final Block THORNWOOD_DOOR = ACBlocks.regNoItem("thornwood_door", new ForlornBlockTypes.Door());
+    public static final com.pride.alexscaves.block.ACBuilding.StandingSign THORNWOOD_SIGN = (com.pride.alexscaves.block.ACBuilding.StandingSign) ACBlocks.regNoItem("thornwood_sign", new com.pride.alexscaves.block.ACBuilding.StandingSign());
+    public static final com.pride.alexscaves.block.ACBuilding.WallSign THORNWOOD_WALL_SIGN = (com.pride.alexscaves.block.ACBuilding.WallSign) ACBlocks.regNoItem("thornwood_wall_sign", new com.pride.alexscaves.block.ACBuilding.WallSign());
     public static final Block THORNWOOD_SAPLING = ACBlocks.reg("thornwood_sapling", new ForlornBlockTypes.Sapling());
     public static final Block UNDERWEED = ACBlocks.reg("underweed", new ForlornBlockTypes.Weed());
     public static final Block MOTH_BALL = ACBlocks.reg("moth_ball", new ForlornBlockTypes.MothBall());

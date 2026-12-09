@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:magnetic_activator",
+  "count": 1
+ },
+ "pattern": [
+  "SSS",
+  "SRS",
+  "SSS"
+ ],
+ "key": {
+  "S": {
+   "item": "alexscaves:scrap_metal"
+  },
+  "R": {
+   "type": "forge:ore_dict",
+   "ore": "blockRedstone"
+  }
+ }
+}

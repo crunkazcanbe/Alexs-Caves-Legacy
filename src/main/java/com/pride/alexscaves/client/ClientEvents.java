@@ -73,6 +73,36 @@ public class ClientEvents {
         tickRiderKeys(mc, p);
     }
 
+    // ------------------------------------------------------------ light colour (LightTextureMixin.applyACLightingColors)
+    private int[] lastTinted;
+    private int[] lightmapColors;
+    private net.minecraft.client.renderer.texture.DynamicTexture lightmapTexture;
+
+    /** Runs after EntityRenderer.updateLightmap in the same frame: tint the fresh lightmap by the biome light colour. */
+    @SubscribeEvent
+    public void lightColor(net.minecraftforge.client.event.EntityViewRenderEvent.CameraSetup e) {
+        if (!ACConfig.biomeAmbientLight || blendBiome == null) return;
+        float b = prevBlend + (blend - prevBlend) * (float) e.getRenderPartialTicks();
+        if (b <= 0F || blendBiome.lightR == 1F && blendBiome.lightG == 1F && blendBiome.lightB == 1F) return;
+        Minecraft mc = Minecraft.getMinecraft();
+        if (mc.world == null || mc.world.provider.getDimension() != 0) return;
+        try {
+            if (lightmapColors == null) {
+                lightmapColors = net.minecraftforge.fml.common.ObfuscationReflectionHelper.getPrivateValue(net.minecraft.client.renderer.EntityRenderer.class, mc.entityRenderer, "field_78504_Q");
+                lightmapTexture = net.minecraftforge.fml.common.ObfuscationReflectionHelper.getPrivateValue(net.minecraft.client.renderer.EntityRenderer.class, mc.entityRenderer, "field_78513_d");
+            }
+        } catch (Exception ex) { ACConfig.biomeAmbientLight = false; return; }
+        if (lastTinted != null && java.util.Arrays.equals(lightmapColors, lastTinted)) return; // not recomputed since our last tint
+        float r = 1F + (blendBiome.lightR - 1F) * b, g = 1F + (blendBiome.lightG - 1F) * b, bl = 1F + (blendBiome.lightB - 1F) * b;
+        for (int i = 0; i < lightmapColors.length; i++) {
+            int c = lightmapColors[i];
+            int cr = Math.min(255, (int) (((c >> 16) & 255) * r)), cg = Math.min(255, (int) (((c >> 8) & 255) * g)), cb = Math.min(255, (int) ((c & 255) * bl));
+            lightmapColors[i] = 0xFF000000 | cr << 16 | cg << 8 | cb;
+        }
+        lightmapTexture.updateDynamicTexture();
+        lastTinted = lightmapColors.clone();
+    }
+
     // ------------------------------------------------------------ light
     private void applyAmbientLight(Minecraft mc) {
         float[] table = mc.world.provider.getLightBrightnessTable();

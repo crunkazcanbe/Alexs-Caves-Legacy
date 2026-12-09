@@ -30,6 +30,13 @@ public final class CandyEntities {
         ACEntities.plain(e, "melted_caramel", MeltedCaramelEntity.class, 64, 20);
         ACEntities.plain(e, "sugar_staff_hex", SugarHexEntity.class, 64, 20);
         ACEntities.plain(e, "candy_cane_hook", CandyCaneHookEntity.class, 128, 1);
+        // original per-kind ids (candy_projectile stays registered for old saves)
+        ACEntities.plain(e, "gumball", CandyProjectile.Gumball.class, 64, 5);
+        ACEntities.plain(e, "spinning_peppermint", CandyProjectile.SpinningPeppermint.class, 64, 5);
+        ACEntities.plain(e, "thrown_ice_cream_scoop", CandyProjectile.IceCreamScoop.class, 64, 5);
+        ACEntities.plain(e, "frostmint_spear", CandyProjectile.FrostmintSpear.class, 64, 5);
+        ACEntities.plain(e, "soda_bottle_rocket", CandyProjectile.SodaBottleRocket.class, 64, 5);
+        ACEntities.plain(e, "falling_frostmint", com.pride.alexscaves.misc.ACFallingBlock.Frostmint.class, 160, 20);
     }
 
     /** Drop spawn rows for mobs that aren't registered (keeps the spawner safe while porting). */

@@ -29,10 +29,8 @@ public class AlexsCaves {
     @Mod.Instance(MODID)
     public static AlexsCaves INSTANCE;
 
-    public static final CreativeTabs TAB = new CreativeTabs(MODID) {
-        @Override
-        public ItemStack getTabIconItem() { return new ItemStack(com.pride.alexscaves.registry.ACItems.AMBER_CURIOSITY); }
-    };
+    /** Items/blocks point here (search tab); the six real tabs list the original layout, see ACTabs. */
+    public static final CreativeTabs TAB = ACTabs.main();
 
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent e) {
@@ -46,11 +44,17 @@ public class AlexsCaves {
     public void init(FMLInitializationEvent e) {
         PROXY.init();
         com.pride.alexscaves.biome.BiomeModules.init();
+        com.pride.alexscaves.potion.ACEffects.brewing();
         net.minecraftforge.fml.common.registry.GameRegistry.addSmelting(com.pride.alexscaves.registry.ACItems.DINOSAUR_CHOP, new ItemStack(com.pride.alexscaves.registry.ACItems.COOKED_DINOSAUR_CHOP), 0.35F);
         net.minecraftforge.fml.common.registry.GameRegistry.addSmelting(com.pride.alexscaves.registry.ACItems.TRILOCARIS_TAIL, new ItemStack(com.pride.alexscaves.registry.ACItems.COOKED_TRILOCARIS_TAIL), 0.35F);
         net.minecraftforge.fml.common.registry.GameRegistry.addSmelting(com.pride.alexscaves.registry.ACBlocks.GALENA_IRON_ORE, new ItemStack(net.minecraft.init.Items.IRON_INGOT), 0.7F);
         net.minecraftforge.fml.common.registry.GameRegistry.addSmelting(com.pride.alexscaves.registry.ACBlocks.LIMESTONE, new ItemStack(com.pride.alexscaves.registry.ACBlocks.SMOOTH_LIMESTONE), 0.1F);
         net.minecraftforge.fml.common.registry.GameRegistry.addSmelting(com.pride.alexscaves.registry.ACBlocks.PEWEN_LOG, new ItemStack(net.minecraft.init.Items.COAL, 1, 1), 0.15F);
+    }
+
+    @Mod.EventHandler
+    public void postInit(net.minecraftforge.fml.common.event.FMLPostInitializationEvent e) {
+        com.pride.alexscaves.copper.ACCopper.postInit();
     }
 
     @Mod.EventHandler

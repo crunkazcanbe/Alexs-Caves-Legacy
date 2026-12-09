@@ -182,16 +182,30 @@ public final class AbyssalItems {
     // ------------------------------------------------------------ sea staff: homing water bolts
     public static class SeaStaff extends Item {
         SeaStaff() { setMaxStackSize(1); setMaxDamage(850); setFull3D(); }
+        @Override public int getItemEnchantability() { return 1; }
+        /** Seapairing: slowly repairs itself in water or rain while not in use. */
+        @Override public void onUpdate(ItemStack s, World w, net.minecraft.entity.Entity e, int slot, boolean held) {
+            if (!w.isRemote && s.getItemDamage() > 0 && w.rand.nextFloat() < 0.02F && com.pride.alexscaves.enchant.ACEnchants.has(s, "seapairing")
+                    && (e.isWet()) && !(e instanceof EntityLivingBase && ((EntityLivingBase) e).getActiveItemStack() == s)) s.setItemDamage(s.getItemDamage() - 1);
+        }
         @Override public EnumRarity getRarity(ItemStack s) { return EnumRarity.UNCOMMON; }
         @Override
         public ActionResult<ItemStack> onItemRightClick(World w, EntityPlayer p, EnumHand hand) {
             ItemStack s = p.getHeldItem(hand);
             w.playSound(null, p.posX, p.posY, p.posZ, ACSounds.get("sea_staff_cast"), SoundCategory.PLAYERS, 1F, 1F);
             if (!w.isRemote) {
-                WaterBoltEntity bolt = new WaterBoltEntity(w, p);
-                bolt.shoot(p, p.rotationPitch, p.rotationYaw, 0F, 1.6F, 2F);
-                bolt.seek = true;
-                w.spawnEntity(bolt);
+                // Triple Splash: 3 bolts (0 / -50 / +50 deg); Enveloping Bubble: 50% bubble the target; Bouncing Bolt: ricochet once;
+                // Soak Seeking: stronger homing (upstream SeaStaffItem.use)
+                int bolts = com.pride.alexscaves.enchant.ACEnchants.has(s, "triple_splash") ? 3 : 1;
+                for (int i = 0; i < bolts; i++) {
+                    WaterBoltEntity bolt = new WaterBoltEntity(w, p);
+                    bolt.shoot(p, p.rotationPitch, p.rotationYaw + (i == 0 ? 0 : i == 1 ? -50 : 50), 0F, i > 0 ? 1F : 1.6F, 2F);
+                    bolt.seek = true;
+                    bolt.seekAmount = 0.3F + com.pride.alexscaves.enchant.ACEnchants.level(s, "soak_seeking") * 0.2F;
+                    if (com.pride.alexscaves.enchant.ACEnchants.has(s, "enveloping_bubble")) bolt.bubbling = p.getRNG().nextBoolean();
+                    bolt.ricochet = com.pride.alexscaves.enchant.ACEnchants.has(s, "bouncing_bolt");
+                    w.spawnEntity(bolt);
+                }
                 s.damageItem(1, p);
             }
             p.getCooldownTracker().setCooldown(this, 2);
@@ -202,6 +216,13 @@ public final class AbyssalItems {
     // ------------------------------------------------------------ ortholance: charge, then lunge with a wave
     public static class Ortholance extends Item {
         Ortholance() { setMaxStackSize(1); setMaxDamage(340); setFull3D(); }
+        @Override public int getItemEnchantability() { return 1; }
+        /** Sea Swing: every melee hit sends a small wave ahead. */
+        @Override public boolean hitEntity(ItemStack s, EntityLivingBase target, EntityLivingBase user) {
+            s.damageItem(1, user);
+            if (com.pride.alexscaves.enchant.ACEnchants.has(s, "sea_swing")) com.pride.alexscaves.enchant.OrtholanceWaves.wave(user, user.getLookVec(), 4, 1, 2F, 0.6F, 0);
+            return true;
+        }
         @Override public EnumRarity getRarity(ItemStack s) { return EnumRarity.UNCOMMON; }
         @Override public EnumAction getItemUseAction(ItemStack s) { return EnumAction.BOW; }
         @Override public int getMaxItemUseDuration(ItemStack s) { return 72000; }
@@ -220,14 +241,16 @@ public final class AbyssalItems {
             int charge = MathHelper.clamp(getMaxItemUseDuration(s) - left, 0, 60);
             if (charge < 8) return;
             Vec3d look = e.getLookVec();
-            float f = charge / 60F;
+            int flinging = com.pride.alexscaves.enchant.ACEnchants.level(s, "flinging");
+            boolean tsunami = com.pride.alexscaves.enchant.ACEnchants.has(s, "tsunami");
+            float f = charge / 60F + flinging * 0.1F; // Flinging: launches you further (and higher)
             boolean wet = e.isInWater();
-            e.motionX += look.x * (wet ? 1.8 : 0.9) * f; e.motionY += look.y * (wet ? 1.2 : 0.4) * f; e.motionZ += look.z * (wet ? 1.8 : 0.9) * f;
+            e.motionX += look.x * (wet ? 1.8 : 0.9) * f; e.motionY += look.y * (wet ? 1.2 : 0.4) * f + flinging * 0.1; e.motionZ += look.z * (wet ? 1.8 : 0.9) * f;
             e.velocityChanged = true;
             w.playSound(null, e.posX, e.posY, e.posZ, ACSounds.get("ortholance_wave"), SoundCategory.PLAYERS, 1F, 1F);
             if (!w.isRemote) {
                 // the wave: hit and shove everything in a cone ahead
-                int waves = Math.max(1, charge / 12);
+                int waves = tsunami ? 5 : Math.max(1, charge / 12);
                 for (EntityLivingBase t : w.getEntitiesWithinAABB(EntityLivingBase.class, e.getEntityBoundingBox().grow(3 + waves * 1.5))) {
                     if (t == e) continue;
                     Vec3d to = new Vec3d(t.posX - e.posX, t.posY - e.posY, t.posZ - e.posZ);
@@ -236,6 +259,9 @@ public final class AbyssalItems {
                         t.knockBack(e, 1.2F * f + 0.4F, -look.x, -look.z);
                     }
                 }
+                // Tsunami: one huge wave (upstream: WaveEntity scale 5, 20 ticks); Second Wave: a follow-up wave 8 ticks later
+                if (tsunami) com.pride.alexscaves.enchant.OrtholanceWaves.wave(e, look, 12, 5, 6F, 1.6F, 2);
+                else if (com.pride.alexscaves.enchant.ACEnchants.has(s, "second_wave")) com.pride.alexscaves.enchant.OrtholanceWaves.wave(e, look, 3 + waves * 1.5, 2, 3F + 5F * f, 0.8F, 8);
                 s.damageItem(1, e);
             } else {
                 for (int i = 0; i < 30; i++) {

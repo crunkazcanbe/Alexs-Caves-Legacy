@@ -17,6 +17,9 @@ import javax.annotation.Nullable;
 public class WaterBoltEntity extends EntityThrowable {
     @Nullable public EntityLivingBase target;
     public boolean seek;
+    /** Sea staff enchantments: homing strength (Soak Seeking), bubbling (Enveloping Bubble), one ricochet (Bouncing Bolt). */
+    public float seekAmount = 0.3F;
+    public boolean bubbling, ricochet;
 
     public WaterBoltEntity(World w) { super(w); setSize(0.6F, 0.6F); }
     public WaterBoltEntity(World w, EntityLivingBase thrower) { super(w, thrower); setSize(0.6F, 0.6F); }
@@ -42,7 +45,8 @@ public class WaterBoltEntity extends EntityThrowable {
         if (target != null && target.isEntityAlive()) {
             Vec3d want = new Vec3d(target.posX - posX, target.posY + target.height * 0.5 - posY, target.posZ - posZ).normalize();
             double speed = Math.sqrt(motionX * motionX + motionY * motionY + motionZ * motionZ);
-            motionX += (want.x * speed - motionX) * 0.15; motionY += (want.y * speed - motionY) * 0.15; motionZ += (want.z * speed - motionZ) * 0.15;
+            double k = 0.15 * seekAmount / 0.3;
+            motionX += (want.x * speed - motionX) * k; motionY += (want.y * speed - motionY) * k; motionZ += (want.z * speed - motionZ) * k;
         }
     }
 
@@ -52,7 +56,23 @@ public class WaterBoltEntity extends EntityThrowable {
         Entity hit = r.entityHit;
         if (hit != null && hit == getThrower()) return;
         if (hit instanceof DeepOneBaseEntity && getThrower() instanceof DeepOneBaseEntity) return;
-        if (hit != null) hit.attackEntityFrom(DamageSource.causeIndirectMagicDamage(this, getThrower()), 4F);
+        if (hit != null && hit.attackEntityFrom(DamageSource.causeIndirectMagicDamage(this, getThrower()), 4F) && bubbling && hit instanceof EntityLivingBase)
+            ((EntityLivingBase) hit).addPotionEffect(new net.minecraft.potion.PotionEffect(com.pride.alexscaves.potion.ACEffects.BUBBLED, 200));
+        if (ricochet && hit instanceof EntityLivingBase && getThrower() != null) {
+            EntityLivingBase next = null;
+            for (EntityLivingBase e : world.getEntitiesWithinAABB(EntityLivingBase.class, hit.getEntityBoundingBox().grow(32))) {
+                if (e == hit || e == getThrower() || e instanceof DeepOneBaseEntity || e.isOnSameTeam(getThrower()) || e.getDistance(hit) <= 3) continue;
+                if (next == null || next.getDistance(hit) > e.getDistance(hit)) next = e;
+            }
+            if (next != null) {
+                WaterBoltEntity b = new WaterBoltEntity(world, getThrower());
+                b.setPosition(posX, posY, posZ);
+                Vec3d v = new Vec3d(next.posX - posX, next.posY + 0.3 + next.height - posY, next.posZ - posZ).normalize();
+                b.motionX = v.x; b.motionY = v.y; b.motionZ = v.z;
+                b.target = next; b.seekAmount = seekAmount; b.bubbling = bubbling;
+                world.spawnEntity(b);
+            }
+        }
         playSound(ACSounds.get("sea_staff_hit"), 1F, 1F);
         world.setEntityState(this, (byte) 3);
         setDead();

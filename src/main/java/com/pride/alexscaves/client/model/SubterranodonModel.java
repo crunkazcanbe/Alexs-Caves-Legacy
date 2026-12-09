@@ -268,4 +268,11 @@ public class SubterranodonModel extends AdvancedEntityModel<SubterranodonEntity>
     }
 
 
+
+    /** Dinosaur spirit (Extinction Spear): wings flapping, body lifted. */
+    public void animateSpirit(Entity e, float pt) {
+        resetToDefaultPose();
+        body.rotationPointY -= 16;
+        animateFlight(e.ticksExisted + pt, 1F, 1F, 0F, 1F, true, false);
+    }
 }

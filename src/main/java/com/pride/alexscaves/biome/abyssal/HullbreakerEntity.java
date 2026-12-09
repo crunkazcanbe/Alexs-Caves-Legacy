@@ -267,9 +267,9 @@ public class HullbreakerEntity extends SwimmingMob implements IMob, IAnimatedMob
                 collectedLoot = true;
                 deathItems.add(new ItemStack(AbyssalItems.SEA_GLASS_SHARDS, 2 + rand.nextInt(4)));
                 deathItems.add(new ItemStack(ACBlocks.SCRAP_METAL, 2 + rand.nextInt(3)));
-                deathItems.add(new ItemStack(Items.IRON_INGOT, 2 + rand.nextInt(7)));
-                if (rand.nextBoolean()) deathItems.add(new ItemStack(AbyssalItems.IMMORTAL_EMBRYO));
-                deathItems.add(new ItemStack(AbyssalItems.PEARL, 1 + rand.nextInt(3)));
+                deathItems.add(com.pride.alexscaves.copper.ACCopper.ingot(2 + rand.nextInt(7)));
+                deathItems.add(new ItemStack(AbyssalItems.IMMORTAL_EMBRYO));
+                deathItems.add(new ItemStack(com.pride.alexscaves.copper.ACCopper.ENIGMATIC_ENGINE));
             }
             if (deathTime > 10 && deathTime % 7 == 0 && !deathItems.isEmpty()) spit(deathItems.remove(rand.nextInt(deathItems.size())));
             if (deathTime > 50) {

@@ -115,9 +115,12 @@ public class MagneticWeaponEntity extends Entity {
         boolean using = p.isHandActive() && p.getActiveItemStack().getItem() instanceof GalenaGauntletItem;
         Vec3d target;
         Entity hit = null;
+        ItemStack gauntlet = using ? p.getActiveItemStack() : ItemStack.EMPTY;
+        boolean haste = com.pride.alexscaves.enchant.ACEnchants.has(gauntlet, "ferrous_haste");
         if (using) {
             Vec3d eye = p.getPositionEyes(1F), look = p.getLook(1F);
-            Vec3d end = eye.add(look.scale(32));
+            // upstream: 30 blocks + 5 per Field Extension level
+            Vec3d end = eye.add(look.scale(30 + 5 * com.pride.alexscaves.enchant.ACEnchants.level(gauntlet, "field_extension")));
             RayTraceResult blockHit = world.rayTraceBlocks(eye, end, false, true, false);
             if (blockHit != null) end = blockHit.hitVec;
             double best = Double.MAX_VALUE;
@@ -149,7 +152,7 @@ public class MagneticWeaponEntity extends Entity {
                 ItemStack s = getItem().copy();
                 if (s.isItemStackDamageable()) { s.attemptDamageItem(1, rand, null); if (s.getItemDamage() >= s.getMaxDamage()) { setDead(); return; } dataManager.set(ITEM, s); }
             }
-            strikeCooldown = 12;
+            strikeCooldown = haste ? 4 : 12; // Ferrous Haste: much faster strikes
         }
         if (!using) idleTicks++; else idleTicks = 0;
         if (!using && (getDistance(p) < 2.6F || idleTicks > 60)) {

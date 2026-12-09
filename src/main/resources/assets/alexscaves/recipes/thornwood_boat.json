@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:thornwood_boat",
+  "count": 1
+ },
+ "pattern": [
+  "# #",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "alexscaves:thornwood_planks"
+  }
+ }
+}

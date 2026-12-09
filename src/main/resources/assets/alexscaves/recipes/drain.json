@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:drain",
+  "count": 1
+ },
+ "pattern": [
+  "BBB",
+  "DRD",
+  "BBB"
+ ],
+ "key": {
+  "D": {
+   "item": "alexscaves:depth_charge"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "B": {
+   "item": "minecraft:bucket"
+  }
+ }
+}

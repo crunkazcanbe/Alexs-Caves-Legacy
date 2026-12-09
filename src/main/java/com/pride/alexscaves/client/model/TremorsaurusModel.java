@@ -410,4 +410,18 @@ public class TremorsaurusModel extends AdvancedEntityModel<TremorsaurusEntity> {
 
 
 
+
+    /** Dinosaur spirit: the neck lunges and the jaws snap shut (abilityProgress 0..1). */
+    public void renderSpirit(float abilityProgress, float scale) {
+        resetToDefaultPose();
+        float middle = (float) Math.sin(abilityProgress * Math.PI);
+        progressRotationPrev(neck, middle, (float) Math.toRadians(-20F), 0, 0, 1F);
+        progressRotationPrev(head, middle, (float) Math.toRadians(-70F), 0, 0, 1F);
+        progressRotationPrev(jaw, middle, (float) Math.toRadians(70F), 0, 0, 1F);
+        progressPositionPrev(neck, abilityProgress, 0, -4, -9, 1F);
+        GlStateManager.pushMatrix();
+        GlStateManager.translate(0, 1.3F, 1);
+        neck.render(scale);
+        GlStateManager.popMatrix();
+    }
 }

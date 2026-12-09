@@ -74,7 +74,7 @@ public class PewenBoatModel extends AdvancedEntityModel<Entity> {
         if (entity instanceof EntityBoat) { paddle((EntityBoat) entity, 0, paddle_left, partialTicks); paddle((EntityBoat) entity, 1, paddle_right, partialTicks); }
     }
 
-    private static void paddle(EntityBoat boat, int i, AdvancedModelBox p, float pt) {
+    static void paddle(EntityBoat boat, int i, AdvancedModelBox p, float pt) {
         float f = boat.getRowingTime(i, pt);
         float f1 = i == 1 ? -1 : 1;
         p.rotateAngleZ = -f1 * lerp(-(float) Math.PI / 3F, -0.2617994F, (MathHelper.sin(-f) + 1F) / 2F);

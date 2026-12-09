@@ -7,6 +7,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.init.MobEffects;
 import net.minecraft.item.ItemStack;
+import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.math.Vec3d;
@@ -43,8 +44,22 @@ public class DeepOneMageEntity extends DeepOneBaseEntity {
             getNavigator().tryMoveToXYZ(posX + dx / n * 6, posY + 1, posZ + dz / n * 6, 1.2);
         }
         if (d < 24 && canEntityBeSeen(t)) tryAnimation(rand.nextInt(4) == 0 ? ANIMATION_SPIN : ANIMATION_ATTACK);
-        if (getAnimation() == ANIMATION_ATTACK && getAnimationTick() == 12) shoot(t, 0F);
+        if (getAnimation() == ANIMATION_ATTACK && getAnimationTick() == 12) { if (rand.nextBoolean()) waves(t); else shoot(t, 0F); }
         if (getAnimation() == ANIMATION_SPIN && getAnimationTick() > 10 && getAnimationTick() % 10 == 0) for (int i = 0; i < 3; i++) shoot(t, (i - 1) * 25F);
+    }
+
+    /** useMagicAttack: half the time five fanned waves roll at the target instead of a water bolt. */
+    private void waves(EntityLivingBase t) {
+        int life = (int) Math.floor(getDistance(t)) + 10;
+        double dx = t.posX - posX, dz = t.posZ - posZ;
+        for (int i = -2; i <= 2; i++) {
+            com.pride.alexscaves.entity.WaveEntity wave = new com.pride.alexscaves.entity.WaveEntity(world, this);
+            wave.setPosition(posX, t.posY, posZ);
+            wave.setLifespan(life);
+            wave.setYRot(-(float) (Math.atan2(dx, dz) * (180D / Math.PI)) + i * 10);
+            world.spawnEntity(wave);
+        }
+        playSound(com.pride.alexscaves.registry.ACSounds.get("sea_staff_cast"), 1F, 0.8F);
     }
 
     private void shoot(EntityLivingBase t, float yawOff) {
@@ -60,6 +75,9 @@ public class DeepOneMageEntity extends DeepOneBaseEntity {
     @Override
     public void onUpdate() {
         super.onUpdate();
+        // upstream: out of water a mage wraps itself in a water bubble (Bubbled), popped again in water
+        Potion bubbled = com.pride.alexscaves.potion.ACEffects.BUBBLED;
+        if (!world.isRemote && !isInWater() && !isPotionActive(bubbled)) addPotionEffect(new PotionEffect(bubbled, 200));
         if (!world.isRemote && getAnimation() == ANIMATION_DISAPPEAR && getAnimationTick() == 40) {
             addPotionEffect(new PotionEffect(MobEffects.INVISIBILITY, 200, 0, false, false));
             for (int i = 0; i < 16; i++) {

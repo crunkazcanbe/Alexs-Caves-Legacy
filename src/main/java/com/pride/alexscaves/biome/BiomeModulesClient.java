@@ -13,7 +13,7 @@ import net.minecraft.client.renderer.texture.TextureMap;
 public final class BiomeModulesClient {
     private BiomeModulesClient() {}
 
-    public static void preInit() { ToxicClient.preInit(); AbyssalClient.preInit(); ForlornClient.preInit(); CandyClient.preInit(); }
+    public static void preInit() { com.pride.alexscaves.copper.client.CopperClient.preInit(); ToxicClient.preInit(); AbyssalClient.preInit(); ForlornClient.preInit(); CandyClient.preInit(); com.pride.alexscaves.misc.ACMiscClient.preInit(); com.pride.alexscaves.tech.TechClient.preInit(); }
     public static void stitch(TextureMap map) { ToxicClient.stitch(map); AbyssalClient.stitch(map); ForlornClient.stitch(map); CandyClient.stitch(map); }
 
     /** Called every client tick while the player is inside that biome. */

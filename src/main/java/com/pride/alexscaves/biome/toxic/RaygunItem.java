@@ -46,6 +46,21 @@ public class RaygunItem extends Item {
         return new ActionResult<>(EnumActionResult.FAIL, s);
     }
 
+    /** Solar: recharges slowly in daylight under open sky while not firing. */
+    @Override
+    public void onUpdate(ItemStack s, World w, Entity e, int slot, boolean held) {
+        if (w.isRemote || !(e instanceof EntityLivingBase)) return;
+        boolean using = ((EntityLivingBase) e).getActiveItemStack() == s;
+        int charge = getCharge(s);
+        if (!using && charge > 0 && w.rand.nextFloat() < 0.02F && com.pride.alexscaves.enchant.ACEnchants.has(s, "solar")) {
+            float t = w.getCelestialAngle(1F);
+            if (w.canSeeSky(new net.minecraft.util.math.BlockPos(e).up()) && w.isDaytime() && w.provider.isSurfaceWorld() && (t < 0.259F || t > 0.74F)) setCharge(s, charge - 1);
+        }
+    }
+
+    @Override public int getItemEnchantability() { return 1; }
+    @Override public boolean isEnchantable(ItemStack s) { return s.getCount() == 1; }
+
     @Override public EnumAction getItemUseAction(ItemStack s) { return EnumAction.NONE; }
     @Override public int getMaxItemUseDuration(ItemStack s) { return 72000; }
     @Override public boolean showDurabilityBar(ItemStack s) { return getCharge(s) > 0; }
@@ -60,7 +75,9 @@ public class RaygunItem extends Item {
         Vec3d eye = user.getPositionEyes(1F);
         Vec3d look = user.getLook(1F);
         Vec3d end = eye.add(look.scale(maxDist));
-        RayTraceResult block = user.world.rayTraceBlocks(eye, end, false, true, false);
+        // X-Ray: the beam passes through blocks (upstream RaygunItem.onUseTick xRay)
+        boolean xRay = com.pride.alexscaves.enchant.ACEnchants.has(user.getActiveItemStack(), "x_ray");
+        RayTraceResult block = xRay ? null : user.world.rayTraceBlocks(eye, end, false, true, false);
         if (block != null) end = block.hitVec;
         Entity best = null;
         double bestD = Double.MAX_VALUE;
@@ -84,14 +101,17 @@ public class RaygunItem extends Item {
         }
         World w = user.world;
         if (w.isRemote) return;
-        if (i >= 15 && i % 2 == 0 && !(user instanceof EntityPlayer && ((EntityPlayer) user).capabilities.isCreativeMode)) setCharge(s, Math.min(getCharge(s) + 1, MAX_CHARGE));
+        int divis = 2 + (int) Math.floor(com.pride.alexscaves.enchant.ACEnchants.level(s, "energy_efficiency") * 1.5F); // Energy Efficiency
+        boolean gamma = com.pride.alexscaves.enchant.ACEnchants.has(s, "gamma_ray");
+        if (i >= 15 && i % divis == 0 && !(user instanceof EntityPlayer && ((EntityPlayer) user).capabilities.isCreativeMode)) setCharge(s, Math.min(getCharge(s) + 1, MAX_CHARGE));
         if (i % 20 == 0) w.playSound(null, user.posX, user.posY, user.posZ, ACSounds.get("raygun_loop"), SoundCategory.PLAYERS, 0.8F, 1F);
         if ((i - 15) % 3 != 0) return;
         Vec3d at = trace(user, i).hitVec;
         for (Entity e : w.getEntitiesWithinAABBExcludingEntity(user, new AxisAlignedBB(at.addVector(-1, -1, -1), at.addVector(1, 1, 1)))) {
             if (!(e instanceof EntityLivingBase) || e.isOnSameTeam(user) || e.isRidingOrBeingRiddenBy(user)) continue;
-            boolean hit = e instanceof com.pride.alexscaves.biome.toxic.entity.TremorzillaEntity || e.attackEntityFrom(new EntityDamageSource("raygun_0", user), 1.5F);
-            if (hit && !ToxicCaves.resistsRadiation(e)) ((EntityLivingBase) e).addPotionEffect(new PotionEffect(ToxicCaves.IRRADIATED, 800, 0));
+            boolean hit = e instanceof com.pride.alexscaves.biome.toxic.entity.TremorzillaEntity || e.attackEntityFrom(new EntityDamageSource("raygun_0", user), gamma ? 2F : 1.5F);
+            // Gamma Ray: stronger blue radiation (upstream IrradiatedEffect.BLUE_LEVEL = 4)
+            if (hit && !ToxicCaves.resistsRadiation(e)) ((EntityLivingBase) e).addPotionEffect(new PotionEffect(ToxicCaves.IRRADIATED, 800, gamma ? 4 : 0));
         }
     }
 }

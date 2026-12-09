@@ -130,7 +130,6 @@ public final class AbyssalClient {
             Entity v = e.getEntity();
             if (CaveBiomeMap.get(v.world, new BlockPos(v)) != CaveBiome.ABYSSAL_CHASM) return;
             float d = 0.2F;
-            if (v instanceof net.minecraft.entity.EntityLivingBase && ((net.minecraft.entity.EntityLivingBase) v).isPotionActive(net.minecraft.init.MobEffects.NIGHT_VISION)) d = 0.07F; // deepsight-like
             if (v.getRidingEntity() instanceof SubmarineEntity && ((SubmarineEntity) v.getRidingEntity()).areLightsOn()) d = Math.min(d, 0.05F);
             GlStateManager.setFog(GlStateManager.FogMode.EXP);
             e.setDensity(d);

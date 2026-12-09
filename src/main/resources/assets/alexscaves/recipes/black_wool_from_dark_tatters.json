@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "minecraft:wool",
+  "data": 15,
+  "count": 1
+ },
+ "pattern": [
+  "DD",
+  "DD"
+ ],
+ "key": {
+  "D": {
+   "item": "alexscaves:dark_tatters"
+  }
+ }
+}

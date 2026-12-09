@@ -41,8 +41,7 @@ def vmap(name, props):
     if n == 'structure_block': return name, {'mode': 'data'}
     return name, {k: v for k, v in p.items() if k != 'waterlogged'}
 
-ALEX_MAP = {'rusty_rebar': ('minecraft:iron_bars', {}), 'metal_rebar': ('minecraft:iron_bars', {}),
-            'rusty_scaffolding': ('alexscaves:rusty_scrap_metal_plate', {}), 'metal_scaffolding': ('alexscaves:scrap_metal_plate', {})}
+ALEX_MAP = {}  # rebar + scaffolding are ported now (tech)
 
 def amap(name, props):
     n = name.split(':', 1)[1]

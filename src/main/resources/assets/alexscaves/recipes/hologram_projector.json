@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:hologram_projector",
+  "count": 1
+ },
+ "pattern": [
+  "GGG",
+  "NNN",
+  "III"
+ ],
+ "key": {
+  "N": {
+   "item": "alexscaves:notor_gizmo"
+  },
+  "G": {
+   "type": "forge:ore_dict",
+   "ore": "blockGlassColorless"
+  },
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "ingotIron"
+  }
+ }
+}

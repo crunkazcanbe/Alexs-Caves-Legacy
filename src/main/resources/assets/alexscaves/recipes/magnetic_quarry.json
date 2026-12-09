@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:quarry",
+  "count": 1
+ },
+ "pattern": [
+  "SDS",
+  "NHN",
+  "SDS"
+ ],
+ "key": {
+  "N": {
+   "item": "alexscaves:azure_neodymium_ingot"
+  },
+  "S": {
+   "item": "alexscaves:scrap_metal_plate"
+  },
+  "D": {
+   "type": "forge:ore_dict",
+   "ore": "gemDiamond"
+  },
+  "H": {
+   "item": "alexscaves:heart_of_iron"
+  }
+ }
+}

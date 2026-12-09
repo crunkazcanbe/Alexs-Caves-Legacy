@@ -26,6 +26,14 @@ public class DeepOneKnightEntity extends DeepOneBaseEntity {
     }
 
     @Override public Animation getTradingAnimation() { return ANIMATION_TRADE; }
+
+    /** 30% spawn with an ortholance in hand like the original (the other 70% carry a trident, which 1.12 lacks). */
+    @Override
+    public net.minecraft.entity.IEntityLivingData onInitialSpawn(net.minecraft.world.DifficultyInstance d, net.minecraft.entity.IEntityLivingData data) {
+        data = super.onInitialSpawn(d, data);
+        if (rand.nextFloat() > 0.7F) setHeldItem(net.minecraft.util.EnumHand.MAIN_HAND, new ItemStack(AbyssalItems.ORTHOLANCE));
+        return data;
+    }
     @Override protected String soundPrefix() { return "deep_one_knight"; }
     @Override public Animation[] getAnimations() { return new Animation[]{ANIMATION_THROW, ANIMATION_BITE, ANIMATION_SCRATCH, ANIMATION_TRADE}; }
 
@@ -48,6 +56,7 @@ public class DeepOneKnightEntity extends DeepOneBaseEntity {
         return pick(rand, new Object[][]{
                 {new ItemStack(AbyssalItems.ORTHOLANCE), 10}, {new ItemStack(AbyssalBlocks.HOLLOW_BONE), 4, 1, 3}, {new ItemStack(Items.PRISMARINE_CRYSTALS), 80, 6, 12},
                 {new ItemStack(Items.PRISMARINE_SHARD), 70, 6, 12}, {new ItemStack(Items.IRON_BOOTS), 1}, {new ItemStack(Items.IRON_HELMET), 1}, {new ItemStack(Items.BONE), 20, 1, 3},
-                {new ItemStack(Items.GOLD_NUGGET), 6, 1, 5}, {new ItemStack(AbyssalItems.DEPTH_CHARGE), 10, 1, 3}});
+                {new ItemStack(Items.GOLD_NUGGET), 6, 1, 5}, {new ItemStack(AbyssalItems.DEPTH_CHARGE), 10, 1, 3},
+                {new ItemStack(com.pride.alexscaves.misc.ACMisc.MAGIC_CONCH), 10}});
     }
 }

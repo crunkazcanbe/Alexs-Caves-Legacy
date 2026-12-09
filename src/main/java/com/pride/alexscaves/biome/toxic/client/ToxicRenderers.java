@@ -153,7 +153,9 @@ public final class ToxicRenderers {
             public void doRender(RaycatEntity e, double x, double y, double z, float yaw, float pt) {
                 GlStateManager.enableBlend();
                 GlStateManager.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
+                GlStateManager.depthMask(false); // translucent body must not hide the dark markings inside it (original draws translucent last)
                 super.doRender(e, x, y, z, yaw, pt);
+                GlStateManager.depthMask(true);
                 GlStateManager.disableBlend();
                 float absorb = e.getAbsorbAmount(pt);
                 Entity target = e.getAbsorbTarget();
@@ -165,9 +167,17 @@ public final class ToxicRenderers {
                 }
             }
         };
-        r.addLayer(new GlowLayer<>(r, e -> tex("raycat"), e -> 1, false));
+        // RaycatRenderer.LayerGlow: the markings layer is a plain lit cutout (only the eyes glow), and the radiation
+        // glow is a soft rim; the old full-bright layer + full-strength halo turned the cat into a green blob
+        r.addLayer(new net.minecraft.client.renderer.entity.layers.LayerRenderer<RaycatEntity>() {
+            public void doRenderLayer(RaycatEntity e, float ls, float lsa, float pt, float age, float yaw, float pitch, float scale) {
+                r.bindTexture(tex("raycat"));
+                r.getMainModel().render(e, ls, lsa, age, yaw, pitch, scale);
+            }
+            public boolean shouldCombineTextures() { return true; }
+        });
         r.addLayer(new GlowLayer<>(r, e -> tex("raycat_eyes"), e -> 1, true));
-        r.addLayer(new RadiationHalo<>(r, e -> 1, 0x26FF00));
+        r.addLayer(new RadiationHalo<>(r, e -> 0.4, 0x26FF00));
         return r;
     }
 

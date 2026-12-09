@@ -46,6 +46,26 @@ public final class AbyssalRenderers {
             });
             return this;
         }
+        /** ItemInHandLayer: draws the main-hand item in the model's hand. */
+        Mob<T> held() {
+            addLayer(new LayerRenderer<T>() {
+                public void doRenderLayer(T e, float ls, float lsa, float pt, float age, float yaw, float pitch, float scale) {
+                    net.minecraft.item.ItemStack s = e.getHeldItemMainhand();
+                    if (s.isEmpty() || !(getMainModel() instanceof com.pride.alexscaves.citadel.HandModel)) return;
+                    boolean right = e.getPrimaryHand() == net.minecraft.util.EnumHandSide.RIGHT;
+                    net.minecraft.client.renderer.GlStateManager.pushMatrix();
+                    ((com.pride.alexscaves.citadel.HandModel) getMainModel()).translateToHand(right, scale);
+                    net.minecraft.client.renderer.GlStateManager.rotate(-90F, 1F, 0F, 0F);
+                    net.minecraft.client.renderer.GlStateManager.rotate(180F, 0F, 1F, 0F);
+                    net.minecraft.client.renderer.GlStateManager.translate((right ? 1 : -1) / 16F, 0.125F, -0.625F);
+                    net.minecraft.client.Minecraft.getMinecraft().getItemRenderer().renderItemSide(e, s,
+                            right ? net.minecraft.client.renderer.block.model.ItemCameraTransforms.TransformType.THIRD_PERSON_RIGHT_HAND : net.minecraft.client.renderer.block.model.ItemCameraTransforms.TransformType.THIRD_PERSON_LEFT_HAND, !right);
+                    net.minecraft.client.renderer.GlStateManager.popMatrix();
+                }
+                public boolean shouldCombineTextures() { return false; }
+            });
+            return this;
+        }
         Mob<T> eyes(String glow) { ResourceLocation t = tex(glow); return pass((r, e, ls, lsa, pt, age, yaw, pitch, s) -> AbyssalFx.pass(r.getMainModel(), t, e, ls, lsa, age, yaw, pitch, s, true, false, 1F)); }
         Mob<T> ghostly(String glow, float alpha) { ResourceLocation t = tex(glow); return pass((r, e, ls, lsa, pt, age, yaw, pitch, s) -> AbyssalFx.pass(r.getMainModel(), t, e, ls, lsa, age, yaw, pitch, s, false, false, alpha)); }
     }
@@ -57,8 +77,8 @@ public final class AbyssalRenderers {
         RenderingRegistry.registerEntityRenderingHandler(SeaPigEntity.class, rm -> new Mob<SeaPigEntity>(rm, new SeaPigModel(), 0.4F, "sea_pig_innards")
                 .pass((r, e, ls, lsa, pt, age, yaw, pitch, s) -> AbyssalFx.pass(r.getMainModel(), tex("sea_pig"), e, ls, lsa, age, yaw, pitch, s, false, true, 1F)));
         RenderingRegistry.registerEntityRenderingHandler(GossamerWormEntity.class, Gossamer::new);
-        RenderingRegistry.registerEntityRenderingHandler(DeepOneEntity.class, rm -> new Mob<DeepOneEntity>(rm, new DeepOneModel(), 0.45F, "deep_one/deep_one").ghostly("deep_one/deep_one_glow", 1F));
-        RenderingRegistry.registerEntityRenderingHandler(DeepOneKnightEntity.class, rm -> new Mob<DeepOneKnightEntity>(rm, new DeepOneKnightModel(), 0.45F, "deep_one/deep_one_knight").eyes("deep_one/deep_one_knight_glow"));
+        RenderingRegistry.registerEntityRenderingHandler(DeepOneEntity.class, rm -> new Mob<DeepOneEntity>(rm, new DeepOneModel(), 0.45F, "deep_one/deep_one").ghostly("deep_one/deep_one_glow", 1F).held());
+        RenderingRegistry.registerEntityRenderingHandler(DeepOneKnightEntity.class, rm -> new Mob<DeepOneKnightEntity>(rm, new DeepOneKnightModel(), 0.45F, "deep_one/deep_one_knight").eyes("deep_one/deep_one_knight_glow").held());
         // mage: the glow texture with a swirling energy pass (tesla_bulb / energy swirl shader) + ghostly body
         RenderingRegistry.registerEntityRenderingHandler(DeepOneMageEntity.class, rm -> new Mob<DeepOneMageEntity>(rm, new DeepOneMageModel(), 0.45F, "deep_one/deep_one_mage")
                 .pass((r, e, ls, lsa, pt, age, yaw, pitch, s) -> {
@@ -72,7 +92,7 @@ public final class AbyssalRenderers {
                     GlStateManager.loadIdentity();
                     GlStateManager.matrixMode(GL11.GL_MODELVIEW);
                     AbyssalFx.pass(r.getMainModel(), tex("deep_one/deep_one_mage_glow"), e, ls, lsa, age, yaw, pitch, s, true, false, 0.8F);
-                }));
+                }).held());
         RenderingRegistry.registerEntityRenderingHandler(HullbreakerEntity.class, Hullbreaker::new);
         RenderingRegistry.registerEntityRenderingHandler(MineGuardianEntity.class, MineGuardian::new);
         RenderingRegistry.registerEntityRenderingHandler(MineGuardianAnchorEntity.class, Anchor::new);

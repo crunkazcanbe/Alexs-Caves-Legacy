@@ -126,7 +126,7 @@ public class LicowitchEntity extends CandyMob {
             }
             if (queued == 1 && getAnimation() == ANIMATION_SPELL_0 && getAnimationTick() == 18) {
                 for (int i = 0; i < 3; i++) {
-                    CandyProjectile p = new CandyProjectile(world, LicowitchEntity.this, CandyProjectile.PEPPERMINT);
+                    CandyProjectile p = CandyProjectile.create(world, LicowitchEntity.this, CandyProjectile.PEPPERMINT);
                     p.orbitAngle = i * 120; p.life = 80;
                     p.setPosition(posX, posY + height * 0.45, posZ);
                     world.spawnEntity(p);

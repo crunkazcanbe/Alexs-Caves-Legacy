@@ -68,7 +68,7 @@ public class GumbeeperEntity extends CandyMob {
                 exploded = true;
                 int n = (isCharged() ? 30 : 15) + rand.nextInt(5);
                 for (int i = 0; i < n; i++) {
-                    CandyProjectile g = new CandyProjectile(world, this, CandyProjectile.GUMBALL);
+                    CandyProjectile g = CandyProjectile.create(world, this, CandyProjectile.GUMBALL);
                     g.setPosition(posX + (rand.nextFloat() - 0.5) * 0.6, posY + 0.7 + rand.nextFloat() * 0.5, posZ + (rand.nextFloat() - 0.5) * 0.6);
                     Vec3d d = new Vec3d(rand.nextFloat() - 0.5, rand.nextFloat() - 0.25, rand.nextFloat() - 0.5).normalize().scale(rand.nextFloat() * 0.25 + 0.75);
                     g.motionX = d.x; g.motionY = d.y; g.motionZ = d.z;
@@ -83,7 +83,7 @@ public class GumbeeperEntity extends CandyMob {
     }
 
     void shootAt(EntityLivingBase t) {
-        CandyProjectile g = new CandyProjectile(world, this, CandyProjectile.GUMBALL);
+        CandyProjectile g = CandyProjectile.create(world, this, CandyProjectile.GUMBALL);
         g.setPosition(posX, posY + 0.9, posZ);
         double dx = t.posX - posX, dy = t.posY + t.height * 0.5 - (posY + 0.9), dz = t.posZ - posZ;
         g.shoot(dx, dy + MathHelper.sqrt(dx * dx + dz * dz) * 0.1, dz, 1.2F, 4F);

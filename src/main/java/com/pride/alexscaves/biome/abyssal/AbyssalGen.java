@@ -77,6 +77,13 @@ public final class AbyssalGen {
         return null;
     }
 
+    /** Shifts a structure's min corner so its rx x rz footprint stays in the 2x2 chunks being populated (no cascading). */
+    static BlockPos inWindow(BlockPos p, BlockPos o, int rx, int rz) {
+        int wx = (((p.getX() - 8) >> 4) << 4), wz = (((p.getZ() - 8) >> 4) << 4); // populating chunk's min corner
+        int x = Math.max(wx, Math.min(o.getX(), wx + 32 - rx)), z = Math.max(wz, Math.min(o.getZ(), wz + 32 - rz));
+        return new BlockPos(x, o.getY(), z);
+    }
+
     static boolean water(World w, BlockPos p) { return w.getBlockState(p).getBlock() == Blocks.WATER; }
 
     public static void decorate(World w, Random r, int bx, int bz) {
@@ -94,6 +101,7 @@ public final class AbyssalGen {
         if (r.nextInt(5) == 0) { BlockPos p = seafloor(w, r, bx, bz); if (inBiome(w, p)) blackVent(w, r, p); }
         if (r.nextInt(14) == 0) { BlockPos p = seafloor(w, r, bx, bz); if (inBiome(w, p) && w.getBlockState(p.down()).getBlock() == AbyssalBlocks.MUCK) whalefall(w, r, p); }
         if (r.nextInt(22) == 0) { BlockPos p = seafloor(w, r, bx, bz); if (inBiome(w, p)) deepOneRuins(w, r, p); }
+        if (r.nextInt(25) == 0) { BlockPos p = seafloor(w, r, bx, bz); if (inBiome(w, p)) abyssalLab(w, r, p); } // structure_set abyssal_ruins: spacing 5
     }
 
     static void tubeWorms(World w, Random r, BlockPos c) {
@@ -183,12 +191,56 @@ public final class AbyssalGen {
         return s.sz;
     }
 
+    /**
+     * AbyssalRuinsStructure: the copper research labs (abyssal_ruins_0..3) on the trench floor, dry inside, settled to
+     * the lowest floor under their footprint; data markers fill the barrels with loot and park (wrecked) submarines.
+     */
+    static void abyssalLab(World w, Random r, BlockPos p) {
+        NbtStructure s = NbtStructure.get("abyssal_ruins_" + r.nextInt(4));
+        if (s == null) return;
+        Rotation rot = Rotation.values()[r.nextInt(4)];
+        boolean sideways = rot == Rotation.CLOCKWISE_90 || rot == Rotation.COUNTERCLOCKWISE_90;
+        int rx = sideways ? s.sz : s.sx, rz = sideways ? s.sx : s.sz;
+        BlockPos o = inWindow(p, p.add(-rx / 2, 0, -rz / 2), rx, rz);
+        int floor = o.getY();
+        for (int dx = 0; dx < rx; dx += Math.max(1, rx - 1)) for (int dz = 0; dz < rz; dz += Math.max(1, rz - 1)) {
+            BlockPos c = new BlockPos(o.getX() + dx, o.getY() + 8, o.getZ() + dz);
+            while (c.getY() > 4 && (water(w, c) || w.isAirBlock(c))) c = c.down();
+            floor = Math.min(floor, c.getY() + 1);
+        }
+        if (floor > w.getSeaLevel() - 20) return; // the original keeps labs deep (sea level - 40 in a taller world)
+        o = new BlockPos(o.getX(), floor, o.getZ());
+        s.place(w, o, rot, false);
+        for (Object[] m : s.markers(o, rot)) {
+            BlockPos at = (BlockPos) m[0];
+            String data = (String) m[1];
+            w.setBlockState(at, (water(w, at.up()) ? Blocks.WATER : Blocks.AIR).getDefaultState(), 2);
+            if (data.equals("loot_chest")) {
+                if (!(w.getTileEntity(at.down()) instanceof net.minecraft.tileentity.TileEntityLockableLoot))
+                    w.setBlockState(at.down(), Blocks.CHEST.getDefaultState().withProperty(net.minecraft.block.BlockChest.FACING, rot.rotate(EnumFacing.SOUTH)), 2);
+                net.minecraft.tileentity.TileEntity te = w.getTileEntity(at.down());
+                if (te instanceof net.minecraft.tileentity.TileEntityLockableLoot)
+                    ((net.minecraft.tileentity.TileEntityLockableLoot) te).setLootTable(new net.minecraft.util.ResourceLocation("alexscaves", "chests/abyssal_ruins"), r.nextLong());
+            } else if (data.equals("submarine") || data.equals("submarine_damaged") && r.nextBoolean()) {
+                boolean totaled = data.equals("submarine_damaged");
+                while (!water(w, at) && !w.isAirBlock(at) && at.getY() < 250) at = at.up();
+                SubmarineEntity sub = new SubmarineEntity(w);
+                sub.setLocationAndAngles(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, r.nextFloat() * 360F, 0);
+                while (!w.getCollisionBoxes(sub, sub.getEntityBoundingBox()).isEmpty() && sub.posY < 250) sub.setPosition(sub.posX, sub.posY + 1, sub.posZ);
+                sub.setDamageLevel(totaled ? 4 : 0);
+                sub.setOxidizationLevel(totaled ? 3 : 2);
+                w.spawnEntity(sub);
+            }
+        }
+    }
+
     /** DeepOnesRuinsFeature: abyssmarine temple ruins, sunk into the floor, sometimes with an altar and a mine guardian. */
     static void deepOneRuins(World w, Random r, BlockPos p) {
         NbtStructure s = NbtStructure.get("deep_one_ruins_" + r.nextInt(4));
         if (s == null) return;
         Rotation rot = Rotation.values()[r.nextInt(4)];
-        BlockPos o = p.add(-s.sx / 2, -1 - r.nextInt(3), -s.sz / 2);
+        boolean side = rot == Rotation.CLOCKWISE_90 || rot == Rotation.COUNTERCLOCKWISE_90;
+        BlockPos o = inWindow(p, p.add(-(side ? s.sz : s.sx) / 2, -1 - r.nextInt(3), -(side ? s.sx : s.sz) / 2), side ? s.sz : s.sx, side ? s.sx : s.sz);
         s.place(w, o, rot, true);
         if (r.nextInt(3) == 0) {
             BlockPos a = p.add(r.nextInt(5) - 2, 0, r.nextInt(5) - 2);

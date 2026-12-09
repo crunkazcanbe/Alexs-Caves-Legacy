@@ -90,7 +90,21 @@ public final class CaveBiomeMap {
         } else {
             seed = world.getSeed();
         }
-        return get(seed, pos.getX(), pos.getY(), pos.getZ());
+        CaveBiome b = get(seed, pos.getX(), pos.getY(), pos.getZ());
+        return b != null && openToSky(world, pos) ? null : b;
+    }
+
+    /** Open water / ravine air above (no solid block up to the height map): surface, not cave - no candy fog in oceans. */
+    private static boolean openToSky(World world, BlockPos pos) {
+        if (!world.isBlockLoaded(pos)) return false;
+        int top = world.getHeight(pos.getX(), pos.getZ());
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos(pos);
+        for (int y = pos.getY() + 1; y < top; y++) {
+            m.setY(y);
+            net.minecraft.block.material.Material mat = world.getBlockState(m).getMaterial();
+            if (mat != net.minecraft.block.material.Material.AIR && !mat.isLiquid()) return false;
+        }
+        return true;
     }
 
     /** Finds the nearest cave biome of the given type (spiral search), then climbs toward its middle (max edge value). */

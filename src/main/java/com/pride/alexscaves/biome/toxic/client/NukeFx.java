@@ -105,7 +105,7 @@ public final class NukeFx {
         float p = 1F - (1F - rise) * (1F - rise);
         float height = 34F * s, top = height * p;
         float heat = Math.max(0.05F, 0.95F - 0.75F * rise - Math.max(0, c.age - c.lifetime) / 200F);
-        if (ToxicParticle.livePuffs > 900) return; // overdraw budget: big translucent quads are fill-rate heavy
+        if (ToxicParticle.livePuffs > 380) return; // overdraw budget: big translucent quads are fill-rate heavy (900 dipped size-3 blasts to ~10 FPS)
         int stem = Math.min(5, Math.round(2.5F * s)), cap = Math.min(9, Math.round(4.5F * s));
         for (int i = 0; i < stem; i++) { // stem: a narrow column that widens toward the cap
             float f = RAND.nextFloat();

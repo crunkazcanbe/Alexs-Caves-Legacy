@@ -210,7 +210,7 @@ public class RelicheirusEntity extends DinosaurEntity {
                 seen.add(iq); todo.add(iq);
             }
         }
-        FallingTreeEntity tree = new FallingTreeEntity(world, base, dir, list);
+        FallingTreeEntity tree = new FallingTreeEntity.TreeBlock(world, base, dir, list);
         for (int i = list.size() - 1; i >= 0; i--) world.setBlockState(list.get(i), net.minecraft.init.Blocks.AIR.getDefaultState(), 2 | 16);
         for (BlockPos p : list) world.notifyNeighborsRespectDebug(p, net.minecraft.init.Blocks.AIR, false);
         world.spawnEntity(tree);

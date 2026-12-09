@@ -70,7 +70,7 @@ public class ResistorShieldItem extends Item {
         if (i >= 10 && i % 5 == 0) {
             for (EntityLivingBase e : w.getEntitiesWithinAABB(EntityLivingBase.class, living.getEntityBoundingBox().grow(5, 1, 5))) {
                 if (e == living || living.isOnSameTeam(e) || e.getDistance(living) > range) continue;
-                e.attackEntityFrom(living instanceof EntityPlayer ? DamageSource.causePlayerDamage((EntityPlayer) living) : DamageSource.causeMobDamage(living), firstHit ? 6 : 2);
+                e.attackEntityFrom(living instanceof EntityPlayer ? DamageSource.causePlayerDamage((EntityPlayer) living) : DamageSource.causeMobDamage(living), firstHit ? 6 + 3 * com.pride.alexscaves.enchant.ACEnchants.level(s, "heavy_slam") : 2);
                 double dx = e.posX - living.posX, dz = e.posZ - living.posZ;
                 if (scarlet) e.knockBack(living, firstHit ? 0.5F : 0.2F, -dx, -dz);
                 else e.knockBack(living, firstHit ? 0.5F : 0.2F, dx, dz);

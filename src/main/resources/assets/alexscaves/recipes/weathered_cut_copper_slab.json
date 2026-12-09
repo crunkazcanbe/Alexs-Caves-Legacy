@@ -1,0 +1,15 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "alexscaves:weathered_cut_copper"
+  }
+ },
+ "result": {
+  "item": "alexscaves:weathered_cut_copper_slab",
+  "count": 6
+ }
+}

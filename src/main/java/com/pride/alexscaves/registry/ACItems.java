@@ -45,7 +45,7 @@ public final class ACItems {
     public static final Item DINOSAUR_CHOP = reg("dinosaur_chop", new ItemFood(6, 0.6F, true));
     public static final Item COOKED_DINOSAUR_CHOP = reg("cooked_dinosaur_chop", new ItemFood(12, 0.9F, true));
     public static final Item SERENE_SALAD = reg("serene_salad", new ACBowlFood(5, 0.35F, null));
-    public static final Item SEETHING_STEW = reg("seething_stew", new ACBowlFood(6, 0.6F, () -> new PotionEffect(MobEffects.STRENGTH, 2200)));
+    public static final Item SEETHING_STEW = reg("seething_stew", new ACBowlFood(6, 0.6F, () -> new PotionEffect(com.pride.alexscaves.potion.ACEffects.RAGE, 2200)));
     public static final Item PRIMORDIAL_SOUP = reg("primordial_soup", new ACBowlFood(6, 0.6F, () -> new PotionEffect(MobEffects.HASTE, 800)));
     public static final Item TOUGH_HIDE = reg("tough_hide", new Item());
     public static final Item HEAVY_BONE = reg("heavy_bone", new Item());
@@ -55,6 +55,7 @@ public final class ACItems {
     public static final Item PRIMORDIAL_PANTS = reg("primordial_pants", new PrimordialArmorItem(EntityEquipmentSlot.LEGS));
     public static final Item LIMESTONE_SPEAR = reg("limestone_spear", new LimestoneSpearItem());
     public static final Item TECTONIC_SHARD = reg("tectonic_shard", new Item());
+    public static final Item EXTINCTION_SPEAR = reg("extinction_spear", new ExtinctionSpearItem());
     public static final Item PEWEN_DOOR = reg("pewen_door", new net.minecraft.item.ItemDoor(com.pride.alexscaves.registry.ACBlocks.PEWEN_DOOR));
     public static final Item PEWEN_SIGN = reg("pewen_sign", new ACBuildingItems.Sign(ACBlocks.PEWEN_SIGN, ACBlocks.PEWEN_WALL_SIGN));
     public static final Item PEWEN_BOAT = reg("pewen_boat", new ACBuildingItems.Boat());

@@ -50,7 +50,7 @@ public final class MagnetUtil {
 
     /** Living things count as magnetic when they wear at least one piece of metal armor. */
     public static boolean isDynamicallyMagnetic(EntityLivingBase e) {
-        if (e instanceof IMagneticMob) return true;
+        if (e instanceof IMagneticMob || e.isPotionActive(com.pride.alexscaves.potion.ACEffects.MAGNETIZING)) return true;
         for (EntityEquipmentSlot slot : new EntityEquipmentSlot[]{EntityEquipmentSlot.HEAD, EntityEquipmentSlot.CHEST, EntityEquipmentSlot.LEGS, EntityEquipmentSlot.FEET}) {
             if (isMagneticItem(e.getItemStackFromSlot(slot))) return true;
         }

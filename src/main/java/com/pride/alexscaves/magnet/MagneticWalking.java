@@ -36,7 +36,7 @@ public final class MagneticWalking {
 
     public static boolean wantsToAttach(EntityPlayer p) {
         return !p.isSneaking() && !p.capabilities.isFlying && !p.isSpectator() && !p.isRiding() && !p.isInWater()
-                && MagnetUtil.isMagneticItem(p.getItemStackFromSlot(EntityEquipmentSlot.FEET));
+                && (MagnetUtil.isMagneticItem(p.getItemStackFromSlot(EntityEquipmentSlot.FEET)) || p.isPotionActive(com.pride.alexscaves.potion.ACEffects.MAGNETIZING));
     }
 
     /** Scarlet neodymium within reach above the head. */

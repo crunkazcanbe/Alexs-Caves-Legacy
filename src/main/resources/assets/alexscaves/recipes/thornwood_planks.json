@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "result": {
+  "item": "alexscaves:thornwood_planks",
+  "count": 4
+ },
+ "ingredients": [
+  [
+   {
+    "item": "alexscaves:thornwood_log"
+   },
+   {
+    "item": "alexscaves:thornwood_wood"
+   },
+   {
+    "item": "alexscaves:stripped_thornwood_log"
+   },
+   {
+    "item": "alexscaves:stripped_thornwood_wood"
+   }
+  ]
+ ]
+}

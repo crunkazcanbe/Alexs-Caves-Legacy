@@ -1,0 +1,7 @@
+{
+ "parent": "block/wall_post",
+ "textures": {
+  "wall": "alexscaves:block/radrock",
+  "top": "alexscaves:block/radrock_top"
+ }
+}

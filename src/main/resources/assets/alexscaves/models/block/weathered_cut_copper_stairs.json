@@ -1,0 +1,8 @@
+{
+ "parent": "block/stairs",
+ "textures": {
+  "bottom": "alexscaves:block/weathered_cut_copper",
+  "side": "alexscaves:block/weathered_cut_copper",
+  "top": "alexscaves:block/weathered_cut_copper"
+ }
+}

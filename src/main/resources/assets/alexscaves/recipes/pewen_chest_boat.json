@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "result": {
+  "item": "alexscaves:pewen_chest_boat",
+  "count": 1
+ },
+ "ingredients": [
+  {
+   "item": "minecraft:chest"
+  },
+  {
+   "item": "alexscaves:pewen_boat"
+  }
+ ]
+}

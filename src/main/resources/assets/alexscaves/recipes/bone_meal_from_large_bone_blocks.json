@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "result": {
+  "item": "minecraft:dye",
+  "data": 15,
+  "count": 8
+ },
+ "ingredients": [
+  [
+   {
+    "item": "alexscaves:smooth_bone"
+   },
+   {
+    "item": "alexscaves:hollow_bone"
+   }
+  ]
+ ]
+}

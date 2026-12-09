@@ -28,9 +28,43 @@ public class CandyProjectile extends EntityThrowable {
     public float damage = 2F;
     public int bounces = 4, life = 200;
     public float orbitAngle;
+    /** Sugar staff enchantments (server side): Peppermint Punting rolls mints forward, Seekcandy spirals them into a mob. */
+    public boolean straight;
+    public net.minecraft.entity.Entity seek;
+    private float spinRadius = 3.5F;
+    /** Shot gum enchantments: Explosive Flavor (blows up 1 s after its last bounce), Targeted Ricochet, Triple Split. */
+    public boolean explosive, ricochet, split;
+    private int fuse = -1;
+    private final java.util.Set<Integer> hitIds = new java.util.HashSet<>();
 
     public CandyProjectile(World w) { super(w); setSize(0.35F, 0.35F); }
     public CandyProjectile(World w, EntityLivingBase thrower, int kind) { super(w, thrower); setSize(0.35F, 0.35F); dataManager.set(KIND, kind); }
+
+    /** One registry id per kind like the original (gumball, spinning_peppermint, thrown_ice_cream_scoop, frostmint_spear, soda_bottle_rocket). */
+    public static CandyProjectile create(World w, EntityLivingBase thrower, int kind) {
+        CandyProjectile p;
+        switch (kind) {
+            case GUMBALL: p = new Gumball(w); break;
+            case PEPPERMINT: p = new SpinningPeppermint(w); break;
+            case FROSTMINT_SPEAR: p = new FrostmintSpear(w); break;
+            case SODA_ROCKET: p = new SodaBottleRocket(w); break;
+            default: p = new IceCreamScoop(w); break;
+        }
+        p.init(thrower, kind);
+        return p;
+    }
+
+    private void init(EntityLivingBase thrower, int kind) {
+        this.thrower = thrower;
+        setPosition(thrower.posX, thrower.posY + thrower.getEyeHeight() - 0.1, thrower.posZ);
+        dataManager.set(KIND, kind);
+    }
+
+    public static class Gumball extends CandyProjectile { public Gumball(World w) { super(w); } }
+    public static class SpinningPeppermint extends CandyProjectile { public SpinningPeppermint(World w) { super(w); } }
+    public static class IceCreamScoop extends CandyProjectile { public IceCreamScoop(World w) { super(w); } }
+    public static class FrostmintSpear extends CandyProjectile { public FrostmintSpear(World w) { super(w); } }
+    public static class SodaBottleRocket extends CandyProjectile { public SodaBottleRocket(World w) { super(w); } }
 
     @Override protected void entityInit() { super.entityInit(); dataManager.register(KIND, 0); }
     public int getKind() { return dataManager.get(KIND); }
@@ -54,12 +88,24 @@ public class CandyProjectile extends EntityThrowable {
 
     @Override
     public void onUpdate() {
-        if (getKind() == PEPPERMINT && getThrower() != null) {
-            // spin around the caster at 3.5 blocks, hurting whatever it clips
-            orbitAngle += 12F;
+        if (getKind() == PEPPERMINT && straight && !world.isRemote) {
+            motionY -= 0.08; motionX *= 0.9; motionY *= 0.9; motionZ *= 0.9; // rolls and bounces along the ground
+        } else if (getKind() == PEPPERMINT && getThrower() != null) {
+            // spin around the caster at 3.5 blocks, hurting whatever it clips (Seekcandy: spiral into the target)
+            orbitAngle += seek != null ? 50F : 12F;
             EntityLivingBase o = getThrower();
-            Vec3d at = o.getPositionVector().addVector(0, o.height * 0.45, 0).add(new Vec3d(0, 0, 3.5).rotateYaw((float) Math.toRadians(orbitAngle + getEntityId() * 120)));
+            Vec3d centre = o.getPositionVector().addVector(0, o.height * 0.45, 0);
+            if (seek != null && seek.isEntityAlive()) { centre = seek.getPositionVector().addVector(0, seek.getEyeHeight(), 0); spinRadius = 4F - 4F * Math.min(1F, ticksExisted / 30F); }
+            Vec3d at = centre.add(new Vec3d(0, 0, spinRadius).rotateYaw((float) Math.toRadians(orbitAngle + (seek == null && orbitAngle < 1 ? getEntityId() * 120 : 0))));
             motionX = at.x - posX; motionY = at.y - posY; motionZ = at.z - posZ;
+        }
+        if (fuse >= 0) { // explosive gumball resting before it pops
+            motionX = motionY = motionZ = 0;
+            if (!world.isRemote) {
+                ((net.minecraft.world.WorldServer) world).spawnParticle(EnumParticleTypes.SMOKE_NORMAL, posX, posY + 0.4, posZ, 1, 0, 0, 0, 0.02);
+                if (++fuse > 20) { world.createExplosion(getThrower() != null ? getThrower() : this, posX, posY + 0.5, posZ, 2F, false); setDead(); }
+            }
+            return;
         }
         super.onUpdate();
         if (getKind() == SODA_ROCKET && world.isRemote) world.spawnParticle(EnumParticleTypes.SPELL_WITCH, posX, posY, posZ, 0, -0.1, 0);
@@ -81,16 +127,39 @@ public class CandyProjectile extends EntityThrowable {
                 if (k >= SCOOP_VANILLA && k <= SCOOP_SWEETBERRY) l.addPotionEffect(new PotionEffect(MobEffects.SLOWNESS, 100, 1));
             }
             if (k == GUMBALL) playSound(ACSounds.get("gumball_hit"), 1F, 1F);
+            hitIds.add(e.getEntityId());
+            if (k == GUMBALL && split) {
+                Vec3d dir = new Vec3d(motionX, 0, motionZ).normalize();
+                for (int i = 0; i < 3; i++) {
+                    Vec3d v = dir.scale(explosive ? 0.7 : 1.5).rotateYaw((float) Math.toRadians(30F - 30F * i));
+                    CandyProjectile g = CandyProjectile.create(world, getThrower(), GUMBALL);
+                    g.setPosition(e.posX + v.x, e.posY + e.getEyeHeight() + v.y, e.posZ + v.z);
+                    g.motionX = v.x; g.motionY = v.y; g.motionZ = v.z;
+                    g.damage = damage; g.bounces = bounces; g.explosive = explosive; g.ricochet = ricochet;
+                    g.hitIds.addAll(hitIds);
+                    world.spawnEntity(g);
+                }
+            }
             if (k == FROSTMINT_SPEAR) playSound(ACSounds.get("frostmint_spear_hit"), 1F, 1F);
-            if (k != PEPPERMINT) finish();
+            if (k != PEPPERMINT || seek != null) finish();
             return;
         }
         if (r.typeOfHit == RayTraceResult.Type.BLOCK) {
+            if (k == PEPPERMINT && straight) { if (r.sideHit == net.minecraft.util.EnumFacing.UP) { motionY = 0.36; motionX *= 0.4; motionZ *= 0.4; return; } finish(); return; }
             if (k == PEPPERMINT) return;
             if (world.getBlockState(r.getBlockPos()).getBlock() instanceof CandyBlocks.Frostmint)
                 ((CandyBlocks.Frostmint) world.getBlockState(r.getBlockPos()).getBlock()).knockLoose(world, r.getBlockPos());
+            if (k == GUMBALL && explosive && bounces <= 0) { fuse = 0; setPosition(r.hitVec.x, r.hitVec.y, r.hitVec.z); return; }
             if (k == GUMBALL && bounces-- > 0) {
                 switch (r.sideHit.getAxis()) { case X: motionX = -motionX * 0.8; break; case Y: motionY = -motionY * 0.8; break; default: motionZ = -motionZ * 0.8; }
+                if (ricochet) { // home in on the nearest mob not yet hit
+                    EntityLivingBase best = null;
+                    for (EntityLivingBase l : world.getEntitiesWithinAABB(EntityLivingBase.class, getEntityBoundingBox().grow(10))) {
+                        if (l == getThrower() || hitIds.contains(l.getEntityId()) || (getThrower() != null && l.isOnSameTeam(getThrower()))) continue;
+                        if (best == null || l.getDistance(this) < best.getDistance(this)) best = l;
+                    }
+                    if (best != null) { Vec3d v = new Vec3d(best.posX - posX, best.posY + best.getEyeHeight() - posY, best.posZ - posZ).normalize().scale(0.8); motionX = v.x; motionY = v.y; motionZ = v.z; }
+                }
                 playSound(ACSounds.get("gumball_bounce"), 0.6F, 1F + rand.nextFloat() * 0.3F);
                 return;
             }

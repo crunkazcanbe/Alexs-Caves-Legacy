@@ -1,0 +1,29 @@
+{
+ "variants": {
+  "facing=down": {
+   "model": "alexscaves:magnetic_activator",
+   "x": 180
+  },
+  "facing=east": {
+   "model": "alexscaves:magnetic_activator",
+   "x": 90,
+   "y": 90
+  },
+  "facing=north": {
+   "model": "alexscaves:magnetic_activator",
+   "x": 90
+  },
+  "facing=south": {
+   "model": "alexscaves:magnetic_activator",
+   "x": 270
+  },
+  "facing=up": {
+   "model": "alexscaves:magnetic_activator"
+  },
+  "facing=west": {
+   "model": "alexscaves:magnetic_activator",
+   "x": 90,
+   "y": 270
+  }
+ }
+}

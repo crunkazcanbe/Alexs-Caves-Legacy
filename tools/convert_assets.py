@@ -23,7 +23,7 @@ for _r, _, _fs in os.walk(JAVA):
 
 PARENT_MAP = {'block/orientable_with_bottom': 'alexscaves:block/orientable_with_bottom', 'block/slab': 'block/half_slab', 'block/slab_top': 'block/upper_slab', 'block/cube_column_horizontal': 'block/cube_column',
               'block/template_fence_post': 'block/fence_post', 'block/template_fence_side': 'block/fence_side', 'block/fence_inventory': 'block/fence_inventory',
-              'block/template_wall_post': 'block/wall_post', 'block/template_wall_side': 'block/wall_side', 'block/template_wall_side_tall': 'block/wall_side', 'block/template_torch': 'block/torch', 'block/template_torch_wall': 'block/torch_wall'}
+              'block/template_wall_post': 'block/wall_post', 'block/template_wall_side': 'block/wall_side', 'block/template_wall_side_tall': 'block/wall_side', 'block/template_torch': 'block/torch', 'block/template_torch_wall': 'block/torch_wall', 'block/template_rail_raised_ne': 'block/rail_raised_ne', 'block/template_rail_raised_sw': 'block/rail_raised_sw'}
 VANILLA_TEX = {'grass_block_top': 'grass_top', 'grass_block_side': 'grass_side', 'dirt': 'dirt', 'stone': 'stone', 'deepslate': 'stone', 'iron_ore': 'iron_ore',
                'chain': 'iron_bars', 'oak_planks': 'planks_oak', 'jungle_log': 'log_jungle', 'jungle_log_top': 'log_jungle_top', 'sandstone': 'sandstone_normal'}
 
@@ -41,7 +41,7 @@ def fix_ref(ref, is_parent=False):
 
 # items drawn by a TileEntityItemStackRenderer keep the original builtin/entity model + display transforms
 copied_models = set()
-KEEP_BUILTIN = {'item/resistor_shield', 'raygun'}  # TEISR-rendered items keep builtin/entity + display transforms
+KEEP_BUILTIN = {'item/resistor_shield', 'raygun', 'siren_light'}  # TEISR-rendered items keep builtin/entity + display transforms
 def copy_model(ref):
     if ':' not in ref or not ref.startswith('alexscaves:'): return
     path = ref.split(':', 1)[1]
@@ -181,7 +181,7 @@ for i in items:
     else: print('MISSING item model', i)
 
 # textures: copy everything needed (block, item, entity, particle, armor, misc) - all of it (6 MB)
-for sub in ['block', 'item', 'entity', 'particle', 'armor', 'mob_effect']:
+for sub in ['block', 'item', 'entity', 'particle', 'armor', 'mob_effect', 'gui']:
     s = f'{SRC}/textures/{sub}'
     if os.path.isdir(s): shutil.copytree(s, f'{DST}/textures/{sub}', dirs_exist_ok=True)
 # cave book texts + spelunkery table word lists
@@ -199,7 +199,7 @@ names = sorted(set(names) | {k for k in _sj for suf in ('_break', '_step', '_pla
 extra = []
 for b in ['magnetic_caves', 'primordial_caves', 'toxic_caves', 'abyssal_chasm', 'forlorn_hollows', 'candy_cavity']:
     extra += [b + '_music', b + '_ambience', b + '_ambience_additions', b + '_ambience_mood']
-names = sorted(set(names + extra + ['luxtructosaurus_boss_music']))
+names = sorted(set(names + extra + ['luxtructosaurus_boss_music']) | set(_sj))  # all events: names built by concatenation (deep_one + "_idle") were missed
 sj = json.load(open(f'{SRC}/sounds.json'))
 out = {}
 for n in names:
@@ -254,8 +254,9 @@ ours = set(blocks + items)
 TAGS = {'forge:ingots/iron': {'type': 'forge:ore_dict', 'ore': 'ingotIron'}, 'forge:gravel': {'type': 'forge:ore_dict', 'ore': 'gravel'},
         'forge:gems/diamond': {'type': 'forge:ore_dict', 'ore': 'gemDiamond'}, 'forge:nuggets/gold': {'type': 'forge:ore_dict', 'ore': 'nuggetGold'}, 'forge:rods/wooden': {'type': 'forge:ore_dict', 'ore': 'stickWood'},
         'forge:raw_materials/iron': {'type': 'forge:ore_dict', 'ore': 'oreIron'}, 'alexscaves:ferns': {'item': 'alexscaves:curly_fern'},
-        'alexscaves:pewen_logs': {'item': 'alexscaves:pewen_log'}}
-VAN = {'minecraft:magma_block': 'minecraft:magma'}
+        'alexscaves:pewen_logs': {'item': 'alexscaves:pewen_log'},
+        'forge:glass/colorless': {'type': 'forge:ore_dict', 'ore': 'blockGlassColorless'}, 'forge:storage_blocks/redstone': {'type': 'forge:ore_dict', 'ore': 'blockRedstone'}, 'forge:ingots/iron': {'type': 'forge:ore_dict', 'ore': 'ingotIron'}}
+VAN = {'minecraft:magma_block': 'minecraft:magma', 'minecraft:chain': 'minecraft:iron_bars'}
 # 1.13+ item ids: map to 1.12 item + data, or None = drop the recipe
 VAN_DATA = {'minecraft:bone_meal': ('minecraft:dye', 15), 'minecraft:skeleton_skull': ('minecraft:skull', 0), 'minecraft:wither_skeleton_skull': ('minecraft:skull', 1)}
 VAN_NONE = {'minecraft:smoker', 'minecraft:dried_kelp', 'minecraft:blue_ice'}

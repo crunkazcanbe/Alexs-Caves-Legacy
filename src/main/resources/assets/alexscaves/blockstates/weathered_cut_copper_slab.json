@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "alexscaves:weathered_cut_copper_slab"
+  },
+  "type=double": {
+   "model": "alexscaves:weathered_cut_copper"
+  },
+  "type=top": {
+   "model": "alexscaves:weathered_cut_copper_slab_top"
+  }
+ }
+}

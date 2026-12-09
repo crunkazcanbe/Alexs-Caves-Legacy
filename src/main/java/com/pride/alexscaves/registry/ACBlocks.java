@@ -65,7 +65,7 @@ public final class ACBlocks {
     public static final Block SMOOTH_LIMESTONE_SLAB = reg("smooth_limestone_slab", new ACSlab(Material.ROCK, SoundType.STONE, 1.2F, 6F));
     public static final Block[] CAVE_PAINTINGS = paintings("ambersol", "dark", "footprint", "footprints", "tree_stars", "pewen", "trilocaris", "grottoceratops", "grottoceratops_friend", "dino_nuggets", "vallumraptor_chest", "vallumraptor_friend", "relicheirus", "relicheirus_slash", "enderman", "portal", "subterranodon", "subterranodon_ride", "tremorsaurus", "tremorsaurus_friend");
     public static final Block AMBER = reg("amber", new ACBlock(Material.GLASS, AMBER_SOUND, 0.3F, 2F).layer(BlockRenderLayer.TRANSLUCENT).light(5));
-    public static final Block AMBERSOL = reg("ambersol", new ACBlock(Material.GLASS, AMBER_SOUND, 0.3F, 2F).light(15));
+    public static final Block AMBERSOL = reg("ambersol", new com.pride.alexscaves.misc.MiscBlocks.Ambersol(AMBER_SOUND));
     public static final Block AMBER_MONOLITH = reg("amber_monolith", new ACBlock(Material.GLASS, AMBER_SOUND, 1F, 4F) {
         // amber monoliths hold amber curiosities (alt dinosaur skins) and pewen sap
         @Override public void getDrops(net.minecraft.util.NonNullList<net.minecraft.item.ItemStack> drops, net.minecraft.world.IBlockAccess w, net.minecraft.util.math.BlockPos pos, net.minecraft.block.state.IBlockState st, int fortune) {

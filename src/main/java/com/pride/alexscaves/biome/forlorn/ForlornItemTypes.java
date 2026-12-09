@@ -155,6 +155,8 @@ public final class ForlornItemTypes {
     /** Totem of possession: hit a mob to bind it; hold right-click while looking at it to steer it where you look. */
     public static class TotemOfPossession extends Item {
         public TotemOfPossession() { setMaxStackSize(1); setMaxDamage(1000); }
+        @Override public int getItemEnchantability() { return 1; }
+        @Override public void onPlayerStoppedUsing(ItemStack s, World w, EntityLivingBase e, int left) { Entity c = bound(w, s); if (c != null) c.setGlowing(false); }
         static Entity bound(World w, ItemStack s) { return s.hasTagCompound() && s.getTagCompound().hasKey("BoundId") ? w.getEntityByID(s.getTagCompound().getInteger("BoundId")) : null; }
         @Override public boolean hitEntity(ItemStack s, EntityLivingBase target, EntityLivingBase attacker) {
             if (!(target instanceof EntityPlayer) && !(target instanceof ForsakenEntity)) {
@@ -171,7 +173,8 @@ public final class ForlornItemTypes {
         @Override public ActionResult<ItemStack> onItemRightClick(World w, EntityPlayer p, EnumHand hand) {
             ItemStack s = p.getHeldItem(hand);
             Entity c = bound(w, s);
-            if (c != null && c.isEntityAlive() && lookedAt(p, 32, null) == c) {
+            // Sightless: steer it without looking at it
+            if (c != null && c.isEntityAlive() && (lookedAt(p, 32, null) == c || com.pride.alexscaves.enchant.ACEnchants.has(s, "sightless"))) {
                 p.playSound(ACSounds.get("totem_of_possession_use"), 1F, 1F);
                 p.setActiveHand(hand);
                 return new ActionResult<>(EnumActionResult.SUCCESS, s);
@@ -180,7 +183,16 @@ public final class ForlornItemTypes {
         }
         @Override public void onUsingTick(ItemStack s, EntityLivingBase user, int left) {
             Entity c = bound(user.world, s);
-            if (c == null || !c.isEntityAlive()) { user.stopActiveHand(); return; }
+            boolean broken = s.getItemDamage() >= s.getMaxDamage() - 1;
+            if (c == null || !c.isEntityAlive() || broken) {
+                // Detonating Death: the possessed mob explodes (no block damage) when it dies or the totem runs out
+                if (c != null && !user.world.isRemote && com.pride.alexscaves.enchant.ACEnchants.has(s, "detonating_death"))
+                    user.world.newExplosion(user, c.posX, c.posY, c.posZ, 2F + (float) Math.floor(c.width), false, false);
+                if (c != null) c.setGlowing(false);
+                if (s.hasTagCompound()) s.getTagCompound().removeTag("BoundId");
+                user.stopActiveHand();
+                return;
+            }
             int i = getMaxItemUseDuration(s) - left;
             float time = i < 15 ? i / 15F : 1F;
             Vec3d to = lookHit(user, 32F * time);
@@ -190,9 +202,21 @@ public final class ForlornItemTypes {
             }
             if (i % 2 == 0 && !(user instanceof EntityPlayer && ((EntityPlayer) user).capabilities.isCreativeMode)) s.damageItem(1, user);
             if (c instanceof EntityLiving) {
-                ((EntityLiving) c).getNavigator().tryMoveToXYZ(to.x, to.y, to.z, time * 1.25F);
+                // Rapid Possession: faster control
+                ((EntityLiving) c).getNavigator().tryMoveToXYZ(to.x, to.y, to.z, time * (1.25F + 0.35F * com.pride.alexscaves.enchant.ACEnchants.level(s, "rapid_possession")));
+                if (com.pride.alexscaves.enchant.ACEnchants.has(s, "sightless")) c.setGlowing(true);
+                boolean astral = com.pride.alexscaves.enchant.ACEnchants.has(s, "astral_transferring");
                 for (EntityLivingBase e : user.world.getEntitiesWithinAABB(EntityLivingBase.class, c.getEntityBoundingBox().grow(3))) {
-                    if (e != c && e != user && !e.isOnSameTeam(c)) { ((EntityLiving) c).setAttackTarget(e); ((EntityLiving) c).setRevengeTarget(e); }
+                    if (e != c && e != user && !e.isOnSameTeam(c)) {
+                        ((EntityLiving) c).setAttackTarget(e); ((EntityLiving) c).setRevengeTarget(e);
+                        // Astral Transferring: jump into a stronger mob it fights
+                        if (astral && i % 4 == 0 && e instanceof EntityLiving && !(e instanceof ForsakenEntity) && e.getHealth() > ((EntityLiving) c).getHealth()) {
+                            c.setGlowing(false);
+                            s.getTagCompound().setInteger("BoundId", e.getEntityId());
+                            user.world.playSound(null, user.posX, user.posY, user.posZ, ACSounds.get("totem_of_possession_use"), SoundCategory.PLAYERS, 1F, 1F);
+                            break;
+                        }
+                    }
                 }
             }
         }
@@ -205,9 +229,15 @@ public final class ForlornItemTypes {
         @Override public boolean hitEntity(ItemStack s, EntityLivingBase target, EntityLivingBase attacker) {
             super.hitEntity(s, target, attacker);
             if (!attacker.world.isRemote && attacker instanceof EntityPlayer) {
-                ForlornProjectiles.DesolateDagger d = new ForlornProjectiles.DesolateDagger(attacker.world, (EntityPlayer) attacker, target);
-                d.orbitFor = 20 + itemRand.nextInt(10);
-                attacker.world.spawnEntity(d);
+                // Impending Stab: orbits twice as long, stabs harder; Double Stab: two daggers; Sated Blade: stabs feed you
+                int impending = com.pride.alexscaves.enchant.ACEnchants.level(s, "impending_stab");
+                for (int k = 0; k < 1 + com.pride.alexscaves.enchant.ACEnchants.level(s, "double_stab"); k++) {
+                    ForlornProjectiles.DesolateDagger d = new ForlornProjectiles.DesolateDagger(attacker.world, (EntityPlayer) attacker, target);
+                    d.orbitFor = (impending > 0 ? 40 : 20) + itemRand.nextInt(10);
+                    d.damage = 2F + impending * 2F;
+                    d.sated = com.pride.alexscaves.enchant.ACEnchants.level(s, "sated_blade");
+                    attacker.world.spawnEntity(d);
+                }
             }
             return true;
         }
@@ -246,23 +276,56 @@ public final class ForlornItemTypes {
         public Dreadbow() {
             setMaxStackSize(1); setMaxDamage(500);
             addPropertyOverride(new ResourceLocation("pulling"), (s, w, e) -> e != null && e.isHandActive() && e.getActiveItemStack() == s ? 1F : 0F);
-            addPropertyOverride(new ResourceLocation("pull"), (s, w, e) -> e == null || e.getActiveItemStack() != s ? 0F : (s.getMaxItemUseDuration() - e.getItemInUseCount()) / 40F);
+            addPropertyOverride(new ResourceLocation("pull"), (s, w, e) -> e == null || e.getActiveItemStack() != s ? 0F : (s.getMaxItemUseDuration() - e.getItemInUseCount()) / (float) maxLoad(s));
         }
         @Override public EnumAction getItemUseAction(ItemStack s) { return EnumAction.BOW; }
         @Override public int getMaxItemUseDuration(ItemStack s) { return 72000; }
         @Override public EnumRarity getRarity(ItemStack s) { return EnumRarity.EPIC; }
         @Override public ActionResult<ItemStack> onItemRightClick(World w, EntityPlayer p, EnumHand hand) { p.setActiveHand(hand); return new ActionResult<>(EnumActionResult.SUCCESS, p.getHeldItem(hand)); }
-        @Override public void onUsingTick(ItemStack s, EntityLivingBase e, int left) {
-            if (e.world.isRemote) { Vec3d at = e.getPositionVector().addVector((itemRand.nextFloat() - 0.5) * 2.5, 0, (itemRand.nextFloat() - 0.5) * 2.5); ForlornParticles.magicTo(e.world, at.x, at.y, at.z, e.posX, e.posY + e.height * 0.5, e.posZ); }
+        @Override public int getItemEnchantability() { return 1; }
+        /** Dark Nock: loads faster (40 - 8/level ticks); Relentless Darkness: 5. */
+        static int maxLoad(ItemStack s) {
+            return com.pride.alexscaves.enchant.ACEnchants.has(s, "relentless_darkness") ? 5 : 40 - 8 * com.pride.alexscaves.enchant.ACEnchants.level(s, "dark_nock");
         }
+        static boolean respite(ItemStack s, EntityLivingBase e) { return com.pride.alexscaves.enchant.ACEnchants.has(s, "shaded_respite") && !DarknessIncarnate.inLight(e, 11); }
+        @Override public void onUsingTick(ItemStack s, EntityLivingBase e, int left) {
+            if (e.world.isRemote) { Vec3d at = e.getPositionVector().addVector((itemRand.nextFloat() - 0.5) * 2.5, 0, (itemRand.nextFloat() - 0.5) * 2.5); ForlornParticles.magicTo(e.world, at.x, at.y, at.z, e.posX, e.posY + e.height * 0.5, e.posZ); return; }
+            // Relentless Darkness: a constant stream of dark arrows straight ahead while held (no rain)
+            if (!(e instanceof EntityPlayer) || !com.pride.alexscaves.enchant.ACEnchants.has(s, "relentless_darkness") || left % 3 != 0) return;
+            EntityPlayer p = (EntityPlayer) e;
+            boolean respite = respite(s, p);
+            ItemStack ammo = findAmmo(p);
+            if (ammo.isEmpty() && !respite && !p.capabilities.isCreativeMode) return;
+            p.world.playSound(null, p.posX, p.posY, p.posZ, ACSounds.get("dreadbow_release"), SoundCategory.PLAYERS, 1F, 1F);
+            boolean dark = ammo.isEmpty() || ammo.getItem() == Items.ARROW;
+            int n = dark ? 1 + itemRand.nextInt(2) : 1;
+            float rnd = 0.5F;
+            Vec3d look = p.getLookVec();
+            for (int j = 0; j < n; j++) {
+                EntityArrow arrow;
+                if (dark) { ForlornProjectiles.DarkArrow d = new ForlornProjectiles.DarkArrow(p.world, p); d.setShadowDamage(2F); arrow = d; }
+                else { arrow = ((ItemArrow) ammo.getItem()).createArrow(p.world, ammo, p); arrow.pickupStatus = j == 0 ? EntityArrow.PickupStatus.ALLOWED : EntityArrow.PickupStatus.CREATIVE_ONLY; }
+                arrow.setPosition(arrow.posX + itemRand.nextFloat() - 0.5, arrow.posY + itemRand.nextFloat() - 0.5, arrow.posZ + itemRand.nextFloat() - 0.5);
+                arrow.shoot(look.x, look.y, look.z, 4F + 3F * itemRand.nextFloat(), rnd);
+                rnd += 2F;
+                p.world.spawnEntity(arrow);
+            }
+            if (!p.capabilities.isCreativeMode) { if (!respite) s.damageItem(1, p); if (!ammo.isEmpty() && (!respite || ammo.getItem() != Items.ARROW)) ammo.shrink(1); }
+        }
+        static float power(int ticks, ItemStack s) { float f = ticks / (float) maxLoad(s); return Math.min(1F, (f * f + f * 2F) / 3F); }
         static float power(int ticks) { float f = ticks / 40F; return Math.min(1F, (f * f + f * 2F) / 3F); }
         @Override public void onPlayerStoppedUsing(ItemStack s, World w, EntityLivingBase living, int left) {
-            if (!(living instanceof EntityPlayer)) return;
+            if (!(living instanceof EntityPlayer) || com.pride.alexscaves.enchant.ACEnchants.has(s, "relentless_darkness")) return;
             EntityPlayer p = (EntityPlayer) living;
-            float f = power(getMaxItemUseDuration(s) - left);
+            int used = getMaxItemUseDuration(s) - left;
+            float f = power(used, s);
             if (f <= 0.1F) return;
+            boolean precise = com.pride.alexscaves.enchant.ACEnchants.has(s, "precise_volley");   // no spread, 2 damage per dark arrow
+            boolean respite = respite(s, p);                                                      // in the dark: free shots, no wear
+            int tp = com.pride.alexscaves.enchant.ACEnchants.level(s, "twilight_perfection");
+            boolean perfect = tp > 0 && used >= maxLoad(s) && used < maxLoad(s) + 4 + (tp - 1) * 3; // release right as it loads: double damage
             ItemStack ammo = findAmmo(p);
-            if (ammo.isEmpty() && !p.capabilities.isCreativeMode) return;
+            if (ammo.isEmpty() && !respite && !p.capabilities.isCreativeMode) return;
             p.playSound(ACSounds.get("dreadbow_release"), 1F, 1F);
             if (w.isRemote) return;
             Vec3d hit = lookHit(p, 128 * f);
@@ -272,18 +335,18 @@ public final class ForlornItemTypes {
             int n = (int) Math.ceil((dark ? 30 : 8) * f);
             for (int j = 0; j < n; j++) {
                 EntityArrow arrow;
-                if (dark) { ForlornProjectiles.DarkArrow d = new ForlornProjectiles.DarkArrow(w, p); d.setShadowDamage(3F); arrow = d; }
-                else { arrow = ((ItemArrow) ammo.getItem()).createArrow(w, ammo, p); arrow.pickupStatus = j == 0 ? EntityArrow.PickupStatus.ALLOWED : EntityArrow.PickupStatus.CREATIVE_ONLY; }
+                if (dark) { ForlornProjectiles.DarkArrow d = new ForlornProjectiles.DarkArrow(w, p); d.setShadowDamage((precise ? 2F : 3F) * (perfect ? 2F : 1F)); arrow = d; }
+                else { arrow = ((ItemArrow) ammo.getItem()).createArrow(w, ammo, p); arrow.pickupStatus = j == 0 ? EntityArrow.PickupStatus.ALLOWED : EntityArrow.PickupStatus.CREATIVE_ONLY; if (perfect) arrow.setDamage(arrow.getDamage() * 2); }
                 Vec3d from = new Vec3d(sky).addVector(0.5 + itemRand.nextFloat() * 16 - 8, itemRand.nextFloat() * 4 - 2, 0.5 + itemRand.nextFloat() * 16 - 8);
                 if (!w.isAirBlock(new BlockPos(from))) from = new Vec3d(sky).addVector(0.5, 0.5, 0.5);
                 arrow.setPosition(from.x, from.y, from.z);
                 Vec3d d = hit.subtract(from);
-                float rnd = itemRand.nextFloat() < 0.25F ? itemRand.nextFloat() : (dark ? 20F : 5F) + itemRand.nextFloat() * 10F;
+                float rnd = precise ? 0F : itemRand.nextFloat() < 0.25F ? itemRand.nextFloat() : (dark ? 20F : 5F) + itemRand.nextFloat() * 10F;
                 arrow.shoot(d.x, d.y, d.z, 0.5F + 1.5F * itemRand.nextFloat(), rnd);
                 w.spawnEntity(arrow);
             }
             if (dark) w.playSound(null, hit.x, hit.y, hit.z, ACSounds.get("dreadbow_rain"), SoundCategory.PLAYERS, 12F, 1F);
-            if (!p.capabilities.isCreativeMode) { s.damageItem(1, p); ammo.shrink(1); }
+            if (!p.capabilities.isCreativeMode) { if (!respite) s.damageItem(1, p); if (!ammo.isEmpty() && (!respite || ammo.getItem() != Items.ARROW)) ammo.shrink(1); }
         }
         private static ItemStack findAmmo(EntityPlayer p) {
             for (int i = 0; i < p.inventory.getSizeInventory(); i++) { ItemStack s = p.inventory.getStackInSlot(i); if (s.getItem() instanceof ItemArrow) return s; }

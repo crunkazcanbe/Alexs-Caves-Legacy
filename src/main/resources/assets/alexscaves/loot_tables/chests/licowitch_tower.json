@@ -196,6 +196,21 @@
      "name": "minecraft:book",
      "weight": 2,
      "entryName": "minecraft:book15"
+    },
+    {
+     "type": "item",
+     "name": "alexscaves:disc_fragment_tasty",
+     "weight": 10,
+     "entryName": "disc_fragment_tasty",
+     "functions": [
+      {
+       "function": "set_count",
+       "count": {
+        "min": 1,
+        "max": 2
+       }
+      }
+     ]
     }
    ]
   }

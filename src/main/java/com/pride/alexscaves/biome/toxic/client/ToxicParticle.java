@@ -47,6 +47,7 @@ public class ToxicParticle extends Particle {
         }
     }
 
+    private static final ResourceLocation NUKE_PUFF = new ResourceLocation(AlexsCaves.MODID, "textures/particle/nuke_puff.png");
     private float heat; private int puffIndex;
     /** Live CLOUD_PUFF count (client thread only). */
     public static int livePuffs;
@@ -101,8 +102,8 @@ public class ToxicParticle extends Particle {
             case ToxicParticleKinds.CLOUD_PUFF: // billowing mushroom-cloud puff: a = rise speed, b = size (blocks), c = heat 0..1
                 motionX = (rand.nextFloat() - 0.5F) * 0.03; motionY = a; motionZ = (rand.nextFloat() - 0.5F) * 0.03;
                 particleMaxAge = 70 + rand.nextInt(50); particleScale = (float) b * 10F; heat = (float) c;
-                particleAlpha = 0F; puffIndex = 6 + rand.nextInt(2); livePuffs++;
-                setParticleTextureIndex(puffIndex);
+                particleScale *= 1.35F; // soft round puff texture covers less of its quad than the vanilla smoke frame
+                particleAlpha = 0F; puffIndex = rand.nextInt(4); particleAngle = rand.nextFloat() * 6.28F; livePuffs++;
                 break;
             case ToxicParticleKinds.CLOUD_EXPLOSION:
                 skin = (int) a;
@@ -137,7 +138,7 @@ public class ToxicParticle extends Particle {
     public int getFXLayer() {
         switch (kind) {
             case ToxicParticleKinds.ACID_SMOKE: case ToxicParticleKinds.WHITE_SMOKE: case ToxicParticleKinds.BLACK_SMOKE:
-            case ToxicParticleKinds.GAMMAROACH: case ToxicParticleKinds.HAZMAT_BREATHE: case ToxicParticleKinds.FALLOUT: case ToxicParticleKinds.CLOUD_SMOKE: case ToxicParticleKinds.CLOUD_PUFF:
+            case ToxicParticleKinds.GAMMAROACH: case ToxicParticleKinds.HAZMAT_BREATHE: case ToxicParticleKinds.FALLOUT: case ToxicParticleKinds.CLOUD_SMOKE:
                 return 0;
             case ToxicParticleKinds.ACID_DROP: case ToxicParticleKinds.ACID_BUBBLE: case ToxicParticleKinds.RADGILL_SPLASH:
                 return 1;
@@ -234,6 +235,9 @@ public class ToxicParticle extends Particle {
             mc.getTextureManager().bindTexture(EXPLOSION);
             int frame = Math.min(15, (int) ((particleAge + pt) * 15F / particleMaxAge));
             u0 = (frame % 4) / 4F; u1 = u0 + 0.24975F; v0 = (frame / 4) / 4F; v1 = v0 + 0.24975F;
+        } else if (kind == ToxicParticleKinds.CLOUD_PUFF) { // own soft puff sheet (2x2), no depth writes: no square cut-outs
+            mc.getTextureManager().bindTexture(NUKE_PUFF);
+            u0 = (puffIndex % 2) * 0.5F; u1 = u0 + 0.5F; v0 = (puffIndex / 2) * 0.5F; v1 = v0 + 0.5F;
         } else if (kind == ToxicParticleKinds.PROTON) {
             mc.getTextureManager().bindTexture(PROTON_CORE);
             u0 = 0; u1 = 1; v0 = 0; v1 = 1;
@@ -254,7 +258,8 @@ public class ToxicParticle extends Particle {
         OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, 240F, 240F);
         GlStateManager.color(1F, 1F, 1F, 1F);
         buf.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_TEX_COLOR);
-        float rot = kind == ToxicParticleKinds.TREMORZILLA_LIGHTNING ? particleAngle : 0;
+        float rot = kind == ToxicParticleKinds.TREMORZILLA_LIGHTNING || kind == ToxicParticleKinds.CLOUD_PUFF ? particleAngle : 0;
+        if (kind == ToxicParticleKinds.CLOUD_PUFF) GlStateManager.alphaFunc(GL11.GL_GREATER, 0.004F);
         float cos = (float) Math.cos(rot), sin = (float) Math.sin(rot);
         float[][] corner = {{-1, -1}, {-1, 1}, {1, 1}, {1, -1}};
         float[][] uv = {{u1, v1}, {u1, v0}, {u0, v0}, {u0, v1}};
@@ -267,5 +272,6 @@ public class ToxicParticle extends Particle {
         net.minecraft.client.renderer.GlStateManager.resetColor(); // vertex colours leave glColor undefined
         GlStateManager.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
         GlStateManager.depthMask(true);
+        if (kind == ToxicParticleKinds.CLOUD_PUFF) GlStateManager.alphaFunc(GL11.GL_GREATER, 0.1F);
     }
 }

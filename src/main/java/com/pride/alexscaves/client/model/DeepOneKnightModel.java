@@ -12,7 +12,7 @@ import net.minecraft.util.math.Vec3d;
 
 
 
-public class DeepOneKnightModel extends AdvancedEntityModel<DeepOneKnightEntity> {
+public class DeepOneKnightModel extends AdvancedEntityModel<DeepOneKnightEntity> implements HandModel {
     private final AdvancedModelBox body;
     private final AdvancedModelBox cube_r1;
     private final AdvancedModelBox cube_r2;
@@ -381,4 +381,11 @@ public class DeepOneKnightModel extends AdvancedEntityModel<DeepOneKnightEntity>
     }
 
 
+
+    @Override
+    public void translateToHand(boolean right, float scale) {
+        body.translateAndRotate(scale);
+        (right ? rarm : larm).translateAndRotate(scale);
+        GlStateManager.translate(right ? -0.1F : 0.1F, 0.7F, -0.2F);
+    }
 }

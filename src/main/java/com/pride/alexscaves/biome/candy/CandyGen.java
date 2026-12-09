@@ -20,14 +20,15 @@ import java.util.Random;
  * Candy Cavity terrain (ACSurfaceRules.createCandyCavityRules + CakeCaveStructurePiece): cake rock with chocolate
  * bands, one huge domed "cake cave" per 6-chunk cell whose floor is stepped plateaus of frosted chocolate, purple
  * soda rivers with chocolate banks and rock-candy roads. The original spans y -48..+40; here the same noise is
- * evaluated in original coordinates and squeezed into y 8..56 ({@link #toOrigY}).
+ * evaluated in original coordinates and squeezed into y 5..54 ({@link #toOrigY}); 0.66 keeps two thirds of the original's
+ * height so the domes stay tall pink vistas (was 0.55 = flat, cramped caves).
  */
 public final class CandyGen {
     private CandyGen() {}
 
     /** Vertical squeeze: 1.12 y = BASE + (origY + 48) * SCALE. */
-    static final int BASE = 8;
-    static final float SCALE = 0.55F;
+    static final int BASE = 5;
+    static final float SCALE = 0.66F;
     private static final int SPACING = 96, RADIUS = 100, HEIGHT = 105;
     private static final float RIVER_WIDTH_SQ = 1000, RIVER_BANK_WIDTH_SQ = 3000, SCALE_RIVER = 1000;
     private static final ThreadLocal<VoronoiGenerator> ROADS = ThreadLocal.withInitial(() -> { VoronoiGenerator v = new VoronoiGenerator(0); v.setOffsetAmount(1.0); v.setDistanceType(VoronoiGenerator.DistanceType.euclidean); return v; });

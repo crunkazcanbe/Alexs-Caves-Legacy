@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:uranium_rod",
+  "count": 1
+ },
+ "pattern": [
+  "UIU",
+  "UBU",
+  "UIU"
+ ],
+ "key": {
+  "U": [
+   {
+    "item": "alexscaves:uranium"
+   }
+  ],
+  "B": {
+   "item": "minecraft:blaze_rod"
+  },
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "ingotIron"
+  }
+ }
+}

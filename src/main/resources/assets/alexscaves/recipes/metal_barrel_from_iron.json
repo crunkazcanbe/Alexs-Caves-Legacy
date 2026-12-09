@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:metal_barrel",
+  "count": 1
+ },
+ "pattern": [
+  "III",
+  "IBI",
+  "III"
+ ],
+ "key": {
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "ingotIron"
+  },
+  "B": [
+   {
+    "item": "minecraft:chest"
+   }
+  ]
+ }
+}

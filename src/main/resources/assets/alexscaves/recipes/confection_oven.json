@@ -1,0 +1,29 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:confection_oven",
+  "count": 1
+ },
+ "pattern": [
+  "GEG",
+  "CSC",
+  "GRG"
+ ],
+ "key": {
+  "G": {
+   "item": "alexscaves:gingerbread_crumbs"
+  },
+  "E": {
+   "item": "alexscaves:radiant_essence"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "S": {
+   "item": "minecraft:furnace"
+  },
+  "C": {
+   "item": "alexscaves:candy_cane"
+  }
+ }
+}

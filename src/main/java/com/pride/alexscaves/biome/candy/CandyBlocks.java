@@ -249,7 +249,7 @@ public final class CandyBlocks {
             boolean attached = !canFallThrough(w.getBlockState(p.up()));
             if (canFallThrough(w.getBlockState(p.down())) && !attached && p.getY() > 0) {
                 w.setBlockToAir(p);
-                EntityFallingBlock e = new EntityFallingBlock(w, p.getX() + 0.5, p.getY(), p.getZ() + 0.5, s);
+                EntityFallingBlock e = new com.pride.alexscaves.misc.ACFallingBlock.Frostmint(w, p.getX() + 0.5, p.getY(), p.getZ() + 0.5, s);
                 w.spawnEntity(e);
             }
         }
@@ -262,7 +262,7 @@ public final class CandyBlocks {
             while (w.getBlockState(p).getBlock() == this && p.getY() > 0) {
                 IBlockState s = w.getBlockState(p);
                 w.setBlockToAir(p);
-                w.spawnEntity(new EntityFallingBlock(w, p.getX() + 0.5, p.getY(), p.getZ() + 0.5, s));
+                w.spawnEntity(new com.pride.alexscaves.misc.ACFallingBlock.Frostmint(w, p.getX() + 0.5, p.getY(), p.getZ() + 0.5, s));
                 p = p.up();
             }
         }

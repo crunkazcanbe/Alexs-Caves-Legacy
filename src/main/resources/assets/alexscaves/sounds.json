@@ -4006,5 +4006,543 @@
    "alexscaves:mob/watcher/watcher_spawn_2"
   ],
   "subtitle": "alexscaves.sound.subtitle.watcher_spawn"
+ },
+ "copper_valve_creak_on": {
+  "sounds": [
+   "alexscaves:block/copper_valve/copper_valve_creak_on"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.copper_valve_creak_on"
+ },
+ "copper_valve_creak_off": {
+  "sounds": [
+   "alexscaves:block/copper_valve/copper_valve_creak_off"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.copper_valve_creak_off"
+ },
+ "extinction_spear_throw": {
+  "sounds": [
+   "alexscaves:item/extinction_spear/extinction_spear_throw"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.extinction_spear_throw"
+ },
+ "extinction_spear_hit": {
+  "sounds": [
+   "alexscaves:item/extinction_spear/extinction_spear_hit"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.extinction_spear_hit"
+ },
+ "extinction_spear_summon": {
+  "sounds": [
+   "alexscaves:item/extinction_spear/extinction_spear_summon"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.extinction_spear_summon"
+ },
+ "fusion_music_disc": {
+  "sounds": [
+   {
+    "name": "alexscaves:music/fusion",
+    "stream": true
+   }
+  ]
+ },
+ "tasty_music_disc": {
+  "sounds": [
+   {
+    "name": "alexscaves:music/tasty",
+    "stream": true
+   }
+  ]
+ },
+ "abyssal_chasm_mood": {
+  "sounds": [
+   "alexscaves:ambient/abyssal_chasm/mood/mood_0",
+   "alexscaves:ambient/abyssal_chasm/mood/mood_1",
+   "alexscaves:ambient/abyssal_chasm/mood/mood_2",
+   "alexscaves:ambient/abyssal_chasm/mood/mood_3"
+  ]
+ },
+ "spelunkery_table_tablet_insert": {
+  "sounds": [
+   "alexscaves:block/spelunkery_table/spelunkery_table_tablet_insert"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.spelunkery_table_tablet_insert"
+ },
+ "spelunkery_table_tablet_remove": {
+  "sounds": [
+   "alexscaves:block/spelunkery_table/spelunkery_table_tablet_remove"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.spelunkery_table_tablet_remove"
+ },
+ "spelunkery_table_paper_insert": {
+  "sounds": [
+   "alexscaves:block/spelunkery_table/spelunkery_table_paper_insert"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.spelunkery_table_paper_insert"
+ },
+ "spelunkery_table_paper_remove": {
+  "sounds": [
+   "alexscaves:block/spelunkery_table/spelunkery_table_paper_remove"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.spelunkery_table_paper_remove"
+ },
+ "spelunkery_table_codex_remove": {
+  "sounds": [
+   "alexscaves:block/spelunkery_table/spelunkery_table_codex_remove"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.spelunkery_table_codex_remove"
+ },
+ "metal_barrel_lid": {
+  "sounds": [
+   "alexscaves:block/scrap_metal/metal_barrel_lid"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.metal_barrel_lid"
+ },
+ "metal_scaffolding_climb": {
+  "sounds": [
+   "alexscaves:block/metal_scaffolding/metal_scaffolding_climb_0",
+   "alexscaves:block/metal_scaffolding/metal_scaffolding_climb_1",
+   "alexscaves:block/metal_scaffolding/metal_scaffolding_climb_2",
+   "alexscaves:block/metal_scaffolding/metal_scaffolding_climb_3",
+   "alexscaves:block/metal_scaffolding/metal_scaffolding_climb_4"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.metal_scaffolding_climb"
+ },
+ "azure_neodymium_push_loop": {
+  "sounds": [
+   {
+    "name": "alexscaves:block/neodymium/azure_neodymium_push_loop",
+    "attenuation_distance": 10,
+    "stream": true
+   }
+  ],
+  "subtitle": "alexscaves.sound.subtitle.azure_neodymium_push_loop"
+ },
+ "scarlet_neodymium_pull_loop": {
+  "sounds": [
+   {
+    "name": "alexscaves:block/neodymium/scarlet_neodymium_pull_loop",
+    "attenuation_distance": 10,
+    "stream": true
+   }
+  ],
+  "subtitle": "alexscaves.sound.subtitle.scarlet_neodymium_pull_loop"
+ },
+ "hologram_stop": {
+  "sounds": [
+   "alexscaves:block/hologram/hologram_stop"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.hologram_stop"
+ },
+ "hologram_loop": {
+  "sounds": [
+   {
+    "name": "alexscaves:block/hologram/hologram_loop",
+    "attenuation_distance": 10
+   }
+  ],
+  "subtitle": "alexscaves.sound.subtitle.hologram_loop"
+ },
+ "quarry_crush": {
+  "sounds": [
+   "alexscaves:block/quarry/quarry_crush_0",
+   "alexscaves:block/quarry/quarry_crush_1",
+   "alexscaves:block/quarry/quarry_crush_2",
+   "alexscaves:block/quarry/quarry_crush_3",
+   "alexscaves:block/quarry/quarry_crush_4"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.quarry_crush"
+ },
+ "primal_magma_fissure_close": {
+  "sounds": [
+   "alexscaves:block/primal_magma/primal_magma_fissure_close_0",
+   "alexscaves:block/primal_magma/primal_magma_fissure_close_1",
+   "alexscaves:block/primal_magma/primal_magma_fissure_close_2"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.primal_magma_fissure_close"
+ },
+ "acid_corrosion": {
+  "sounds": [
+   "alexscaves:block/acid/acid_corrosion_0",
+   "alexscaves:block/acid/acid_corrosion_1",
+   "alexscaves:block/acid/acid_corrosion_2"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.acid_corrosion"
+ },
+ "acid_submerge": {
+  "sounds": [
+   "alexscaves:block/acid/acid_submerge"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.acid_submerge"
+ },
+ "acid_unsubmerge": {
+  "sounds": [
+   "alexscaves:block/acid/acid_unsubmerge"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.acid_unsubmerge"
+ },
+ "geothermal_vent_bubble_underwater": {
+  "sounds": [
+   "alexscaves:block/geothermal_vent/geothermal_vent_bubble_underwater_0",
+   "alexscaves:block/geothermal_vent/geothermal_vent_bubble_underwater_1",
+   "alexscaves:block/geothermal_vent/geothermal_vent_bubble_underwater_2",
+   "alexscaves:block/geothermal_vent/geothermal_vent_bubble_underwater_3"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.geothermal_vent_bubble_underwater"
+ },
+ "drain_start": {
+  "sounds": [
+   "alexscaves:block/drain/drain_start"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.drain_start"
+ },
+ "drain_stop": {
+  "sounds": [
+   "alexscaves:block/drain/drain_stop"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.drain_stop"
+ },
+ "purple_soda_submerge": {
+  "sounds": [
+   "alexscaves:block/purple_soda/purple_soda_submerge"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.purple_soda_submerge"
+ },
+ "purple_soda_unsubmerge": {
+  "sounds": [
+   "alexscaves:block/purple_soda/purple_soda_unsubmerge"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.purple_soda_unsubmerge"
+ },
+ "conversion_crucible_add": {
+  "sounds": [
+   "alexscaves:block/conversion_crucible/conversion_crucible_add"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.conversion_crucible_add"
+ },
+ "conversion_crucible_activate": {
+  "sounds": [
+   "alexscaves:block/conversion_crucible/conversion_crucible_activate"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.conversion_crucible_activate"
+ },
+ "conversion_crucible_convert": {
+  "sounds": [
+   "alexscaves:block/conversion_crucible/conversion_crucible_convert"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.conversion_crucible_convert"
+ },
+ "grottoceratops_attack": {
+  "sounds": [
+   "alexscaves:mob/grottoceratops/grottoceratops_attack_0",
+   "alexscaves:mob/grottoceratops/grottoceratops_attack_1",
+   "alexscaves:mob/grottoceratops/grottoceratops_attack_2"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.grottoceratops_attack"
+ },
+ "tremorzilla_beam_loop": {
+  "sounds": [
+   {
+    "name": "alexscaves:mob/tremorzilla/tremorzilla_beam_loop",
+    "attenuation_distance": 64
+   }
+  ],
+  "subtitle": "alexscaves.sound.subtitle.tremorzilla_beam_loop"
+ },
+ "lanternfish_flop": {
+  "sounds": [
+   "alexscaves:mob/lanternfish/lanternfish_flop_0",
+   "alexscaves:mob/lanternfish/lanternfish_flop_1",
+   "alexscaves:mob/lanternfish/lanternfish_flop_2",
+   "alexscaves:mob/lanternfish/lanternfish_flop_3"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.lanternfish_flop"
+ },
+ "tripodfish_flop": {
+  "sounds": [
+   "alexscaves:mob/tripodfish/tripodfish_flop_0",
+   "alexscaves:mob/tripodfish/tripodfish_flop_1",
+   "alexscaves:mob/tripodfish/tripodfish_flop_2",
+   "alexscaves:mob/tripodfish/tripodfish_flop_3"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.tripodfish_flop"
+ },
+ "deep_one_idle": {
+  "sounds": [
+   "alexscaves:mob/deep_one/deep_one_idle_0",
+   "alexscaves:mob/deep_one/deep_one_idle_1",
+   "alexscaves:mob/deep_one/deep_one_idle_2",
+   "alexscaves:mob/deep_one/deep_one_idle_3"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.deep_one_idle"
+ },
+ "deep_one_hurt": {
+  "sounds": [
+   "alexscaves:mob/deep_one/deep_one_hurt_0",
+   "alexscaves:mob/deep_one/deep_one_hurt_1",
+   "alexscaves:mob/deep_one/deep_one_hurt_2",
+   "alexscaves:mob/deep_one/deep_one_hurt_3"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.deep_one_hurt"
+ },
+ "deep_one_death": {
+  "sounds": [
+   "alexscaves:mob/deep_one/deep_one_death_0",
+   "alexscaves:mob/deep_one/deep_one_death_1",
+   "alexscaves:mob/deep_one/deep_one_death_2",
+   "alexscaves:mob/deep_one/deep_one_death_3"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.deep_one_death"
+ },
+ "deep_one_admire": {
+  "sounds": [
+   "alexscaves:mob/deep_one/deep_one_admire_0",
+   "alexscaves:mob/deep_one/deep_one_admire_1",
+   "alexscaves:mob/deep_one/deep_one_admire_2",
+   "alexscaves:mob/deep_one/deep_one_admire_3"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.deep_one_admire"
+ },
+ "deep_one_hostile": {
+  "sounds": [
+   "alexscaves:mob/deep_one/deep_one_hostile_0",
+   "alexscaves:mob/deep_one/deep_one_hostile_1",
+   "alexscaves:mob/deep_one/deep_one_hostile_2",
+   "alexscaves:mob/deep_one/deep_one_hostile_3"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.deep_one_hostile"
+ },
+ "deep_one_attack": {
+  "sounds": [
+   "alexscaves:mob/deep_one/deep_one_attack_0",
+   "alexscaves:mob/deep_one/deep_one_attack_1",
+   "alexscaves:mob/deep_one/deep_one_attack_2",
+   "alexscaves:mob/deep_one/deep_one_attack_3"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.deep_one_attack"
+ },
+ "deep_one_knight_idle": {
+  "sounds": [
+   "alexscaves:mob/deep_one_knight/deep_one_knight_idle_0",
+   "alexscaves:mob/deep_one_knight/deep_one_knight_idle_1",
+   "alexscaves:mob/deep_one_knight/deep_one_knight_idle_2",
+   "alexscaves:mob/deep_one_knight/deep_one_knight_idle_3"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.deep_one_knight_idle"
+ },
+ "deep_one_knight_hurt": {
+  "sounds": [
+   "alexscaves:mob/deep_one_knight/deep_one_knight_hurt_0",
+   "alexscaves:mob/deep_one_knight/deep_one_knight_hurt_1",
+   "alexscaves:mob/deep_one_knight/deep_one_knight_hurt_2",
+   "alexscaves:mob/deep_one_knight/deep_one_knight_hurt_3"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.deep_one_knight_hurt"
+ },
+ "deep_one_knight_death": {
+  "sounds": [
+   "alexscaves:mob/deep_one_knight/deep_one_knight_death_0",
+   "alexscaves:mob/deep_one_knight/deep_one_knight_death_1",
+   "alexscaves:mob/deep_one_knight/deep_one_knight_death_2",
+   "alexscaves:mob/deep_one_knight/deep_one_knight_death_3"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.deep_one_knight_death"
+ },
+ "deep_one_knight_admire": {
+  "sounds": [
+   "alexscaves:mob/deep_one_knight/deep_one_knight_admire_0",
+   "alexscaves:mob/deep_one_knight/deep_one_knight_admire_1",
+   "alexscaves:mob/deep_one_knight/deep_one_knight_admire_2",
+   "alexscaves:mob/deep_one_knight/deep_one_knight_admire_3"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.deep_one_knight_admire"
+ },
+ "deep_one_knight_hostile": {
+  "sounds": [
+   "alexscaves:mob/deep_one_knight/deep_one_knight_hostile_0",
+   "alexscaves:mob/deep_one_knight/deep_one_knight_hostile_1",
+   "alexscaves:mob/deep_one_knight/deep_one_knight_hostile_2",
+   "alexscaves:mob/deep_one_knight/deep_one_knight_hostile_3"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.deep_one_knight_hostile"
+ },
+ "deep_one_knight_attack": {
+  "sounds": [
+   "alexscaves:mob/deep_one_knight/deep_one_knight_attack_0",
+   "alexscaves:mob/deep_one_knight/deep_one_knight_attack_1",
+   "alexscaves:mob/deep_one_knight/deep_one_knight_attack_2",
+   "alexscaves:mob/deep_one_knight/deep_one_knight_attack_3"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.deep_one_knight_attack"
+ },
+ "deep_one_mage_idle": {
+  "sounds": [
+   "alexscaves:mob/deep_one_mage/deep_one_mage_idle_0",
+   "alexscaves:mob/deep_one_mage/deep_one_mage_idle_1",
+   "alexscaves:mob/deep_one_mage/deep_one_mage_idle_2"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.deep_one_mage_idle"
+ },
+ "deep_one_mage_hurt": {
+  "sounds": [
+   "alexscaves:mob/deep_one_mage/deep_one_mage_hurt_0",
+   "alexscaves:mob/deep_one_mage/deep_one_mage_hurt_1",
+   "alexscaves:mob/deep_one_mage/deep_one_mage_hurt_2"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.deep_one_mage_hurt"
+ },
+ "deep_one_mage_death": {
+  "sounds": [
+   "alexscaves:mob/deep_one_mage/deep_one_mage_death_0",
+   "alexscaves:mob/deep_one_mage/deep_one_mage_death_1",
+   "alexscaves:mob/deep_one_mage/deep_one_mage_death_2"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.deep_one_mage_death"
+ },
+ "deep_one_mage_admire": {
+  "sounds": [
+   "alexscaves:mob/deep_one_mage/deep_one_mage_admire_0",
+   "alexscaves:mob/deep_one_mage/deep_one_mage_admire_1",
+   "alexscaves:mob/deep_one_mage/deep_one_mage_admire_2"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.deep_one_mage_admire"
+ },
+ "deep_one_mage_hostile": {
+  "sounds": [
+   "alexscaves:mob/deep_one_mage/deep_one_mage_hostile_0",
+   "alexscaves:mob/deep_one_mage/deep_one_mage_hostile_1",
+   "alexscaves:mob/deep_one_mage/deep_one_mage_hostile_2"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.deep_one_mage_hostile"
+ },
+ "deep_one_mage_attack": {
+  "sounds": [
+   "alexscaves:mob/deep_one_mage/deep_one_mage_attack_0",
+   "alexscaves:mob/deep_one_mage/deep_one_mage_attack_1",
+   "alexscaves:mob/deep_one_mage/deep_one_mage_attack_2"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.deep_one_mage_attack"
+ },
+ "candicorn_charge_loop": {
+  "sounds": [
+   {
+    "name": "alexscaves:mob/candicorn/candicorn_charge_loop",
+    "attenuation_distance": 32,
+    "stream": true
+   }
+  ],
+  "subtitle": "alexscaves.sound.subtitle.candicorn_charge_loop"
+ },
+ "caramel_cube_attack": {
+  "sounds": [
+   "alexscaves:mob/caramel_cube/caramel_cube_attack_0",
+   "alexscaves:mob/caramel_cube/caramel_cube_attack_1"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.caramel_cube_attack"
+ },
+ "licowitch_celebrate": {
+  "sounds": [
+   "alexscaves:mob/licowitch/licowitch_celebrate_0",
+   "alexscaves:mob/licowitch/licowitch_celebrate_1"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.licowitch_celebrate"
+ },
+ "gingerbread_man_attack": {
+  "sounds": [
+   "alexscaves:mob/gingerbread_man/gingerbread_man_attack_0",
+   "alexscaves:mob/gingerbread_man/gingerbread_man_attack_1",
+   "alexscaves:mob/gingerbread_man/gingerbread_man_attack_2",
+   "alexscaves:mob/gingerbread_man/gingerbread_man_attack_3",
+   "alexscaves:mob/gingerbread_man/gingerbread_man_attack_4"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.gingerbread_man_attack"
+ },
+ "limestone_spear_throw": {
+  "sounds": [
+   "alexscaves:item/limestone_spear/limestone_spear_throw"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.limestone_spear_throw"
+ },
+ "magic_conch_cast": {
+  "sounds": [
+   "alexscaves:item/magic_conch/magic_conch_cast"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.magic_conch"
+ },
+ "magic_conch_summon": {
+  "sounds": [
+   "alexscaves:item/magic_conch/magic_conch_summon"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.magic_conch_summon"
+ },
+ "sea_staff_woosh": {
+  "sounds": [
+   "alexscaves:item/sea_staff/sea_staff_woosh_0",
+   "alexscaves:item/sea_staff/sea_staff_woosh_1",
+   "alexscaves:item/sea_staff/sea_staff_woosh_2",
+   "alexscaves:item/sea_staff/sea_staff_woosh_3",
+   "alexscaves:item/sea_staff/sea_staff_woosh_4"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.sea_staff"
+ },
+ "sea_staff_bubble": {
+  "sounds": [
+   "alexscaves:item/sea_staff/sea_staff_bubble_0",
+   "alexscaves:item/sea_staff/sea_staff_bubble_1",
+   "alexscaves:item/sea_staff/sea_staff_bubble_2"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.sea_staff_bubble"
+ },
+ "submarine_move_loop": {
+  "sounds": [
+   {
+    "name": "alexscaves:misc/submarine/submarine_move_loop",
+    "stream": true
+   }
+  ],
+  "subtitle": "alexscaves.sound.subtitle.submarine_move_loop"
+ },
+ "sugar_rush_enter": {
+  "sounds": [
+   "alexscaves:misc/sugar_rush/sugar_rush_enter"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.sugar_rush_enter"
+ },
+ "sugar_rush_exit": {
+  "sounds": [
+   "alexscaves:misc/sugar_rush/sugar_rush_exit"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.sugar_rush_exit"
+ },
+ "sugar_rush_loop": {
+  "sounds": [
+   {
+    "name": "alexscaves:misc/sugar_rush/sugar_rush_loop",
+    "attenuation_distance": 10,
+    "stream": true
+   }
+  ],
+  "subtitle": "alexscaves.sound.subtitle.sugar_rush_loop"
+ },
+ "disappointment": {
+  "sounds": [
+   "alexscaves:misc/disappointment"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.disappointment"
+ },
+ "abyssal_chasm_ambience_mood": {
+  "sounds": [
+   "alexscaves:ambient/abyssal_chasm/mood/mood_0",
+   "alexscaves:ambient/abyssal_chasm/mood/mood_1",
+   "alexscaves:ambient/abyssal_chasm/mood/mood_2",
+   "alexscaves:ambient/abyssal_chasm/mood/mood_3"
+  ]
+ },
+ "luxtructosaurus_breath": {
+  "sounds": [
+   "alexscaves:mob/luxtructosaurus/luxtructosaurus_breath_0",
+   "alexscaves:mob/luxtructosaurus/luxtructosaurus_breath_1",
+   "alexscaves:mob/luxtructosaurus/luxtructosaurus_breath_2"
+  ],
+  "subtitle": "alexscaves.sound.subtitle.luxtructosaurus_breathe"
  }
 }

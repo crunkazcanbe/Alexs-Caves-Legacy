@@ -1,0 +1,21 @@
+{
+ "type": "forge:ore_shaped",
+ "pattern": [
+  "CSC",
+  " C ",
+  " C "
+ ],
+ "key": {
+  "C": {
+   "type": "forge:ore_dict",
+   "ore": "ingotCopper"
+  },
+  "S": {
+   "item": "alexscaves:scrap_metal"
+  }
+ },
+ "result": {
+  "item": "alexscaves:copper_valve",
+  "count": 1
+ }
+}

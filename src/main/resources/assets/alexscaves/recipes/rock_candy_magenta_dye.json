@@ -1,0 +1,68 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:rock_candy_magenta",
+  "count": 8
+ },
+ "pattern": [
+  "LLL",
+  "LDL",
+  "LLL"
+ ],
+ "key": {
+  "L": [
+   {
+    "item": "alexscaves:rock_candy_white"
+   },
+   {
+    "item": "alexscaves:rock_candy_orange"
+   },
+   {
+    "item": "alexscaves:rock_candy_magenta"
+   },
+   {
+    "item": "alexscaves:rock_candy_light_blue"
+   },
+   {
+    "item": "alexscaves:rock_candy_yellow"
+   },
+   {
+    "item": "alexscaves:rock_candy_lime"
+   },
+   {
+    "item": "alexscaves:rock_candy_pink"
+   },
+   {
+    "item": "alexscaves:rock_candy_gray"
+   },
+   {
+    "item": "alexscaves:rock_candy_cyan"
+   },
+   {
+    "item": "alexscaves:rock_candy_purple"
+   },
+   {
+    "item": "alexscaves:rock_candy_blue"
+   },
+   {
+    "item": "alexscaves:rock_candy_brown"
+   },
+   {
+    "item": "alexscaves:rock_candy_green"
+   },
+   {
+    "item": "alexscaves:rock_candy_red"
+   },
+   {
+    "item": "alexscaves:rock_candy_black"
+   },
+   {
+    "item": "alexscaves:rock_candy_light_gray"
+   }
+  ],
+  "D": {
+   "type": "forge:ore_dict",
+   "ore": "dyeMagenta"
+  }
+ }
+}

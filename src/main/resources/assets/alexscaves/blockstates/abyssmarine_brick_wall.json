@@ -1,0 +1,103 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "up": "true"
+   },
+   "apply": {
+    "model": "alexscaves:abyssmarine_brick_wall_post"
+   }
+  },
+  {
+   "when": {
+    "north": "true"
+   },
+   "apply": {
+    "model": "alexscaves:abyssmarine_brick_wall_side",
+    "uvlock": true
+   }
+  },
+  {
+   "when": {
+    "east": "true"
+   },
+   "apply": {
+    "model": "alexscaves:abyssmarine_brick_wall_side",
+    "y": 90,
+    "uvlock": true
+   }
+  },
+  {
+   "when": {
+    "south": "true"
+   },
+   "apply": {
+    "model": "alexscaves:abyssmarine_brick_wall_side",
+    "y": 180,
+    "uvlock": true
+   }
+  },
+  {
+   "when": {
+    "west": "true"
+   },
+   "apply": {
+    "model": "alexscaves:abyssmarine_brick_wall_side",
+    "y": 270,
+    "uvlock": true
+   }
+  },
+  {
+   "when": {
+    "up": "true",
+    "active": "true"
+   },
+   "apply": {
+    "model": "alexscaves:abyssmarine_brick_wall_post_glow"
+   }
+  },
+  {
+   "when": {
+    "north": "true",
+    "active": "true"
+   },
+   "apply": {
+    "model": "alexscaves:abyssmarine_brick_wall_side_glow",
+    "uvlock": true
+   }
+  },
+  {
+   "when": {
+    "east": "true",
+    "active": "true"
+   },
+   "apply": {
+    "model": "alexscaves:abyssmarine_brick_wall_side_glow",
+    "y": 90,
+    "uvlock": true
+   }
+  },
+  {
+   "when": {
+    "south": "true",
+    "active": "true"
+   },
+   "apply": {
+    "model": "alexscaves:abyssmarine_brick_wall_side_glow",
+    "y": 180,
+    "uvlock": true
+   }
+  },
+  {
+   "when": {
+    "west": "true",
+    "active": "true"
+   },
+   "apply": {
+    "model": "alexscaves:abyssmarine_brick_wall_side_glow",
+    "y": 270,
+    "uvlock": true
+   }
+  }
+ ]
+}

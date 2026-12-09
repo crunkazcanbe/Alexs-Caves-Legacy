@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:remote_detonator",
+  "count": 1
+ },
+ "pattern": [
+  " F ",
+  "PRP",
+  " P "
+ ],
+ "key": {
+  "F": {
+   "item": "alexscaves:fissile_core"
+  },
+  "R": {
+   "type": "forge:ore_dict",
+   "ore": "blockRedstone"
+  },
+  "P": {
+   "item": "alexscaves:polymer_plate"
+  }
+ }
+}

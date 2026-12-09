@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:shot_gum",
+  "count": 1
+ },
+ "pattern": [
+  "SPP",
+  "III",
+  "IN "
+ ],
+ "key": {
+  "S": {
+   "item": "alexscaves:sugar_glass"
+  },
+  "P": {
+   "item": "alexscaves:gumball_pile"
+  },
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "ingotIron"
+  },
+  "N": {
+   "type": "forge:ore_dict",
+   "ore": "nuggetIron"
+  }
+ }
+}

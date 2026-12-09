@@ -113,4 +113,10 @@ public class FallingTreeEntity extends Entity implements IEntityAdditionalSpawnD
     }
 
     @Override public boolean isInRangeToRenderDist(double d) { return d < 128 * 128; }
+
+    /** The original registry id (falling_tree_block); falling_tree stays registered for old saves. */
+    public static class TreeBlock extends FallingTreeEntity {
+        public TreeBlock(World w) { super(w); }
+        public TreeBlock(World w, BlockPos base, EnumFacing dir, List<BlockPos> blocks) { super(w, base, dir, blocks); }
+    }
 }

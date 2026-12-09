@@ -53,7 +53,10 @@ public final class ACBuildingItems {
     }
 
     public static class Boat extends Item {
-        public Boat() { setMaxStackSize(1); }
+        private final boolean thornwood, chest;
+        public Boat() { this(false); }
+        public Boat(boolean thornwood) { this(thornwood, false); }
+        public Boat(boolean thornwood, boolean chest) { this.thornwood = thornwood; this.chest = chest; setMaxStackSize(1); }
 
         @Override
         public ActionResult<ItemStack> onItemRightClick(World w, EntityPlayer p, EnumHand hand) {
@@ -63,7 +66,10 @@ public final class ACBuildingItems {
             RayTraceResult hit = w.rayTraceBlocks(eye, end, true);
             if (hit == null || hit.typeOfHit != RayTraceResult.Type.BLOCK) return new ActionResult<>(EnumActionResult.PASS, stack);
             boolean water = w.getBlockState(hit.getBlockPos()).getMaterial() == net.minecraft.block.material.Material.WATER;
-            PewenBoatEntity boat = new PewenBoatEntity(w, hit.hitVec.x, water ? hit.hitVec.y - 0.12D : hit.hitVec.y, hit.hitVec.z);
+            double by = water ? hit.hitVec.y - 0.12D : hit.hitVec.y;
+            // original ids: ac_boat / ac_chest_boat (pewen_boat / thornwood_boat entities stay registered for old saves)
+            PewenBoatEntity boat = chest ? new com.pride.alexscaves.misc.MiscBoats.ChestBoat(w, hit.hitVec.x, by, hit.hitVec.z, thornwood)
+                    : new com.pride.alexscaves.misc.MiscBoats.Boat(w, hit.hitVec.x, by, hit.hitVec.z, thornwood);
             boat.rotationYaw = p.rotationYaw;
             if (!w.getCollisionBoxes(boat, boat.getEntityBoundingBox().grow(-0.1D)).isEmpty()) return new ActionResult<>(EnumActionResult.FAIL, stack);
             if (!w.isRemote) w.spawnEntity(boat);

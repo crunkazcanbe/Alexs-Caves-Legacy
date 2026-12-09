@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:metal_barrel",
+  "count": 1
+ },
+ "pattern": [
+  " S ",
+  "SBS",
+  " S "
+ ],
+ "key": {
+  "S": {
+   "item": "alexscaves:scrap_metal"
+  },
+  "B": [
+   {
+    "item": "minecraft:chest"
+   }
+  ]
+ }
+}

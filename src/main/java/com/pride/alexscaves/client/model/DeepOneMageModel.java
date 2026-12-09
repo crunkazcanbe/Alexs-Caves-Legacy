@@ -12,7 +12,7 @@ import net.minecraft.util.math.Vec3d;
 
 
 
-public class DeepOneMageModel extends AdvancedEntityModel<DeepOneMageEntity> {
+public class DeepOneMageModel extends AdvancedEntityModel<DeepOneMageEntity> implements HandModel {
     private final AdvancedModelBox body;
     private final AdvancedModelBox eye;
     private final AdvancedModelBox smTentaclefront;
@@ -344,4 +344,12 @@ public class DeepOneMageModel extends AdvancedEntityModel<DeepOneMageEntity> {
     }
 
 
+
+    @Override
+    public void translateToHand(boolean right, float scale) {
+        body.translateAndRotate(scale);
+        (right ? bigTentaclerightArm : bigTentacleleftArm).translateAndRotate(scale);
+        if (right) GlStateManager.translate(-1.0F, -0.6F, 0.1F); else GlStateManager.translate(0.4F, -0.6F, -0.1F);
+        GlStateManager.rotate(-90, 0, 1, 0);
+    }
 }

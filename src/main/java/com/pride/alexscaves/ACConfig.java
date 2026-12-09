@@ -33,4 +33,6 @@ public class ACConfig {
     public static boolean biomeAmbientLight = true;
     @Config.Comment("Max Alex's Caves mobs spawned near each player inside a cave biome.")
     public static int caveMobCap = 18;
+    @Config.Comment("Whether the Enchantments added by AC appear in loot tables / on enchanted books (upstream enchantments_in_loot).")
+    public static boolean enchantmentsInLoot = false;
 }

@@ -327,8 +327,8 @@ public class LuxtructosaurusEntity extends SauropodBaseEntity {
         boolean flag = false;
         for (int i = 0; i <= depth; i++) {
             IBlockState st = world.getBlockState(pos);
-            if (pos.getY() <= 1 || st.getBlock() == Blocks.BEDROCK || st.getBlockHardness(world, pos) < 0 || st.getBlock() == ACBlocks.PRIMAL_MAGMA) break;
-            world.setBlockState(pos, i == depth ? ACBlocks.PRIMAL_MAGMA.getDefaultState() : Blocks.AIR.getDefaultState());
+            if (pos.getY() <= 1 || st.getBlock() == Blocks.BEDROCK || st.getBlockHardness(world, pos) < 0 || st.getBlock() == ACBlocks.PRIMAL_MAGMA || st.getBlock() == com.pride.alexscaves.misc.ACMisc.FISSURE_PRIMAL_MAGMA) break;
+            world.setBlockState(pos, i == depth ? com.pride.alexscaves.misc.ACMisc.FISSURE_PRIMAL_MAGMA.getDefaultState().withProperty(com.pride.alexscaves.misc.MiscBlocks.Fissure.REGEN_HEIGHT, depth) : Blocks.AIR.getDefaultState());
             flag = true;
             pos.move(net.minecraft.util.EnumFacing.DOWN);
         }

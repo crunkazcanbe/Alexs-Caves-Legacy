@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:rainbounce_boots",
+  "count": 1
+ },
+ "pattern": [
+  "G G",
+  "S S"
+ ],
+ "key": {
+  "G": [
+   {
+    "item": "alexscaves:gelatin_red"
+   },
+   {
+    "item": "alexscaves:gelatin_green"
+   },
+   {
+    "item": "alexscaves:gelatin_yellow"
+   },
+   {
+    "item": "alexscaves:gelatin_blue"
+   },
+   {
+    "item": "alexscaves:gelatin_pink"
+   }
+  ],
+  "S": {
+   "item": "alexscaves:sundrop"
+  }
+ }
+}

@@ -18,6 +18,11 @@ public class ACCommand extends CommandBase {
     @Override
     public void execute(MinecraftServer server, ICommandSender sender, String[] args) throws CommandException {
         if (args.length >= 1 && args[0].equals("fps")) { sender.sendMessage(new TextComponentString(com.pride.alexscaves.AlexsCaves.PROXY.fpsInfo())); return; }
+        if (args.length >= 1 && args[0].equals("dump")) {
+            try { sender.sendMessage(new TextComponentString("Wrote " + ACDump.write(server.getDataDirectory()).getAbsolutePath())); }
+            catch (Exception ex) { throw new CommandException(ex.toString()); }
+            return;
+        }
         if (args.length >= 1 && args[0].equals("biome")) {
             CaveBiome b = CaveBiomeMap.get(sender.getEntityWorld(), sender.getPosition());
             sender.sendMessage(new TextComponentString("Cave biome here: " + (b == null ? "none" : b.id) + " edge=" + String.format("%.2f", CaveBiomeMap.edgeAt(sender.getEntityWorld().getSeed(), sender.getPosition().getX(), sender.getPosition().getZ()))));

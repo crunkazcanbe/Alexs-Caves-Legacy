@@ -1,0 +1,14 @@
+{
+ "parent": "item/generated",
+ "textures": {
+  "layer0": "alexscaves:item/holocoder"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "alexscaves:bound": 1
+   },
+   "model": "alexscaves:item/holocoder_bound"
+  }
+ ]
+}

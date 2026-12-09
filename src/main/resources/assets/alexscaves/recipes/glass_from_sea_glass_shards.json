@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "minecraft:glass",
+  "count": 1
+ },
+ "pattern": [
+  "SS",
+  "SS"
+ ],
+ "key": {
+  "S": {
+   "item": "alexscaves:sea_glass_shards"
+  }
+ }
+}

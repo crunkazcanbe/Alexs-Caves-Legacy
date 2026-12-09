@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:nuclear_siren",
+  "count": 1
+ },
+ "pattern": [
+  "CUC",
+  " I ",
+  " I "
+ ],
+ "key": {
+  "C": {
+   "item": "alexscaves:charred_remnant"
+  },
+  "U": [
+   {
+    "item": "alexscaves:uranium"
+   }
+  ],
+  "I": {
+   "type": "forge:ore_dict",
+   "ore": "ingotIron"
+  }
+ }
+}

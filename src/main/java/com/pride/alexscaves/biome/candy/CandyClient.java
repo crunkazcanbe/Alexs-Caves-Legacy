@@ -246,7 +246,7 @@ public final class CandyClient {
             if (glow) { GlStateManager.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE); GlStateManager.disableLighting(); OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, 240F, 240F); GlStateManager.depthMask(false); }
             else GlStateManager.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
             GlStateManager.color(1F, 1F, 1F, a);
-            float h = size / 2;
+            float h = size / 2 * (e instanceof SugarHexEntity ? ((SugarHexEntity) e).getScale() : 1F);
             BufferBuilder b = Tessellator.getInstance().getBuffer();
             b.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_TEX);
             b.pos(-h, 0, -h).tex(0, 0).endVertex(); b.pos(-h, 0, h).tex(0, 1).endVertex(); b.pos(h, 0, h).tex(1, 1).endVertex(); b.pos(h, 0, -h).tex(1, 0).endVertex();

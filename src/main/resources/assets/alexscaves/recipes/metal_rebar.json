@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:metal_rebar",
+  "count": 6
+ },
+ "pattern": [
+  "S",
+  "S",
+  "S"
+ ],
+ "key": {
+  "S": {
+   "item": "alexscaves:scrap_metal"
+  }
+ }
+}

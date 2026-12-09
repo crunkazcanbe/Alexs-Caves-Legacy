@@ -14,14 +14,23 @@ import net.minecraft.util.ResourceLocation;
 public final class ACBuildingRenderers {
     private ACBuildingRenderers() {}
     private static final ResourceLocation BOAT = new ResourceLocation(AlexsCaves.MODID, "textures/entity/boat/pewen_boat.png");
+    private static final ResourceLocation THORNWOOD_BOAT = new ResourceLocation(AlexsCaves.MODID, "textures/entity/boat/thornwood_boat.png");
     private static final ResourceLocation SIGN = new ResourceLocation(AlexsCaves.MODID, "textures/entity/signs/pewen.png");
+    private static final ResourceLocation THORNWOOD_SIGN = new ResourceLocation(AlexsCaves.MODID, "textures/entity/signs/thornwood.png");
     private static final ResourceLocation VANILLA_SIGN = new ResourceLocation("textures/entity/sign.png");
 
     /** Original PewenBoatModel (tall prow, seats) with paddles; water mask written to depth only like vanilla boats. */
     public static class Boat extends RenderBoat {
-        private final PewenBoatModel model = new PewenBoatModel();
-        public Boat(RenderManager rm) { super(rm); }
-        @Override protected ResourceLocation getEntityTexture(EntityBoat e) { return BOAT; }
+        private final com.pride.alexscaves.citadel.AdvancedEntityModel<net.minecraft.entity.Entity> model;
+        private final com.pride.alexscaves.citadel.AdvancedModelBox waterMask;
+        private final ResourceLocation tex;
+        public Boat(RenderManager rm) { this(rm, false); }
+        public Boat(RenderManager rm, boolean thornwood) {
+            super(rm);
+            if (thornwood) { com.pride.alexscaves.client.model.ThornwoodBoatModel m = new com.pride.alexscaves.client.model.ThornwoodBoatModel(); model = m; waterMask = m.water_mask; tex = THORNWOOD_BOAT; }
+            else { PewenBoatModel m = new PewenBoatModel(); model = m; waterMask = m.water_mask; tex = BOAT; }
+        }
+        @Override protected ResourceLocation getEntityTexture(EntityBoat e) { return tex; }
 
         @Override
         public void doRender(EntityBoat e, double x, double y, double z, float yaw, float pt) {
@@ -33,7 +42,7 @@ public final class ACBuildingRenderers {
             model.renderParts(0.0625F);
             if (!e.isInsideOfMaterial(net.minecraft.block.material.Material.WATER)) {
                 GlStateManager.colorMask(false, false, false, false);
-                model.water_mask.render(0.0625F);
+                waterMask.render(0.0625F);
                 GlStateManager.colorMask(true, true, true, true);
             }
             GlStateManager.popMatrix();
@@ -52,6 +61,12 @@ public final class ACBuildingRenderers {
     }
 
     public static class Sign extends TileEntitySignRenderer {
-        @Override protected void bindTexture(ResourceLocation rl) { super.bindTexture(VANILLA_SIGN.equals(rl) ? SIGN : rl); }
+        private boolean thornwood;
+        @Override
+        public void render(net.minecraft.tileentity.TileEntitySign t, double x, double y, double z, float pt, int destroy, float alpha) {
+            thornwood = t.getBlockType() != null && t.getBlockType().getRegistryName().getResourcePath().startsWith("thornwood");
+            super.render(t, x, y, z, pt, destroy, alpha);
+        }
+        @Override protected void bindTexture(ResourceLocation rl) { super.bindTexture(VANILLA_SIGN.equals(rl) ? (thornwood ? THORNWOOD_SIGN : SIGN) : rl); }
     }
 }

@@ -17,10 +17,10 @@ import java.util.Random;
 public final class BiomeModules {
     private BiomeModules() {}
 
-    public static void blocks() { ToxicCaves.blocks(); AbyssalChasm.blocks(); ForlornHollows.blocks(); CandyCavity.blocks(); }
-    public static void items() { ToxicCaves.items(); AbyssalChasm.items(); ForlornHollows.items(); CandyCavity.items(); }
-    public static void entities(RegistryEvent.Register<EntityEntry> e) { ToxicCaves.entities(e); AbyssalChasm.entities(e); ForlornHollows.entities(e); CandyCavity.entities(e); }
-    public static void init() { ToxicCaves.init(); AbyssalChasm.init(); ForlornHollows.init(); CandyCavity.init(); }
+    public static void blocks() { com.pride.alexscaves.copper.ACCopper.blocks(); ToxicCaves.blocks(); AbyssalChasm.blocks(); ForlornHollows.blocks(); CandyCavity.blocks(); com.pride.alexscaves.misc.ACMisc.blocks(); com.pride.alexscaves.tech.TechContent.blocks(); }
+    public static void items() { com.pride.alexscaves.copper.ACCopper.items(); ToxicCaves.items(); AbyssalChasm.items(); ForlornHollows.items(); CandyCavity.items(); com.pride.alexscaves.misc.ACMisc.items(); com.pride.alexscaves.tech.TechContent.items(); }
+    public static void entities(RegistryEvent.Register<EntityEntry> e) { ToxicCaves.entities(e); AbyssalChasm.entities(e); ForlornHollows.entities(e); CandyCavity.entities(e); com.pride.alexscaves.misc.ACMisc.entities(e); com.pride.alexscaves.tech.TechContent.entities(e); }
+    public static void init() { com.pride.alexscaves.copper.ACCopper.init(); com.pride.alexscaves.copper.ACCopper.initRust(); ToxicCaves.init(); AbyssalChasm.init(); ForlornHollows.init(); CandyCavity.init(); com.pride.alexscaves.misc.ACMisc.init(); com.pride.alexscaves.tech.TechContent.init(); }
 
     public static void column(CaveBiome b, World w, ChunkPrimer primer, int x, int z, int wx, int wz, int top, CaveBiomeMap.Sample s, Random rand) {
         switch (b) {

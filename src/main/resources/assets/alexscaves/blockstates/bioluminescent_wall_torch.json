@@ -1,0 +1,22 @@
+{
+ "variants": {
+  "facing=up": {
+   "model": "alexscaves:bioluminescent_torch"
+  },
+  "facing=east": {
+   "model": "alexscaves:bioluminescent_wall_torch"
+  },
+  "facing=north": {
+   "model": "alexscaves:bioluminescent_wall_torch",
+   "y": 270
+  },
+  "facing=south": {
+   "model": "alexscaves:bioluminescent_wall_torch",
+   "y": 90
+  },
+  "facing=west": {
+   "model": "alexscaves:bioluminescent_wall_torch",
+   "y": 180
+  }
+ }
+}

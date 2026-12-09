@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.4.0 - 2026-12-09
+
+**Alex's Caves Legacy 0.4.0 (PREVIEW)** — unofficial 1.12.2 port of Alex's Caves.
+
+- Upstream registry and creative-tab parity.
+- **Tech:** rebar, metal scaffolding, magnetic activator, hologram projector and holocoder, maglev rail, quarry and smasher, siren light, drain, floater and polarity trim.
+- **All 51 enchantments** with their real effects, plus the Magnetizing, Rage, Bubbled and Deepsight effects, 12 potion types with brewing, and jelly beans.
+- **Visuals:** held 3D weapon models, magnetic orbit and trail particles, biome light tint (Toxic green, Abyssal blue, Forlorn, Candy), and tube worms.
+- Misc: mystery paintings, stripped pewen, placeable dinosaur chops, ambersol light columns, Luxtructosaurus fissures, and 93 recipes the converter had dropped.
+- Fixed: a quarry/magnet crash and a crash on the Alex meal name.
+
+PREVIEW — expect bugs, please report them in Issues. Alex's Caves by Alexthe666 (LGPL-3.0). Made with AI (Claude Opus 5.5), directed by Josie.
+
 ## 0.2.0 - 2026-12-03
 
 First public **PREVIEW** of Alex's Caves Legacy — an unofficial 1.12.2 (Forge / Cleanroom) port of Alex's Caves 2.0.2 by Alexthe668 (art by Noonyeyz), with the original models, animations, sounds and music.

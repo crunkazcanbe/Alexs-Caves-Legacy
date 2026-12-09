@@ -93,6 +93,10 @@ public final class ToxicBlockTypes {
         @SideOnly(Side.CLIENT) @Override public int getPackedLightmapCoords(IBlockState s, IBlockAccess w, BlockPos p) { return FULL_BRIGHT; }
         public AcidBlock(Fluid f) { super(f, Material.WATER); setLightLevel(5 / 15F); setHardness(100F); setQuantaPerBlock(6); }
 
+        /** AcidBlock.tickCorrosion: rusts scrap metal and ages copper next to it. */
+        @Override public void onBlockAdded(World w, BlockPos pos, IBlockState s) { super.onBlockAdded(w, pos, s); com.pride.alexscaves.copper.ACCopper.corrode(w, pos); }
+        @Override public void neighborChanged(IBlockState s, World w, BlockPos pos, Block b, BlockPos from) { super.neighborChanged(s, w, pos, b, from); com.pride.alexscaves.copper.ACCopper.corrode(w, pos); }
+
         @Override
         public void onEntityCollidedWithBlock(World w, BlockPos pos, IBlockState s, Entity e) {
             if (w.isRemote || !(e instanceof EntityLivingBase) || ToxicCaves.resistsAcid(e)) return;

@@ -1,0 +1,68 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:radon_lamp_black",
+  "count": 8
+ },
+ "pattern": [
+  "LLL",
+  "LDL",
+  "LLL"
+ ],
+ "key": {
+  "L": [
+   {
+    "item": "alexscaves:radon_lamp_white"
+   },
+   {
+    "item": "alexscaves:radon_lamp_orange"
+   },
+   {
+    "item": "alexscaves:radon_lamp_magenta"
+   },
+   {
+    "item": "alexscaves:radon_lamp_light_blue"
+   },
+   {
+    "item": "alexscaves:radon_lamp_yellow"
+   },
+   {
+    "item": "alexscaves:radon_lamp_lime"
+   },
+   {
+    "item": "alexscaves:radon_lamp_pink"
+   },
+   {
+    "item": "alexscaves:radon_lamp_gray"
+   },
+   {
+    "item": "alexscaves:radon_lamp_cyan"
+   },
+   {
+    "item": "alexscaves:radon_lamp_purple"
+   },
+   {
+    "item": "alexscaves:radon_lamp_blue"
+   },
+   {
+    "item": "alexscaves:radon_lamp_brown"
+   },
+   {
+    "item": "alexscaves:radon_lamp_green"
+   },
+   {
+    "item": "alexscaves:radon_lamp_red"
+   },
+   {
+    "item": "alexscaves:radon_lamp_black"
+   },
+   {
+    "item": "alexscaves:radon_lamp_light_gray"
+   }
+  ],
+  "D": {
+   "type": "forge:ore_dict",
+   "ore": "dyeBlack"
+  }
+ }
+}

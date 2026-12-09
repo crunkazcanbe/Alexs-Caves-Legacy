@@ -71,7 +71,8 @@ public final class ForlornProjectiles {
     public static class DesolateDagger extends Entity {
         private static final DataParameter<Integer> TARGET = EntityDataManager.createKey(DesolateDagger.class, DataSerializers.VARINT);
         private static final DataParameter<Float> STAB = EntityDataManager.createKey(DesolateDagger.class, DataSerializers.FLOAT);
-        public int orbitFor = 20;
+        public int orbitFor = 20, sated;
+        public float damage = 2F;
         private UUID player;
         private float orbitOffset = -1, prevStab;
         private boolean playedSound;
@@ -98,7 +99,13 @@ public final class ForlornProjectiles {
                 else dataManager.set(STAB, Math.min(dataManager.get(STAB) + 0.2F, 1F));
                 if (dataManager.get(STAB) >= 1F) {
                     EntityPlayer p = player == null ? null : world.getPlayerEntityByUUID(player);
-                    if (t.attackEntityFrom(new EntityDamageSourceIndirect("desolate_dagger", this, p == null ? this : p).setMagicDamage(), 2F)) playSound(ACSounds.get("desolate_dagger_hit"), 1F, 1F);
+                    if (t.attackEntityFrom(new EntityDamageSourceIndirect("desolate_dagger", this, p == null ? this : p).setMagicDamage(), damage)) {
+                        playSound(ACSounds.get("desolate_dagger_hit"), 1F, 1F);
+                        if (sated > 0 && p != null && p.getFoodStats().getSaturationLevel() < 5F) { // +0.1 saturation per level (setter is client-only -> via NBT)
+                            NBTTagCompound f = new NBTTagCompound(); p.getFoodStats().writeNBT(f);
+                            f.setFloat("foodSaturationLevel", f.getFloat("foodSaturationLevel") + sated * 0.1F); p.getFoodStats().readNBT(f);
+                        }
+                    }
                     setDead();
                 }
             }

@@ -1,0 +1,37 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "result": {
+  "item": "alexscaves:sundrop",
+  "count": 2
+ },
+ "pattern": [
+  "GCG",
+  "CRC",
+  "GCG"
+ ],
+ "key": {
+  "G": [
+   {
+    "item": "alexscaves:gelatin_red"
+   },
+   {
+    "item": "alexscaves:gelatin_green"
+   },
+   {
+    "item": "alexscaves:gelatin_yellow"
+   },
+   {
+    "item": "alexscaves:gelatin_blue"
+   },
+   {
+    "item": "alexscaves:gelatin_pink"
+   }
+  ],
+  "C": {
+   "item": "alexscaves:caramel"
+  },
+  "R": {
+   "item": "alexscaves:radiant_essence"
+  }
+ }
+}

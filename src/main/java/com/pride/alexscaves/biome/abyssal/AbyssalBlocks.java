@@ -123,7 +123,7 @@ public final class AbyssalBlocks {
     // ------------------------------------------------------------ altar-activated glow (ActivatedByAltar)
     static final int MAX_DISTANCE = 15;
 
-    static boolean glows(Block b) { return b instanceof Glowing || b instanceof GlowingStairs || b instanceof GlowingSlab || b instanceof GlowingPillar; }
+    static boolean glows(Block b) { return b instanceof Glowing || b instanceof GlowingStairs || b instanceof GlowingSlab || b instanceof GlowingPillar || b.getDefaultState().getPropertyKeys().contains(ACTIVE); }
 
     /** Flood-fill the connected glowing abyssmarine around an altar (the original's DISTANCE propagation, done at once). */
     public static void spreadGlow(World w, BlockPos altar, boolean on) {
@@ -387,11 +387,17 @@ public final class AbyssalBlocks {
     // ------------------------------------------------------------ torch + glass
     public static class BioTorch extends BlockTorch {
         public BioTorch() { setLightLevel(14F / 15F); setSoundType(SoundType.WOOD); setHardness(0F); }
+        /** Wall placements become the separate bioluminescent_wall_torch block (original registry layout). */
+        @Override public IBlockState getStateForPlacement(World w, BlockPos p, EnumFacing f, float x, float y, float z, int m, net.minecraft.entity.EntityLivingBase pl, net.minecraft.util.EnumHand h) {
+            IBlockState s = super.getStateForPlacement(w, p, f, x, y, z, m, pl, h);
+            if (this == BIOLUMINESCENT_TORCH && s.getValue(FACING) != EnumFacing.UP) return com.pride.alexscaves.misc.ACMisc.BIOLUMINESCENT_WALL_TORCH.getDefaultState().withProperty(FACING, s.getValue(FACING));
+            return s;
+        }
         @Override public void randomDisplayTick(IBlockState s, World w, BlockPos pos, Random r) {
             double x = pos.getX() + 0.5, y = pos.getY() + 0.7, z = pos.getZ() + 0.5;
             EnumFacing f = s.getValue(FACING);
             if (f.getAxis().isHorizontal()) { EnumFacing o = f.getOpposite(); x += 0.27 * o.getFrontOffsetX(); y += 0.22; z += 0.27 * o.getFrontOffsetZ(); }
-            if (r.nextInt(3) == 0) w.spawnParticle(w.getBlockState(pos.up()).getMaterial() == Material.WATER ? EnumParticleTypes.WATER_BUBBLE : EnumParticleTypes.END_ROD, x, y, z, 0, 0.01, 0);
+            com.pride.alexscaves.client.particle.SpriteFx.spawn(w, com.pride.alexscaves.client.particle.SpriteFx.BIO_POP, x, y, z, 0, 0, 0); // original: bio_pop every animateTick
         }
     }
 

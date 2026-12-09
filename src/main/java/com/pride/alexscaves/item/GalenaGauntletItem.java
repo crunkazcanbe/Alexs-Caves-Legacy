@@ -27,7 +27,7 @@ public class GalenaGauntletItem extends Item {
     public ActionResult<ItemStack> onItemRightClick(World w, EntityPlayer p, EnumHand hand) {
         ItemStack stack = p.getHeldItem(hand);
         ItemStack o = p.getHeldItem(other(hand));
-        if (MagnetUtil.isMagneticItem(o) || MagneticWeaponEntity.findFor(w, p) != null) {
+        if (liftable(stack, o) || MagneticWeaponEntity.findFor(w, p) != null) {
             if (!p.capabilities.isCreativeMode) stack.damageItem(1, p);
             p.setActiveHand(hand);
             return new ActionResult<>(EnumActionResult.SUCCESS, stack);
@@ -43,7 +43,7 @@ public class GalenaGauntletItem extends Item {
         if (living.ticksExisted % 20 == 0) living.world.playSound(null, living.posX, living.posY, living.posZ, ACSounds.get("galena_gauntlet_use_loop"), SoundCategory.PLAYERS, 0.6F, 1F);
         if (MagneticWeaponEntity.findFor(living.world, p) != null) return;
         ItemStack o = p.getHeldItem(other(hand));
-        if (MagnetUtil.isMagneticItem(o)) {
+        if (liftable(stack, o)) {
             MagneticWeaponEntity e = new MagneticWeaponEntity(living.world, p, o.copy());
             p.setHeldItem(other(hand), ItemStack.EMPTY);
             living.world.spawnEntity(e);
@@ -57,6 +57,19 @@ public class GalenaGauntletItem extends Item {
         if (e instanceof EntityPlayer) ((EntityPlayer) e).getCooldownTracker().setCooldown(this, 5);
         w.playSound(null, e.posX, e.posY, e.posZ, ACSounds.get("galena_gauntlet_stop"), SoundCategory.PLAYERS, 1F, 1F);
     }
+
+    /** Magnetic items; with Crystallization also diamond/quartz items and the desolate dagger (upstream crystallization tag). */
+    public static boolean liftable(ItemStack gauntlet, ItemStack o) {
+        if (MagnetUtil.isMagneticItem(o)) return true;
+        if (!com.pride.alexscaves.enchant.ACEnchants.has(gauntlet, "crystallization") || o.isEmpty()) return false;
+        Item i = o.getItem();
+        return i == net.minecraft.init.Items.DIAMOND || i == net.minecraft.init.Items.QUARTZ || i == net.minecraft.init.Items.DIAMOND_SWORD
+                || i == net.minecraft.init.Items.DIAMOND_PICKAXE || i == net.minecraft.init.Items.DIAMOND_AXE || i == net.minecraft.init.Items.DIAMOND_SHOVEL
+                || i == net.minecraft.init.Items.DIAMOND_HOE || "alexscaves:desolate_dagger".equals(String.valueOf(i.getRegistryName()));
+    }
+
+    @Override public int getItemEnchantability() { return 1; }
+    @Override public boolean isEnchantable(ItemStack s) { return s.getCount() == 1; }
 
     @Override
     public EnumAction getItemUseAction(ItemStack s) { return EnumAction.NONE; }

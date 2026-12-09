@@ -54,9 +54,12 @@ public class ClientProxy extends CommonProxy {
         RenderingRegistry.registerEntityRenderingHandler(MagnetronEntity.class, MagneticExtrasRenderers.Magnetron::new);
         RenderingRegistry.registerEntityRenderingHandler(MagneticWeaponEntity.class, MagneticWeaponRenderer::new);
         RenderingRegistry.registerEntityRenderingHandler(ThrownSpearEntity.class, SpearRenderer::new);
+        RenderingRegistry.registerEntityRenderingHandler(com.pride.alexscaves.entity.ExtinctionSpearEntity.class, rm -> new SpearRenderer(rm, true));
+        RenderingRegistry.registerEntityRenderingHandler(com.pride.alexscaves.entity.DinosaurSpiritEntity.class, com.pride.alexscaves.client.render.DinosaurSpiritRenderer::new);
         RenderingRegistry.registerEntityRenderingHandler(FallingTreeEntity.class, FallingTreeRenderer::new);
         RenderingRegistry.registerEntityRenderingHandler(TephraEntity.class, TephraRenderer::new);
         RenderingRegistry.registerEntityRenderingHandler(PewenBoatEntity.class, ACBuildingRenderers.Boat::new);
+        RenderingRegistry.registerEntityRenderingHandler(com.pride.alexscaves.entity.ThornwoodBoatEntity.class, rm -> new ACBuildingRenderers.Boat(rm, true));
         RenderingRegistry.registerEntityRenderingHandler(SeekingArrowEntity.class, rm -> new net.minecraft.client.renderer.entity.RenderArrow<SeekingArrowEntity>(rm) {
             @Override protected ResourceLocation getEntityTexture(SeekingArrowEntity e) { return ACMobRenderer.tex("seeking_arrow"); }
         });
@@ -123,6 +126,7 @@ public class ClientProxy extends CommonProxy {
         Minecraft mc = Minecraft.getMinecraft();
         if (mc.world == null || mc.effectRenderer == null) return;
         if (type >= 60 && type < 70) { com.pride.alexscaves.client.particle.DinoParticle.spawn(mc.world, type, x, y, z, a, b, c); return; }
+        if (type == 0 || type == 1) { ACAmbientFx.flow(mc.world, type == 1, x, y, z, a, b, c); return; }
         if (type == 6 || type == 7) { LightningBolt.shield(new net.minecraft.util.math.Vec3d(x, y, z), new net.minecraft.util.math.Vec3d(a, b, c), type == 7).spawn(); return; }
         mc.effectRenderer.addEffect(new ACParticle(mc.world, type, x, y, z, a, b, c));
     }
@@ -135,12 +139,15 @@ public class ClientProxy extends CommonProxy {
         }
         for (Item i : ACItems.ITEMS) ModelLoader.setCustomModelResourceLocation(i, 0, new ModelResourceLocation(i.getRegistryName(), "inventory"));
         ModelLoader.setCustomStateMapper(ACBlocks.ARCHAIC_VINE_PLANT, new StateMap.Builder().build());
+        com.pride.alexscaves.copper.client.CopperClient.models();
         for (Block w : new Block[]{ACBlocks.LIMESTONE_WALL, ACBlocks.SMOOTH_LIMESTONE_WALL, ACBlocks.GALENA_WALL, ACBlocks.GALENA_BRICK_WALL})
             ModelLoader.setCustomStateMapper(w, new StateMap.Builder().ignore(net.minecraft.block.BlockWall.VARIANT).build());
         ModelLoader.setCustomStateMapper(ACBlocks.PEWEN_DOOR, new StateMap.Builder().ignore(net.minecraft.block.BlockDoor.POWERED).build());
         ModelLoader.setCustomStateMapper(ACBlocks.PEWEN_FENCE_GATE, new StateMap.Builder().ignore(net.minecraft.block.BlockFenceGate.POWERED).build());
         ModelLoader.setCustomStateMapper(ACBlocks.PEWEN_SIGN, new StateMap.Builder().ignore(net.minecraft.block.BlockStandingSign.ROTATION).build());
         ModelLoader.setCustomStateMapper(ACBlocks.PEWEN_WALL_SIGN, new StateMap.Builder().ignore(net.minecraft.block.BlockWallSign.FACING).build());
+        ModelLoader.setCustomStateMapper(com.pride.alexscaves.biome.forlorn.ForlornBlocks.THORNWOOD_SIGN, new StateMap.Builder().ignore(net.minecraft.block.BlockStandingSign.ROTATION).build());
+        ModelLoader.setCustomStateMapper(com.pride.alexscaves.biome.forlorn.ForlornBlocks.THORNWOOD_WALL_SIGN, new StateMap.Builder().ignore(net.minecraft.block.BlockWallSign.FACING).build());
     }
 
     @SubscribeEvent
@@ -149,6 +156,7 @@ public class ClientProxy extends CommonProxy {
                 "alexscaves:particle/stun_star", "alexscaves:particle/spark"};
         for (String s : sprites) ACParticle.SPRITES.put(s, e.getMap().registerSprite(new ResourceLocation(s)));
         com.pride.alexscaves.biome.BiomeModulesClient.stitch(e.getMap());
+        com.pride.alexscaves.client.particle.SpriteFx.stitch(e.getMap());
         for (int i = 0; i < 4; i++) ACParticle.SPRITES.put("minecraft:particle/generic_" + i, ACParticle.SPRITES.get("alexscaves:particle/spark"));
     }
 }
